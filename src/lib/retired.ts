@@ -55,7 +55,11 @@ export function nearbyLabel(pathname: string, lang: Lang): { href: string; label
 }
 
 export function redirectsFile(): string {
-  const lines = ['# Unprefixed addresses go to Hebrew. Removed listings redirect in each language.']
+  const lines = [
+    '# This host is exact, so a deploy preview on another netlify.app address is left alone.',
+    'https://rehab-index.netlify.app/*  https://gmila-rehab.com/:splat  301!',
+    '# Unprefixed addresses go to Hebrew. Removed listings redirect in each language.',
+  ]
   const seen = new Set<string>()
   function add(from: string, to: string, status: 301 | 410) {
     const key = `${from} ${to} ${status}`

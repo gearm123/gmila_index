@@ -4,7 +4,11 @@ import { resolve } from 'node:path'
 import sharp from 'sharp'
 
 const root = resolve(import.meta.dirname, '..')
-const source = readFileSync(resolve(root, 'src/data/centers.ts'), 'utf8')
+const source = [
+  readFileSync(resolve(root, 'src/data/centers.ts'), 'utf8'),
+  readFileSync(resolve(root, 'src/data/ministryCenters.ts'), 'utf8'),
+  readFileSync(resolve(root, 'src/data/therapists.ts'), 'utf8'),
+].join('\n')
 const urls = [...new Set([...source.matchAll(/https:\/\/[^'")\s]+/g)].map((match) => match[0]))]
   .filter((url) => /\.(png|jpe?g|webp|avif)(\?|$)/i.test(url))
 

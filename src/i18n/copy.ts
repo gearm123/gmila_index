@@ -103,6 +103,7 @@ export type Copy = {
     directions: string
     contact: string
     gallery: string
+    video: string
     sampleNote: string
     pricing: string
     social: string
@@ -476,6 +477,7 @@ export const copy: Record<Lang, Copy> = {
       directions: 'ניווט',
       contact: 'פנייה למרכז',
       gallery: 'תמונות',
+      video: 'סרט שפורסם באתר',
       sampleNote: 'זה כרטיס הדגמה. הטלפון, האתר והדירוג אינם של מסגרת אמיתית.',
       pricing: 'מחיר',
       social: 'רשתות',
@@ -878,6 +880,7 @@ export const copy: Record<Lang, Copy> = {
       directions: 'Directions',
       contact: 'Contact this center',
       gallery: 'Photos',
+      video: 'A film published on their site',
       sampleNote: 'This is a sample card. The phone, website, and rating do not belong to a real program.',
       pricing: 'Price',
       social: 'Social',

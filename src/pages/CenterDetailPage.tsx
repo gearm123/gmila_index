@@ -11,6 +11,7 @@ import TourForm from '../components/TourForm.tsx'
 const MissingPage = lazy(() => import('./MissingPage.tsx'))
 import RatingStars from '../components/RatingStars.tsx'
 import ListingActions from '../components/ListingActions.tsx'
+import OfficialVideo from '../components/OfficialVideo.tsx'
 import SafeImage from '../components/SafeImage.tsx'
 import Seo from '../components/Seo.tsx'
 import { centerCompareEntry } from '../lib/compareEntry.ts'
@@ -133,6 +134,7 @@ function CenterProfile({ center }: { center: Center }) {
           ))}
         </div>
       </div>
+      {center.video ? <OfficialVideo url={center.video} caption={t.detail.video} /> : null}
 
       <div className="detail__grid">
         <div>

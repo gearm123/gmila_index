@@ -16,6 +16,10 @@ export type Therapist = {
   phone: string
   email: string
   website: string
+  /** A portrait published on the therapist's own site. Empty when none was published. */
+  image?: string
+  /** A film published on the therapist's own site. Empty when none was published. */
+  video?: string
   hours: Localized
   focus: Localized
   /** Addiction areas named on the therapist’s own site. */

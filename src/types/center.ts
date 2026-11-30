@@ -73,6 +73,8 @@ export type Center = {
   googleRating: number | null
   googleReviewCount: number | null
   images: string[]
+  /** A film published on the center's own site. Empty when none was published. */
+  video?: string
   care: CareType[]
   focus: FocusArea[]
   languages: Localized

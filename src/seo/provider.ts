@@ -87,6 +87,9 @@ export function centerProviderJsonLd(center: Center, lang: Lang, path: string): 
     name: center.name[lang],
     description: center.summary[lang],
     url,
+    ...(center.images.find((src) => src.startsWith('https://'))
+      ? { image: center.images.find((src) => src.startsWith('https://')) }
+      : {}),
     ...(center.phone.trim() ? { telephone: center.phone.trim() } : {}),
     ...(sameAs ? { sameAs } : {}),
     address: postalAddress(center.address[lang], center.city[lang]),
@@ -119,6 +122,7 @@ export function therapistProviderJsonLd(person: Therapist, lang: Lang, path: str
     description: person.summary[lang],
     url,
     ...(person.phone.trim() ? { telephone: person.phone.trim() } : {}),
+    ...(person.image?.startsWith('https://') ? { image: person.image } : {}),
     ...(person.email.trim() ? { email: person.email.trim() } : {}),
     ...(sameAs ? { sameAs } : {}),
     address: postalAddress(person.address[lang], person.city[lang]),

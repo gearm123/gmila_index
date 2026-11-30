@@ -976,6 +976,38 @@ html[dir='ltr'] .center-card h3 {
   margin: 1rem 0 1.4rem;
 }
 
+.detail__video {
+  margin: 0 0 1.4rem;
+  max-width: 46rem;
+}
+
+.detail__video iframe,
+.detail__video video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
+  background: #111;
+}
+
+.detail__video figcaption {
+  margin-top: 0.4rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+
+.therapist-portrait {
+  width: 8.5rem;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.therapist-portrait img {
+  width: 8.5rem;
+  height: 8.5rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
 .detail__photo {
   width: min(100%, 46rem);
   padding: 0;

@@ -7,6 +7,7 @@ import { providerItemList, providerPageUrl, therapistSchemaType } from '../seo/p
 import { metaDescription, metaTitle } from '../seo/meta.ts'
 import { localePath } from '../lib/locale.ts'
 import ListingActions from '../components/ListingActions.tsx'
+import SafeImage from '../components/SafeImage.tsx'
 import ListingPages from '../components/ListingPages.tsx'
 import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
@@ -106,6 +107,13 @@ export default function TherapistsPage() {
       <div className="feature-list">
         {visible.map((person) => (
           <article key={person.id} className="center-card">
+            {person.image ? (
+              <Link to={therapistPath(person.slug)} className="center-card__media">
+                <span className="frame">
+                  <SafeImage src={person.image} alt={person.name[lang]} />
+                </span>
+              </Link>
+            ) : null}
             <div className="center-card__body">
               <p className="kicker">{person.city[lang]}</p>
               <h2>

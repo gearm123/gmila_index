@@ -55,6 +55,7 @@ export const therapists: Therapist[] = [
     phone: '052-3800007',
     email: '',
     website: 'https://www.tipul-yanir.co.il/addiction',
+    image: 'https://static.wixstatic.com/media/4c4bbf_5a44bb4f73d94fad93992f72349eb663~mv2.jpg/v1/fill/w_600,h_644,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/22222222.jpg',
     hours: { he: 'האתר אינו מפרסם שעות. התיאום הוא בטלפון.', en: 'The site does not publish hours. Appointments are by phone.' },
     focus: {
       he: 'סמים, כולל קנאביס וסמי מסיבות, אלכוהול, הימורים, מין, אינטרנט וקניות. גם בני זוג, הורים וליווי מול מרכזי גמילה.',
@@ -154,6 +155,7 @@ export const therapists: Therapist[] = [
     phone: '050-5365599',
     email: 'nitzanb@inter.net.il',
     website: 'https://nitzanb.info',
+    image: 'https://nitzanb.info/images/bdf0ac3f6a11.jpeg',
     hours: { he: 'האתר אינו מפרסם שעות. התיאום הוא בטלפון.', en: 'The site does not publish hours. Appointments are by phone.' },
     focus: {
       he: 'התמכרויות לחומרים, להתנהגויות ולדפוסים רגשיים. גם ילדים, בני נוער ומבוגרים, טיפול זוגי ומשפחתי, חרדה, דיכאון, טראומה והפרעות אכילה.',
@@ -220,6 +222,7 @@ export const therapists: Therapist[] = [
     phone: '054-4990201',
     email: 'psy.levy@gmail.com',
     website: 'https://www.narrative.co.il/התמכרות-לקריסטל-מת/',
+    video: 'https://www.youtube.com/watch?v=FJZ3Or_89Es',
     hours: { he: 'העמוד אינו מפרסם שעות קבלה.', en: 'The page does not publish opening hours.' },
     focus: {
       he: 'תוכנית אמבולטורית ליציאה מהתמכרויות תוך המשך החיים בבית. העמוד עצמו עוסק בקריסטל מת׳ ובקוקאין, ומתאר גם הדרכת הורים, בני זוג ומשפחה.',
@@ -286,6 +289,7 @@ export const therapists: Therapist[] = [
     phone: '050-5777831',
     email: '',
     website: 'https://www.ilanzomer.co.il/addiction-therapist',
+    image: 'https://static.wixstatic.com/media/34e4ba_f1f32c601c0a4e66a094b3a020dfb1cb~mv2.jpg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/ריבוע%20פנים.jpg',
     hours: { he: 'העמוד אינו מפרסם שעות קבלה.', en: 'The page does not publish opening hours.' },
     focus: {
       he: 'קנאביס, מסכים, תלות במערכות יחסים, ניקוטין ואכילה רגשית. גם משברים זוגיים, מחלה ומשברים נפשיים.',
@@ -319,6 +323,8 @@ export const therapists: Therapist[] = [
     phone: '054-4645305',
     email: 'ransapir@gmail.com',
     website: 'https://www.ransapir.com',
+    image: 'https://static.wixstatic.com/media/934ce2_a995f504a03648aebab1e86d93e4b791~mv2.jpg/v1/fill/w_600,h_628,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/934ce2_a995f504a03648aebab1e86d93e4b791~mv2.jpg',
+    video: 'https://www.youtube.com/watch?v=smWaV-MSk6s',
     hours: { he: 'האתר אינו מפרסם שעות קבלה. הוא מפנה לוואטסאפ באותו מספר.', en: 'The site does not publish opening hours. It points to WhatsApp on the same number.' },
     focus: {
       he: 'טיפול בהתמכרויות, טיפול מיודע פסיכדליה, טיפול דינמי, וקבוצה להפחתה ולהפסקה של קנאביס.',

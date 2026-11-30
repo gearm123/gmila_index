@@ -3,6 +3,8 @@ import { useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import { ProviderArticleSection } from '../components/ProviderArticles.tsx'
 import ListingActions from '../components/ListingActions.tsx'
+import OfficialVideo from '../components/OfficialVideo.tsx'
+import SafeImage from '../components/SafeImage.tsx'
 import Seo from '../components/Seo.tsx'
 import { therapistCompareEntry } from '../lib/compareEntry.ts'
 import { trackConversion } from '../lib/conversions.ts'
@@ -50,10 +52,16 @@ export default function TherapistDetailPage() {
       <article className="prose">
         <Breadcrumbs items={crumbs} />
         <p className="kicker">{person.city[lang]}</p>
+        {person.image ? (
+          <p className="therapist-portrait">
+            <SafeImage src={person.image} alt={person.name[lang]} priority />
+          </p>
+        ) : null}
         <h1>{person.name[lang]}</h1>
         <p>{person.credential[lang]}</p>
         <p className="lede">{person.summary[lang]}</p>
         <p>{person.description[lang]}</p>
+        {person.video ? <OfficialVideo url={person.video} caption={t.detail.video} /> : null}
         <h2>{t.therapists.focus}</h2>
         <p>{person.focus[lang]}</p>
         <h2>{t.detail.pricing}</h2>

@@ -39,4 +39,5 @@ export const optimizedImages: Record<string, OptimizedImage> = {
   "https://static.wixstatic.com/media/934ce2_a995f504a03648aebab1e86d93e4b791~mv2.jpg/v1/fill/w_600,h_628,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/934ce2_a995f504a03648aebab1e86d93e4b791~mv2.jpg": {"avif":"/images/opt/a25a56795f91.avif","webp":"/images/opt/a25a56795f91.webp","width":600,"height":628},
   "https://ezone-rehab.co.il/wp-content/uploads/2026/08/2.jpg": {"avif":"/images/opt/581109d08138.avif","webp":"/images/opt/581109d08138.webp","width":960,"height":634},
   "https://ezone-rehab.co.il/wp-content/uploads/2024/03/E-Zun_130324_0030-1.jpg": {"avif":"/images/opt/d7a06bf3495c.avif","webp":"/images/opt/d7a06bf3495c.webp","width":960,"height":639},
+  "https://sanity-il.com/wp-content/uploads/2025/09/WhatsApp-Image-2022-12-19-at-13.53.52-1.jpeg": {"avif":"/images/opt/3233bdf06758.avif","webp":"/images/opt/3233bdf06758.webp","width":960,"height":640},
 }

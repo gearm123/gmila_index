@@ -1529,3 +1529,35 @@ html:has(.compare-bar) .whatsapp-float {
 html:has(.lead-popup) .whatsapp-float {
   display: none;
 }
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.2rem 0;
+}
+
+.service {
+  display: grid;
+  gap: 0.5rem;
+  align-content: space-between;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
+  scroll-margin-top: 5.5rem;
+}
+
+.prose .service h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.prose .service-link,
+.service-link {
+  text-decoration: none;
+}
+
+#lead {
+  scroll-margin-top: 5.5rem;
+}

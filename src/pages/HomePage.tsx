@@ -14,6 +14,7 @@ import { articleCopy } from '../seo/articleCopy.ts'
 import { centersForTopic, guideCopy, guideGroups, topicPath, topicsInGroup } from '../seo/topics.ts'
 import { AREA_IDS, type AreaId } from '../types/center.ts'
 import { areaName, centerAreaId } from '../lib/places.ts'
+import { serviceCards } from '../seo/services.ts'
 
 export default function HomePage() {
   const { lang, t } = useLanguage()
@@ -69,6 +70,14 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      <nav className="services" aria-label={lang === 'he' ? 'ייעוץ וסיורים' : 'Consultations and tours'}>
+        {serviceCards[lang].map((card) => (
+          <Link className="service service-link" to={`/contact/#service-${card.key}`} key={card.key}>
+            {card.title}
+          </Link>
+        ))}
+      </nav>
 
       <section className="stats" aria-label={t.stats.centers}>
         <div>

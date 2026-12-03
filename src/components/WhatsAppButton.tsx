@@ -9,7 +9,7 @@ const text = {
 
 const base = `https://wa.me/${WHATSAPP_NUMBER}`
 
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ inline = false }: { inline?: boolean }) {
   const { lang } = useLanguage()
   const s = text[lang]
 
@@ -25,7 +25,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
-      className="whatsapp-float"
+      className={inline ? 'site-cta' : 'whatsapp-float'}
       href={`${base}?text=${encodeURIComponent(s.message)}`}
       target="_blank"
       rel="noopener noreferrer"
@@ -33,7 +33,7 @@ export default function WhatsAppButton() {
       title={s.label}
       onClick={onClick}
     >
-      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+      {inline ? 'WhatsApp' : <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
         <path
           fill="none"
           stroke="currentColor"
@@ -45,7 +45,7 @@ export default function WhatsAppButton() {
           fill="currentColor"
           d="M9.2 7.6c.3 0 .6 0 .8.5l.8 1.9-.7 1c.8 1.6 2 2.8 3.7 3.600l.9-1 2 .9c0 1.200-.9 2.100-2.100 2.100-3.200 0-7-3.800-7-6.600 0-1.300.8-2.400 1.600-2.400Z"
         />
-      </svg>
+      </svg>}
     </a>
   )
 }

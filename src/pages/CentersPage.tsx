@@ -19,6 +19,7 @@ import {
   cityOptions,
   countryOptions,
   directoryOrder,
+  featuredFirst,
   filterCenters,
   isCareType,
   isFocusArea,
@@ -130,7 +131,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
   )
   const listed = useMemo(
     () =>
-      filtered.filter(
+      featuredFirst(filtered).filter(
         (center) =>
           (!kind || programGroup(center) === kind) &&
           (!funded || center.publicFunding) &&

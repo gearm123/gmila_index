@@ -48,7 +48,29 @@ export type CenterBranch = {
   phone: string
 }
 
+export type CenterProgram = { name: Localized; description: Localized; duration?: Localized }
+export type CenterStaff = { name: string; role: Localized }
+export type CenterVideo = { provider: 'youtube' | 'vimeo'; id: string; title: Localized }
+export type CenterPress = { title: string; url: string; outlet: string; date?: string; summary: Localized }
+export type CenterFaq = { q: Localized; a: Localized }
+
 export type Center = {
+  featured?: boolean
+  officialSite?: string
+  /** Paragraphs are separated by a blank line. */
+  longDescription?: Localized
+  programs?: CenterProgram[]
+  treats?: FocusArea[]
+  funding?: Localized
+  staff?: CenterStaff[]
+  spokenLanguages?: Localized[]
+  videos?: CenterVideo[]
+  press?: CenterPress[]
+  faq?: CenterFaq[]
+  gallery?: string[]
+  /** The gallery is shown only when this is true. */
+  galleryApproved?: boolean
+  sourceNote?: { url: string; updated: string }
   id: string
   slug: string
   /** True until a scraped record replaces this sample. */

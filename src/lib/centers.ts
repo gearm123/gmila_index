@@ -182,10 +182,15 @@ function compareCenters(a: Center, b: Center, sort: SortKey, lang: Lang): number
   return ratingB - ratingA || countB - countA || a.id.localeCompare(b.id)
 }
 
+/** Featured centers move to the front; everything else keeps its order. */
+export function featuredFirst(list: Center[]): Center[] {
+  return [...list.filter((center) => center.featured), ...list.filter((center) => !center.featured)]
+}
+
 /** Catalog order used for /centers/page/2/. Rating, then the program groups, then a stable id. */
 export function directoryOrder(list: Center[]): Center[] {
   const sorted = filterCenters(list, { q: '', cityId: '', care: '', focus: '', minRating: 0, sort: 'rating' }, 'he')
-  return PROGRAM_GROUPS.flatMap((group) => sorted.filter((center) => programGroup(center) === group))
+  return featuredFirst(PROGRAM_GROUPS.flatMap((group) => sorted.filter((center) => programGroup(center) === group)))
 }
 
 /** Same cards on page 2 in Hebrew and English. The indexed language decides the split. */

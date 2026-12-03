@@ -38,6 +38,7 @@ export default function CenterCard({ center, selected, onHover, onShowOnMap, hea
           <SafeImage src={center.images[0]} alt={name} />
         </span>
         <span className="center-card__badges">
+          {center.featured ? <span className="badge">{lang === 'he' ? 'מרכז מומלץ' : 'Featured center'}</span> : null}
           {center.sample ? <span className="badge badge--sample">{t.card.sample}</span> : null}
           {center.publicFunding ? <span className="badge">{t.card.funded}</span> : null}
         </span>

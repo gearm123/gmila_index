@@ -8,7 +8,7 @@ import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { centers } from '../data/centers.ts'
 import { therapists } from '../data/therapists.ts'
-import { averageRating, centersByArea, filterCenters } from '../lib/centers.ts'
+import { averageRating, centersByArea, featuredFirst, filterCenters } from '../lib/centers.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
 import { articleCopy } from '../seo/articleCopy.ts'
 import { centersForTopic, guideCopy, guideGroups, topicPath, topicsInGroup } from '../seo/topics.ts'
@@ -22,7 +22,7 @@ export default function HomePage() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [mapArea, setMapArea] = useState<AreaId>('israel')
   const featured = useMemo(
-    () => filterCenters(centers, { q: '', cityId: '', care: '', focus: '', minRating: 0, sort: 'rating' }, lang).slice(0, 3),
+    () => featuredFirst(filterCenters(centers, { q: '', cityId: '', care: '', focus: '', minRating: 0, sort: 'rating' }, lang)).slice(0, 3),
     [lang],
   )
   const cityCount = new Set(centers.map((center) => center.cityId)).size

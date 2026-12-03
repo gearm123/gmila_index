@@ -73,13 +73,24 @@ function links(values: string[]): string | string[] | undefined {
   return unique.length === 1 ? unique[0] : unique
 }
 
+export function centerFaqJsonLd(items: NonNullable<Center['faq']>, lang: Lang) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q[lang],
+      acceptedAnswer: { '@type': 'Answer', text: item.a[lang] },
+    })),
+  }
+}
+
 /**
  * A clinic is a MedicalClinic. Every other program is a MedicalBusiness.
  * Both are LocalBusiness types. A field the card left empty is left out.
  */
 export function centerProviderJsonLd(center: Center, lang: Lang, path: string): Record<string, unknown> {
   const hours = publishedHours(center.hours[lang])
-  const sameAs = links([center.website, ...center.social.map((link) => link.url)])
+  const sameAs = links([center.website, center.officialSite ?? '', ...center.social.map((link) => link.url)])
   const url = providerPageUrl(path, lang)
   return {
     '@type': centerSchemaType(center),

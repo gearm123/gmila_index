@@ -1,3 +1,4 @@
+import CenterProfileSections from '../components/CenterProfileSections.tsx'
 import { referral } from '../lib/referral.ts'
 import { lazy, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
@@ -30,7 +31,7 @@ import { cityTopic, topicPath } from '../seo/topics.ts'
 import { centerPath, cityPathSlug } from '../lib/paths.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
 import { centerIsFilled } from '../seo/filled.ts'
-import { centerProviderJsonLd } from '../seo/provider.ts'
+import { centerFaqJsonLd, centerProviderJsonLd } from '../seo/provider.ts'
 import { relatedCenters } from '../seo/links.ts'
 import type { Center } from '../types/center.ts'
 
@@ -98,7 +99,7 @@ function CenterProfile({ center }: { center: Center }) {
         )}
         path={path}
         index={centerIsFilled(center)}
-        jsonLd={[centerProviderJsonLd(center, lang, path), breadcrumbJsonLd(crumbs, lang)]}
+        jsonLd={[centerProviderJsonLd(center, lang, path), breadcrumbJsonLd(crumbs, lang), ...(center.faq?.length ? [centerFaqJsonLd(center.faq, lang)] : [])]}
       />
       <Breadcrumbs items={crumbs} />
       <header className="page-intro">
@@ -106,6 +107,7 @@ function CenterProfile({ center }: { center: Center }) {
           {center.city[lang]} · {countryName(centerCountryId(center), lang)} · {center.region[lang]}
         </p>
         <h1 data-wa-subject>{name}</h1>
+        {center.featured ? <span className="badge">{lang === 'he' ? 'מרכז מומלץ' : 'Featured center'}</span> : null}
         {center.googleRating != null ? (
           <RatingStars
             rating={center.googleRating}
@@ -189,6 +191,7 @@ function CenterProfile({ center }: { center: Center }) {
               center.source[lang]
             )}
           </p>
+          <CenterProfileSections center={center} />
         </div>
         <aside className="detail__contact">
           {center.phone ? (

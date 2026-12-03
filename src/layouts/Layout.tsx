@@ -8,6 +8,7 @@ import LeadPopup from '../components/LeadPopup.tsx'
 import MobileHeader from '../components/MobileHeader.tsx'
 import MobileNav from '../components/MobileNav.tsx'
 import ScrollToTop from '../components/ScrollToTop.tsx'
+import WhatsAppButton from '../components/WhatsAppButton.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { allSample, anySample } from '../data/sampleState.ts'
 
@@ -41,6 +42,7 @@ export default function Layout() {
       <CompareBar />
       <MobileNav />
       <LeadPopup />
+      <WhatsAppButton />
     </>
   )
 }

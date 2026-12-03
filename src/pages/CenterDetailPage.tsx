@@ -104,7 +104,7 @@ function CenterProfile({ center }: { center: Center }) {
         <p className="kicker">
           {center.city[lang]} · {countryName(centerCountryId(center), lang)} · {center.region[lang]}
         </p>
-        <h1>{name}</h1>
+        <h1 data-wa-subject>{name}</h1>
         {center.googleRating != null ? (
           <RatingStars
             rating={center.googleRating}

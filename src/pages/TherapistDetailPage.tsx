@@ -57,7 +57,7 @@ export default function TherapistDetailPage() {
             <SafeImage src={person.image} alt={person.name[lang]} priority />
           </p>
         ) : null}
-        <h1>{person.name[lang]}</h1>
+        <h1 data-wa-subject>{person.name[lang]}</h1>
         <p>{person.credential[lang]}</p>
         <p className="lede">{person.summary[lang]}</p>
         <p>{person.description[lang]}</p>

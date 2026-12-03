@@ -1488,3 +1488,44 @@ html[dir='ltr'] .center-card h3 {
   color: var(--ink-muted);
   font-size: 0.8rem;
 }
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 25;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--accent-ink);
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.18);
+}
+
+html:has(.compare-bar) .whatsapp-float {
+  bottom: 12rem;
+}
+
+@media (max-width: 820px) {
+  .whatsapp-float {
+    bottom: calc(4.7rem + env(safe-area-inset-bottom));
+  }
+
+  html:has(.mobile-actions) .whatsapp-float {
+    bottom: calc(12.4rem + env(safe-area-inset-bottom));
+  }
+
+  html:has(.compare-bar) .whatsapp-float {
+    bottom: calc(17rem + env(safe-area-inset-bottom));
+  }
+
+  html:has(.mobile-actions):has(.compare-bar) .whatsapp-float {
+    bottom: calc(24rem + env(safe-area-inset-bottom));
+  }
+}
+
+html:has(.lead-popup) .whatsapp-float {
+  display: none;
+}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import SafeImage from './SafeImage.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { referral } from '../lib/referral.ts'
+import { isPromoted } from '../lib/promotion.ts'
 import type { Center, CenterVideo } from '../types/center.ts'
 
 const text = {
@@ -196,7 +197,7 @@ export default function CenterProfileSections({ center }: { center: Center }) {
           <a
             className="site-cta"
             target="_blank"
-            rel="noopener"
+            rel={isPromoted(center) ? 'sponsored noopener' : 'noopener'}
             {...referral('website', center.officialSite, { id: center.id, type: 'center', name })}
           >
             {s.official}

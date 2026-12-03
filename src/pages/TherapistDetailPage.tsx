@@ -1,4 +1,5 @@
 import { referral } from '../lib/referral.ts'
+import { isPromoted } from '../lib/promotion.ts'
 import { lazy } from 'react'
 import { useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
@@ -95,7 +96,7 @@ export default function TherapistDetailPage() {
         </p>
         {person.website ? (
           <p>
-            <a {...referral('website', person.website, { id: person.id, type: 'therapist', name: person.name[lang] })} target="_blank" rel="noreferrer">
+            <a {...referral('website', person.website, { id: person.id, type: 'therapist', name: person.name[lang] })} target="_blank" rel={isPromoted(person) ? 'sponsored noopener' : 'noreferrer'}>
               {t.card.website}
             </a>
           </p>

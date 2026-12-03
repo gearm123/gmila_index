@@ -1622,3 +1622,18 @@ html:has(.lead-popup) .whatsapp-float {
   color: var(--white);
   background: var(--accent-ink);
 }
+
+.center-card.center-card--promoted {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.promoted-label {
+  justify-self: start;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  color: var(--accent-ink);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 0.4rem;
+}

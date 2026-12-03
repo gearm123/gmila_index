@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
@@ -156,11 +156,24 @@ function retirementPlugin(): Plugin {
   }
 }
 
+/** The browser build picks the date and seed; the prerender build that follows reuses them. */
+function buildStamp(reuse: boolean): { date: string; seed: number } {
+  const file = resolve(process.cwd(), 'node_modules/.cache/gmila-build.json')
+  if (reuse) return JSON.parse(readFileSync(file, 'utf8'))
+  const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date())
+  const stamp = { date, seed: Math.floor(Math.random() * 2 ** 32) }
+  mkdirSync(resolve(file, '..'), { recursive: true })
+  writeFileSync(file, JSON.stringify(stamp))
+  return stamp
+}
+
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
+  const stamp = buildStamp(!!isSsrBuild)
   const env = loadEnv(mode, process.cwd(), '')
   const origin = (env.VITE_SITE_URL || '').trim().replace(/\/$/, '')
   return {
+    define: { __BUILD_DATE__: JSON.stringify(stamp.date), __BUILD_SEED__: String(stamp.seed) },
     plugins: [react(), retirementPlugin(), sitemapPlugin(origin)],
     server: {
       watch: {

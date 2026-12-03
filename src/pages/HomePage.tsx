@@ -9,6 +9,7 @@ import { useLanguage } from '../context/LanguageContext.tsx'
 import { centers } from '../data/centers.ts'
 import { therapists } from '../data/therapists.ts'
 import { averageRating, centersByArea, featuredFirst, filterCenters } from '../lib/centers.ts'
+import { homePromoted } from '../lib/promotion.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
 import { articleCopy } from '../seo/articleCopy.ts'
 import { centersForTopic, guideCopy, guideGroups, topicPath, topicsInGroup } from '../seo/topics.ts'
@@ -25,6 +26,7 @@ export default function HomePage() {
     () => featuredFirst(filterCenters(centers, { q: '', cityId: '', care: '', focus: '', minRating: 0, sort: 'rating' }, lang)).slice(0, 3),
     [lang],
   )
+  const promoted = homePromoted()
   const cityCount = new Set(centers.map((center) => center.cityId)).size
   const mapCenters = centersByArea(mapArea)
   const ratedCount = centers.filter((center) => center.googleRating != null).length
@@ -113,6 +115,19 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      ) : null}
+
+      {promoted.length > 0 ? (
+        <section className="band" aria-labelledby="home-promoted">
+          <div className="section-head">
+            <h2 id="home-promoted">{lang === 'he' ? 'מרכזים מקודמים' : 'Promoted centers'}</h2>
+          </div>
+          <div className="feature-list">
+            {promoted.map((center) => (
+              <CenterCard key={center.id} heading="h3" center={center} promoted selected={false} onHover={() => undefined} />
+            ))}
+          </div>
+        </section>
       ) : null}
 
       <section className="band">

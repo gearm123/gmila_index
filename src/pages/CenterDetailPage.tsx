@@ -33,6 +33,7 @@ import { metaDescription, metaTitle } from '../seo/meta.ts'
 import { centerIsFilled } from '../seo/filled.ts'
 import { centerFaqJsonLd, centerProviderJsonLd } from '../seo/provider.ts'
 import { relatedCenters } from '../seo/links.ts'
+import { isPromoted, withPromotedSimilar } from '../lib/promotion.ts'
 import type { Center } from '../types/center.ts'
 
 export default function CenterDetailPage() {
@@ -65,7 +66,7 @@ function CenterProfile({ center }: { center: Center }) {
   const listing = { id: center.id, type: 'center' as const, name }
   const path = centerPath(center)
   const city = cityTopic(cityPathSlug(center.cityId))
-  const related = relatedCenters(center)
+  const related = withPromotedSimilar(center, relatedCenters(center))
   const crumbs: Crumb[] = [
     { name: t.nav.home, path: '/' },
     { name: t.crumbs.rehab, path: '/centers/' },
@@ -219,7 +220,7 @@ function CenterProfile({ center }: { center: Center }) {
               </a>
             ) : null}
             {center.website ? (
-              <a className="site-cta" {...referral('website', center.website, listing)} target="_blank" rel="noreferrer">
+              <a className="site-cta" {...referral('website', center.website, listing)} target="_blank" rel={isPromoted(center) ? 'sponsored noopener' : 'noreferrer'}>
                 {t.card.website}
               </a>
             ) : null}
@@ -266,7 +267,7 @@ function CenterProfile({ center }: { center: Center }) {
           </div>
           <div className="feature-list">
             {related.map((item) => (
-              <CenterCard key={item.id} heading="h3" center={item} selected={false} onHover={() => undefined} />
+              <CenterCard key={item.id} heading="h3" center={item} promoted={!isPromoted(center) && item === related[0] && isPromoted(item) && item.promotion?.tier === 'spotlight'} selected={false} onHover={() => undefined} />
             ))}
           </div>
           {city?.place ? (

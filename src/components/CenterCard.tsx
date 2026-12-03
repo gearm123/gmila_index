@@ -7,6 +7,7 @@ import { googlePlaceUrl, programGroup, whatsappHref } from '../lib/centers.ts'
 import { centerPath } from '../lib/paths.ts'
 import { centerCountryId, countryName } from '../lib/places.ts'
 import type { Center } from '../types/center.ts'
+import PromotedLabel from './PromotedLabel.tsx'
 import RatingStars from './RatingStars.tsx'
 import SafeImage from './SafeImage.tsx'
 
@@ -18,9 +19,11 @@ type CenterCardProps = {
   onShowOnMap?: (id: string) => void
   /** h3 when the card sits under a section heading. h2 when the card is the section. */
   heading?: 'h2' | 'h3'
+  /** True only in a paid placement. */
+  promoted?: boolean
 }
 
-export default function CenterCard({ center, selected, onHover, onShowOnMap, heading = 'h2' }: CenterCardProps) {
+export default function CenterCard({ center, selected, onHover, onShowOnMap, heading = 'h2', promoted = false }: CenterCardProps) {
   const { lang, t } = useLanguage()
   const name = center.name[lang]
   const message = `${t.whatsappText} ${name}`
@@ -29,7 +32,7 @@ export default function CenterCard({ center, selected, onHover, onShowOnMap, hea
   return (
     <article
       id={`center-${center.id}`}
-      className={selected ? 'center-card is-selected' : 'center-card'}
+      className={`center-card${promoted ? ' center-card--promoted' : ''}${selected ? ' is-selected' : ''}`}
       onMouseEnter={() => onHover(center.id)}
       onMouseLeave={() => onHover(null)}
     >
@@ -45,6 +48,7 @@ export default function CenterCard({ center, selected, onHover, onShowOnMap, hea
       </Link>
 
       <div className="center-card__body">
+        {promoted ? <PromotedLabel /> : null}
         <p className="kicker">
           {center.city[lang]} · {countryName(centerCountryId(center), lang)} · {t.program[programGroup(center)].title}
         </p>

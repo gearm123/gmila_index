@@ -17,6 +17,7 @@ import { hebrewNameOrder } from '../lib/centers.ts'
 import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { therapistCompareEntry } from '../lib/compareEntry.ts'
 import { centerPath, therapistPath } from '../lib/paths.ts'
+import { topicPromoted } from '../lib/promotion.ts'
 import { hubsForTopic, nearbyCities } from '../seo/links.ts'
 import { faqJsonLd, faqsForTopic } from '../seo/faqs.ts'
 import { locationIsFilled } from '../seo/filled.ts'
@@ -58,6 +59,10 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
     () => pageItems.slice().sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang) || a.id.localeCompare(b.id)),
     [pageItems, lang],
   )
+  const promoted = useMemo(() => topicPromoted(topic), [topic])
+  const pinned = page === 1 ? promoted : []
+  const rest = matches.filter((center) => !promoted.includes(center))
+  const shown = [...pinned, ...rest]
   const people = useMemo(() => (page === 1 ? therapistsForTopic(topic) : []), [topic, page])
   const faqItems = useMemo(
     () => (page === 1 ? faqsForTopic(topic, ordered, therapistsForTopic(topic)) : []),
@@ -124,11 +129,11 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
     (item) => item != null,
   )
 
-  const list = matches.length > 0 ? (
+  const list = shown.length > 0 ? (
     <section className="band" aria-label={shape === 'article' ? copy.listHeading : topic.h1[lang]}>
       {shape === 'article' || topic.group === 'city' ? <h2 className="list-heading">{copy.listHeading}</h2> : null}
       <CentersMap
-        centers={matches}
+        centers={shown}
         highlightedId={selectedId}
         selectedId={selectedId}
         onSelect={(id) => setSelectedId((current) => (current === id ? null : id))}
@@ -136,8 +141,9 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
       />
       <ListingPages base={base} page={page} pages={pages} label={t.pager.nav} prev={t.pager.prev} next={t.pager.next} />
       <div className="feature-list">
-        {matches.map((center) => (
+        {shown.map((center) => (
           <CenterCard
+            promoted={pinned.includes(center)}
             key={center.id}
             heading={shape === 'article' || topic.group === 'city' ? 'h3' : 'h2'}
             center={center}

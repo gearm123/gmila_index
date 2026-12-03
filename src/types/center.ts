@@ -54,7 +54,19 @@ export type CenterVideo = { provider: 'youtube' | 'vimeo'; id: string; title: Lo
 export type CenterPress = { title: string; url: string; outlet: string; date?: string; summary: Localized }
 export type CenterFaq = { q: Localized; a: Localized }
 
+/** Paid placement. Active while `until` is the build date or later. */
+export type Promotion = {
+  tier: 'spotlight' | 'boost'
+  /** YYYY-MM-DD, inclusive. */
+  until: string
+  /** City page slugs, e.g. tel-aviv. Empty means the listing's own city. */
+  cities?: string[]
+  /** Focus or program page slugs, e.g. alcohol or detox. Empty means the listing's own tags. */
+  types?: string[]
+}
+
 export type Center = {
+  promotion?: Promotion
   featured?: boolean
   officialSite?: string
   /** Paragraphs are separated by a blank line. */

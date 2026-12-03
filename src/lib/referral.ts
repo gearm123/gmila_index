@@ -1,4 +1,5 @@
 import type { ConversionListing } from './conversions.ts'
+import { isPromotedId } from './promotion.ts'
 
 export type ReferralMethod = 'phone' | 'whatsapp' | 'email' | 'website' | 'maps'
 
@@ -22,6 +23,7 @@ export function referral(method: ReferralMethod, href: string, provider: Convers
       provider_name: provider.name,
       provider_type: provider.type,
       page: window.location.pathname,
+      promoted: isPromotedId(provider.id),
     })
     after?.()
   }

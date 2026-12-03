@@ -1,10 +1,11 @@
-import type { FocusArea, Localized } from './center.ts'
+import type { FocusArea, Localized, Promotion } from './center.ts'
 
 /** A method named on the therapist’s own site. A method that was not published is not a page. */
 export const THERAPY_METHODS = ['cbt', 'dynamic'] as const
 export type TherapyMethod = (typeof THERAPY_METHODS)[number]
 
 export type Therapist = {
+  promotion?: Promotion
   id: string
   slug: string
   name: Localized

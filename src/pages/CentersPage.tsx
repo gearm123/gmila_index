@@ -31,6 +31,7 @@ import {
 } from '../lib/centers.ts'
 import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { centerPath } from '../lib/paths.ts'
+import { directoryPromoted } from '../lib/promotion.ts'
 import { PROGRAM_GROUPS } from '../types/center.ts'
 import { isAreaId } from '../lib/places.ts'
 import { useViewport } from '../lib/viewport.ts'
@@ -159,7 +160,10 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
   const narrowed = Boolean(q || areaId || countryId || cityId || care || kind || focus || funded || religious || minRating || sort !== 'rating')
   const paging = mode === 'catalog' && !narrowed
   const page = pageNumber ?? 1
-  const visible = paging ? slicePage(sequence, page) : listed
+  const promoted = paging ? directoryPromoted() : []
+  const visible = paging ? slicePage(sequence, page).filter((center) => !promoted.includes(center)) : listed
+  const pinned = page === 1 ? promoted : []
+  const mapped = [...pinned, ...visible]
 
   useEffect(() => {
     if (mode === 'catalog' && pageParam === '1') navigate(localePath('/centers/', lang), { replace: true })
@@ -308,7 +312,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
         }}
       />
 
-      {visible.length === 0 ? (
+      {mapped.length === 0 ? (
         <div className="empty">
           <h2>{t.filters.emptyTitle}</h2>
           <p>{t.filters.emptyText}</p>
@@ -318,6 +322,17 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
       {pager}
       <div className={`directory directory--${view}`}>
         <div className="directory__list">
+          {pinned.map((center) => (
+            <CenterCard
+              key={center.id}
+              heading="h2"
+              center={center}
+              promoted
+              selected={selectedId === center.id}
+              onHover={setHoverId}
+              onShowOnMap={showOnMap}
+            />
+          ))}
           {PROGRAM_GROUPS.filter((group) => !kind || group === kind).map((group) => {
             const items = visible.filter((center) => programGroup(center) === group)
             if (items.length === 0) return null
@@ -347,7 +362,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
         {view === 'list' ? null : (
           <div className="directory__map" id="directory-map">
             <CentersMap
-              centers={visible}
+              centers={mapped}
               highlightedId={hoverId ?? selectedId}
               selectedId={selectedId}
               onSelect={(id) => {

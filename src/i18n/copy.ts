@@ -563,6 +563,7 @@ export const copy: Record<Lang, Copy> = {
             'אין כאן ציון שמחושב מהשורות. דירוג גוגל הוא הציון שפורסם בכרטיס התואם. אם לא נמצא כרטיס תואם, אין כוכבים.',
           ],
         },
+        { id: 'promoted', heading: 'רישומים מקודמים', paragraphs: ['חלק מהרישומים באתר בתשלום ומסומנים „מקודם”. זה אינו משפיע על ההמלצות שלנו.'] },
       ],
     },
     contact: {
@@ -967,6 +968,7 @@ export const copy: Record<Lang, Copy> = {
             'No score is calculated from the lines. A Google rating is the score published on the matching listing. If no listing matched, there are no stars.',
           ],
         },
+        { id: 'promoted', heading: 'Promoted listings', paragraphs: ['Some listings are paid and are marked “Promoted”. This does not affect our recommendations.'] },
       ],
     },
     contact: {

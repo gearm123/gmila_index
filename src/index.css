@@ -1456,3 +1456,35 @@ html[dir='ltr'] .center-card h3 {
   font-size: 0.9rem;
 }
 
+
+.lead-popup {
+  width: min(30rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.lead-popup::backdrop {
+  background: rgb(17 17 17 / 0.6);
+}
+
+.lead-popup__body {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.lead-popup__head {
+  display: flex;
+  gap: 0.75rem;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.lead-emergency {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}

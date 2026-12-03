@@ -4,6 +4,7 @@ import CompareBar from '../components/CompareBar.tsx'
 import Link from '../components/LocaleLink.tsx'
 import Footer from '../components/Footer.tsx'
 import Header from '../components/Header.tsx'
+import LeadPopup from '../components/LeadPopup.tsx'
 import MobileHeader from '../components/MobileHeader.tsx'
 import MobileNav from '../components/MobileNav.tsx'
 import ScrollToTop from '../components/ScrollToTop.tsx'
@@ -39,7 +40,7 @@ export default function Layout() {
       <Footer />
       <CompareBar />
       <MobileNav />
-
+      <LeadPopup />
     </>
   )
 }

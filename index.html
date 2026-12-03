@@ -41,6 +41,23 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KQLCRCKV"
     title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+    <!-- Netlify Forms detection for the lead form -->
+    <form name="lead-capture" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="subject" />
+      <input type="text" name="service" />
+      <input type="text" name="name" />
+      <input type="text" name="phone" />
+      <input type="text" name="email" />
+      <input type="text" name="who" />
+      <input type="text" name="message" />
+      <input type="text" name="centerName" />
+      <input type="text" name="centerId" />
+      <input type="text" name="consent" />
+      <input type="text" name="pageUrl" />
+      <input type="text" name="date" />
+      <input type="text" name="recipientEmail" />
+      <input type="text" name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

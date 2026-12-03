@@ -24,7 +24,7 @@ export default function GuidesPage() {
         title={metaTitle(copy.title, lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'גמילה, עיר ושאלה' : 'rehab, a city, and a question')}
         description={metaDescription(
           copy.lede,
-          lang === 'he' ? 'כל רשימה מקשרת לכרטיסים שפורסמו. זו אינה המלצה רפואית.' : 'Each list links to the cards that were published. This is not a medical recommendation.',
+          lang === 'he' ? 'ייעוץ ללא עלות יכול לעזור לבחור.' : 'A free consultation can help you choose.',
         )}
         path="/guides/"
         jsonLd={[
@@ -52,7 +52,7 @@ export default function GuidesPage() {
         <p className="site-footer__emergency">{t.footer.emergency}</p>
       </article>
       {guideGroups.map((group) => {
-        const topics = topicsInGroup(group.id)
+        const topics = topicsInGroup(group.id).filter((topic) => topic.slug !== 'what-we-cover')
         if (topics.length === 0) return null
         return (
           <section key={group.id} className="band" aria-labelledby={`guide-${group.id}`}>

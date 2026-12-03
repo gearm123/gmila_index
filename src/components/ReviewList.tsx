@@ -6,12 +6,12 @@ function publishedNote(center: Center): CenterQuote {
   return {
     quote: center.summary,
     by: {
-      he: 'תיאור שפורסם במקור הכרטיס. זו אינה ביקורת של מטופל.',
-      en: 'The description published for this card. This is not a patient review.',
+      he: 'תיאור המסגרת',
+      en: 'About the program',
     },
     detail: {
-      he: `${center.description.he} פיקוח: ${center.supervision.he} ${center.source.he}`,
-      en: `${center.description.en} Supervision: ${center.supervision.en} ${center.source.en}`,
+      he: center.description.he,
+      en: center.description.en,
     },
     sourceUrl: center.sourceUrl,
   }
@@ -29,9 +29,7 @@ export default function ReviewList({ center }: { center: Center }) {
       </p>
       <ul className="quotes">
         {items.map((item, index) => {
-          const detail = item.detail?.[lang] ?? (lang === 'he'
-            ? `השורה למעלה היא הנוסח שפורסם. ${item.by.he} ${center.source.he}`
-            : `The line above is the published wording. ${item.by.en} ${center.source.en}`)
+          const detail = item.detail?.[lang] ?? item.by[lang]
           const href = item.sourceUrl || center.sourceUrl
           return (
             <li key={`${item.by.en}-${index}`}>

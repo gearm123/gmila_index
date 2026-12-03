@@ -164,7 +164,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
         title={pagedTitle(topic.title[lang], page, t.pager.page)}
         description={topic.description[lang]}
         path={path}
-        index={topic.group !== 'city' || locationIsFilled(ordered)}
+        index={topic.slug !== 'what-we-cover' && (topic.group !== 'city' || locationIsFilled(ordered))}
         jsonLd={structured}
       />
       <article className="prose">

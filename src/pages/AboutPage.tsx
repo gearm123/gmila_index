@@ -14,10 +14,10 @@ export default function AboutPage() {
   return (
     <>
       <Seo
-        title={metaTitle(t.about.title, lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'מי מפרסם ואיך נבחרת' : 'who runs the site')}
+        title={metaTitle(t.about.title, lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'עזרה במציאת טיפול' : 'help finding care')}
         description={metaDescription(
           t.about.summary,
-          lang === 'he' ? 'שדה שלא פורסם נשאר ריק. האתר אינו ייעוץ רפואי.' : 'An unpublished field stays empty. The site is not medical advice.',
+          lang === 'he' ? 'ייעוץ ללא עלות לבחירת מסגרת.' : 'A free consultation to help you choose.',
         )}
         path="/about/"
         jsonLd={breadcrumbJsonLd(crumbs, lang)}

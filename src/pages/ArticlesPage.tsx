@@ -24,7 +24,7 @@ export default function ArticlesPage() {
         title={metaTitle(copy.title, lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'מהאתר של המרכז או המטפל' : 'from their own site')}
         description={metaDescription(
           copy.lede,
-          lang === 'he' ? 'זו אינה המלצה רפואית, והטקסט המלא נשאר באתר שפרסם אותו.' : 'This is not a medical recommendation, and the full text stays on the site that published it.',
+          lang === 'he' ? 'הטקסט המלא נמצא באתר שפרסם אותו.' : 'The full text is on the site that published it.',
         )}
         path="/articles/"
         jsonLd={[

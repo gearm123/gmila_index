@@ -238,7 +238,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
       <Seo
         title={
           mode === 'map'
-            ? metaTitle(lang === 'he' ? 'מפת המרכזים' : 'Map of the centers', lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'לפי הכרטיסים שפורסמו במדריך' : 'from published cards')
+            ? metaTitle(lang === 'he' ? 'מפת המרכזים' : 'Map of the centers', lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'לפי אזור' : 'by area')
             : pagedTitle(
                 metaTitle(t.meta.centersH1, lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'כל הכרטיסים שבמדריך הפתוח' : 'every card on one list'),
                 paging ? page : 1,
@@ -246,8 +246,8 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
               )
         }
         description={metaDescription(
-          mode === 'map' ? (lang === 'he' ? 'מפת המרכזים בישראל לפי הכרטיסים שפורסמו.' : 'A map of centers in Israel from the cards that were published.') : t.meta.centersLede,
-          lang === 'he' ? 'לכל עיר ולכל סוג יש עמוד משלו. זו אינה המלצה רפואית.' : 'Each city and each type has its own page. This is not a medical recommendation.',
+          mode === 'map' ? (lang === 'he' ? 'מפת מרכזי הגמילה בישראל.' : 'A map of rehab centers in Israel.') : t.meta.centersLede,
+          lang === 'he' ? 'ייעוץ ללא עלות יכול לעזור לבחור.' : 'A free consultation can help you choose.',
         )}
         path={mode === 'map' ? '/map/' : catalogPath}
         index={mode === 'catalog' && q.trim().length === 0}
@@ -273,8 +273,8 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
         <p className="lede">
           {mode === 'map'
             ? lang === 'he'
-              ? 'מפת המרכזים בישראל לפי הכרטיסים שפורסמו.'
-              : 'A map of centers in Israel from the cards that were published.'
+              ? 'מפת מרכזי הגמילה בישראל.'
+              : 'A map of rehab centers in Israel.'
             : t.meta.centersLede}
         </p>
       </header>

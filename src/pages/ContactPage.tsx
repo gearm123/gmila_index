@@ -10,7 +10,7 @@ import { serviceCards } from '../seo/services.ts'
 
 const text = {
   he: {
-    description: 'ייעוץ טלפוני ופנים אל פנים ללא עלות וסיור מודרך במרכזי גמילה בישראל. זה אינו קו חירום והאתר אינו ייעוץ רפואי.',
+    description: 'ייעוץ טלפוני ופנים אל פנים ללא עלות וסיור מודרך במרכזי גמילה בישראל. זה אינו קו חירום.',
     choose: 'לבחירה',
     form: 'השאירו פרטים',
     other: 'דרכים נוספות ליצור קשר',
@@ -18,7 +18,7 @@ const text = {
     email: 'אימייל',
   },
   en: {
-    description: 'Free phone and face-to-face consultations and guided tours of rehab centers in Israel. Not an emergency line or medical advice.',
+    description: 'Free phone and face-to-face consultations and guided tours of rehab centers in Israel. Not an emergency line.',
     choose: 'Choose',
     form: 'Leave your details',
     other: 'Other ways to reach us',

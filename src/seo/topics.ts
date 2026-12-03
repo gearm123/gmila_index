@@ -792,17 +792,17 @@ export const guideGroups: { id: TopicGroup; label: Localized; note: Localized }[
   {
     id: 'focus',
     label: { he: 'לפי סוג ההתמכרות', en: 'By addiction' },
-    note: { he: 'מאמר, ואחריו הכרטיסים שפורסמו.', en: 'An article, then the cards that were published.' },
+    note: { he: 'מידע על ההתמכרות ומסגרות מתאימות.', en: 'About the addiction, and programs that treat it.' },
   },
   {
     id: 'program',
     label: { he: 'לפי סוג המסגרת', en: 'By type of program' },
-    note: { he: 'רשימת המסגרות מהסוג הזה.', en: 'A list of programs of this type.' },
+    note: { he: 'מה כולל כל סוג טיפול ולמי הוא מתאים.', en: 'What each type of care involves and who it suits.' },
   },
   {
     id: 'city',
     label: { he: 'לפי עיר', en: 'By city' },
-    note: { he: 'עמוד עיר רק כשפורסמו לפחות שלוש מסגרות.', en: 'A city page only when at least three programs were published.' },
+    note: { he: 'מסגרות טיפול קרוב לבית.', en: 'Treatment programs close to home.' },
   },
   {
     id: 'therapy',
@@ -868,6 +868,7 @@ export function sitemapPaths(): { path: string; kind: SitemapKind }[] {
   for (const path of pagedPaths('/centers/', centers.length)) rows.push({ path, kind: 'listings' })
   for (const path of pagedPaths('/therapists/', therapists.length)) rows.push({ path, kind: 'listings' })
   for (const topic of allTopics()) {
+    if (topic.slug === 'what-we-cover') continue
     if (topic.group === 'city' && !locationIsFilled(centersForTopic(topic))) continue
     const kind = sitemapKind(topic)
     const base = topicPath(topic)
@@ -899,7 +900,7 @@ export function unfilledPaths(): string[] {
     ...centers.map((center) => centerPath(center)),
     ...therapists.map((person) => therapistPath(person.slug)),
     ...allTopics()
-      .filter((topic) => topic.group === 'city')
+      .filter((topic) => topic.group === 'city' || topic.slug === 'what-we-cover')
       .flatMap((topic) => {
         const base = topicPath(topic)
         return [base, ...pagedPaths(base, centersForTopic(topic).length)]

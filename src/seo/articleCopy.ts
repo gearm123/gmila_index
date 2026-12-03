@@ -33,9 +33,9 @@ export const articleCopy: Record<
 > = {
   he: {
     nav: 'מאמרים',
-    kicker: 'מהאתר שלהם',
-    title: 'מאמרים שפורסמו',
-    lede: 'מאמרים שעמוד של מרכז או של מטפל פרסם באתר שלו. הטקסט נשאר שם. מסגרת בלי מאמר פומבי לא מופיעה כאן.',
+    kicker: 'לקריאה נוספת',
+    title: 'מאמרים',
+    lede: 'מאמרים של מרכזים ומטפלים על התמכרות וטיפול.',
     empty: 'לכרטיס הזה אין מאמר פומבי ברשימה.',
     onSite: 'למאמר באתר שלהם',
     published: 'פורסם',
@@ -47,9 +47,9 @@ export const articleCopy: Record<
   },
   en: {
     nav: 'Articles',
-    kicker: 'From their own site',
-    title: 'Articles they published',
-    lede: 'Articles a center or a therapist published on their own site. The text stays there. A provider with no public article is not listed.',
+    kicker: 'Further reading',
+    title: 'Articles',
+    lede: 'Articles by centers and therapists on addiction and treatment.',
     empty: 'This card has no public article in the list.',
     onSite: 'Read it on their site',
     published: 'Published',

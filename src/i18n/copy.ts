@@ -228,7 +228,7 @@ export const copy: Record<Lang, Copy> = {
       kicker: 'מדריך לגמילה בישראל',
       title: 'מרכזי גמילה בישראל',
       script: 'כולל מרפאות ויום',
-      lede: 'אשפוזיות, קהילות, מרפאות של קופות החולים ומרכזי יום שפורסמו. דירוג גוגל רק כשהכרטיס תואם.',
+      lede: 'מוצאים מרכזי גמילה, מרפאות ומרכזי יום בכל הארץ, עם ייעוץ ללא עלות.',
       search: 'חיפוש לפי שם או עיר',
       searchButton: 'חיפוש',
       all: 'לכל המרכזים',
@@ -373,7 +373,7 @@ export const copy: Record<Lang, Copy> = {
       },
       months: {
         title: 'גמילה של כמה חודשים',
-        text: 'פנימייה או קהילה טיפולית. משך מדויק מופיע בכרטיס רק אם המקור מפרסם אותו.',
+        text: 'פנימייה או קהילה טיפולית לשהות ממושכת, למי שזקוק למסגרת ולליווי לאורך זמן.',
       },
       day: {
         title: 'טיפול יומי',
@@ -385,7 +385,7 @@ export const copy: Record<Lang, Copy> = {
       },
       detox: {
         title: 'גמילה רפואית קצרה',
-        text: 'אשפוזית של שבועות, או קליטת חירום. זו אינה תוכנית של כמה חודשים.',
+        text: 'שלב קצר של גמילה גופנית בהשגחה רפואית, לרוב לפני המשך הטיפול.',
       },
     },
     focus: {
@@ -449,7 +449,7 @@ export const copy: Record<Lang, Copy> = {
     },
     compare: {
       title: 'השוואה',
-      note: 'עד שלוש רשומות. מוצג רק מה שפורסם. זו אינה המלצה.',
+      note: 'אפשר להשוות עד שלוש מסגרות זו לצד זו.',
       show: 'הצגת ההשוואה',
       hide: 'סגירת ההשוואה',
       clear: 'ניקוי',
@@ -485,13 +485,13 @@ export const copy: Record<Lang, Copy> = {
       reviewOpen: 'הסבר מלא',
       reviewClose: 'סגירה',
       reviewNote:
-        'קורא אינו יכול להשאיר כאן ביקורת. שורה מופיעה רק כקיצור של ביקורת גוגל שתואמת לכרטיס, או כמשפט שהמסגרת פרסמה באתר שלה. האתר אינו מבקש ביקורת, אינו משלם עליה, ואינו מפרסם ביקורת שניתנה תמורת הטבה.',
-      reviewPolicy: 'איך בודקים ביקורת',
+        'ביקורת היא חוויה אישית. כדאי לשאול את המסגרת איך נראה הטיפול אצלה.',
+      reviewPolicy: 'על הביקורות',
       branches: 'סניפים וטלפונים',
-      noRating: 'לא נמצא דירוג גוגל למרכז הזה.',
+      noRating: 'אין דירוג גוגל.',
       source: 'מקור',
       related: 'מרכזים דומים בסביבה',
-      relatedNote: 'מסגרות באותה עיר, ואחר כך הקרובות ביותר לפי המיקום שפורסם. זו אינה המלצה.',
+      relatedNote: 'אפשרויות נוספות באותה עיר ובסביבה.',
     },
     form: {
       name: 'שם',
@@ -526,41 +526,29 @@ export const copy: Record<Lang, Copy> = {
     },
     about: {
       kicker: 'המדריך',
-      title: 'איך לקרוא את האתר',
-      script: 'מי מפרסם את המדריך, לשם מה הוא קיים, ואיך נכנסת אליו מסגרת.',
-      summary: 'את המדריך מפרסמת GMILA. זה אינו משרד הבריאות, אינו מרכז מהרשימה, ואינו מטפל מהרשימה.',
+      title: 'אודות GMILA',
+      script: 'עוזרים למצוא טיפול בהתמכרויות בישראל.',
+      summary: 'מציאת מרכזי גמילה, מרפאות ומטפלים בהתמכרויות בישראל, עם ייעוץ ללא עלות.',
       sections: [
         {
-          heading: 'מי מפעיל את האתר',
+          heading: 'איך אנחנו עוזרים',
           paragraphs: [
-            'את המדריך מפרסמת GMILA. זה אינו משרד הבריאות, אינו מרכז מהרשימה, ואינו מטפל מהרשימה.',
-            'שאלה על המדריך נשלחת מעמוד צור קשר. פנייה למסגרת נפתחת מהכרטיס שלה.',
+            'כאן אפשר למצוא מרכזי גמילה, מרפאות, מרכזי יום ומטפלים בהתמכרויות בכל הארץ, ולפנות אליהם.',
+            'לא בטוחים מה מתאים? ייעוץ ללא עלות יכול לעזור לבחור. אפשר לפנות מעמוד צור קשר.',
           ],
         },
         {
-          heading: 'לשם מה המדריך',
+          heading: 'איך בוחרים מסגרת',
           paragraphs: [
-            'המדריך נועד כדי שיהיה אפשר לראות, בישראל, אילו מסגרות ואילו מטפלים פרסמו פרטים בעצמם, ואיזה שדה נשאר ריק. אין כאן דירוג ואין הבטחה לתוצאה. האתר אינו קובע מקום במסגרת.',
-            'עברית נמצאת תחת /he/ ואנגלית תחת /en/, וכל עמוד מצביע על השפה השנייה. האתר אינו ייעוץ רפואי ואינו שירות חירום.',
-          ],
-        },
-        {
-          heading: 'איך נבחרת מסגרת',
-          paragraphs: [
-            'מרכז נכנס כשהוא מופיע במאגר משרד הבריאות שהורד ב־10 בנובמבר 2026, או כשאתר שלו מפרסם טיפול בהתמכרות בישראל. הכרטיס מעתיק רק את מה שהמקור פרסם. טלפון, מחיר או דירוג שלא פורסמו נשארים ריקים. דירוג גוגל מופיע רק כשנמצא כרטיס גוגל תואם.',
-            'מטפל נכנס כשאתר שלו מפרסם טיפול בהתמכרויות, עם טלפון, ומחיר כשהוא פורסם. זו אינה רשימה של כל המטפלים בישראל.',
-            'עמוד עיר נפתח רק כשפורסמו לפחות שלוש מסגרות. עמוד שיטת טיפול נפתח רק כשלפחות שני אתרים של מטפלים פרסמו את השיטה. אין עמוד לטיפול זוגי, ואין מרכזים מחוץ לישראל. הופעה ברשימה אינה המלצה.',
-            'מרכז יום עירוני של משרד הרווחה שאין לו כתובת במאגר מגיע דרך העובד הסוציאלי ביחידת ההתמכרויות ברשות.',
+            'יש כמה סוגי טיפול: גמילה גופנית בהשגחה רפואית, שהות בקהילה או בפנימייה, טיפול יומי ומרפאה. ההתאמה תלויה בחומר או בהתנהגות, במצב הבריאותי ובתמיכה בבית.',
+            'צעד ראשון מקובל הוא שיחת היכרות והערכה, שבה אפשר לשאול על התוכנית, המשך הליווי והעלות.',
           ],
         },
         {
           id: 'reviews',
           heading: 'ביקורות',
           paragraphs: [
-            'קורא אינו יכול להשאיר ביקורת באתר הזה. אין טופס לכך, ואין תור של ביקורות שמחכות לפרסום.',
-            'שורה בכרטיס היא קיצור של ביקורת גוגל, ורק כשכרטיס הגוגל תואם למרכז, או משפט שהמסגרת פרסמה באתר שלה. השורה שמתחת אומרת איזה מהם. בפתיחה כתוב אם פורסם שם. משפט מאתר המסגרת אינו מסומן כביקורת של מטופל.',
-            'המדריך אינו פונה בבקשה לביקורת, אינו משלם על ביקורת, ואינו מפרסם ביקורת שניתנה תמורת הנחה, מתנה, או כתנאי לטיפול. מסגרת אינה יכולה לשלוח ביקורת על עצמה כדי שתוצג כביקורת של מטופל.',
-            'אין כאן ציון שמחושב מהשורות. דירוג גוגל הוא הציון שפורסם בכרטיס התואם. אם לא נמצא כרטיס תואם, אין כוכבים.',
+            'ביקורת משקפת חוויה של אדם אחד. כדאי לקרוא אותה לצד שיחה ישירה עם המסגרת.',
           ],
         },
         { id: 'promoted', heading: 'רישומים מקודמים', paragraphs: ['חלק מהרישומים באתר בתשלום ומסומנים „מקודם”. זה אינו משפיע על ההמלצות שלנו.'] },
@@ -632,7 +620,7 @@ export const copy: Record<Lang, Copy> = {
       kicker: 'An Israel directory',
       title: 'Rehab centers in Israel',
       script: 'clinics and day programs too',
-      lede: 'Detox wards, communities, health-fund clinics, and published day programs. A Google rating only when the listing matches.',
+      lede: 'Find rehab centers, clinics, and day programs across Israel, with a free consultation.',
       search: 'Search by name or city',
       searchButton: 'Search',
       all: 'All centers',
@@ -777,7 +765,7 @@ export const copy: Record<Lang, Copy> = {
       },
       months: {
         title: 'A few months',
-        text: 'A residential program or therapeutic community. The card states a length only when the source publishes one.',
+        text: 'A residential program or therapeutic community for a longer stay, for people who need structure and support over time.',
       },
       day: {
         title: 'Daily care',
@@ -789,7 +777,7 @@ export const copy: Record<Lang, Copy> = {
       },
       detox: {
         title: 'Short medical detox',
-        text: 'A ward of weeks, or emergency intake. This is not a program of several months.',
+        text: 'A short stage of physical detox under medical supervision, usually followed by further treatment.',
       },
     },
     focus: {
@@ -853,7 +841,7 @@ export const copy: Record<Lang, Copy> = {
     },
     compare: {
       title: 'Compare',
-      note: 'Up to three listings. Only what was published is shown. This is not a recommendation.',
+      note: 'Compare up to three programs side by side.',
       show: 'Show comparison',
       hide: 'Close comparison',
       clear: 'Clear',
@@ -889,13 +877,13 @@ export const copy: Record<Lang, Copy> = {
       reviewOpen: 'Read the explanation',
       reviewClose: 'Hide the explanation',
       reviewNote:
-        'A reader cannot leave a review here. A line appears only as a shortened Google review when that listing matches the card, or as a sentence the program published on its own site. The site does not ask for a review, does not pay for one, and does not publish a review given for a benefit.',
-      reviewPolicy: 'How a review is checked',
+        'A review is one personal experience. Ask the program what treatment there looks like.',
+      reviewPolicy: 'About reviews',
       branches: 'Branches and phones',
-      noRating: 'No Google rating was found for this center.',
+      noRating: 'No Google rating.',
       source: 'Source',
       related: 'Similar centers nearby',
-      relatedNote: 'Programs in the same city, then the nearest by published location. This is not a recommendation.',
+      relatedNote: 'More options in the same city and nearby.',
     },
     form: {
       name: 'Name',
@@ -931,41 +919,29 @@ export const copy: Record<Lang, Copy> = {
     },
     about: {
       kicker: 'The directory',
-      title: 'How to read this site',
-      script: 'Who publishes the directory, what it is for, and how a program is included.',
-      summary: 'GMILA publishes this directory, not the Health Ministry or a listed program.',
+      title: 'About GMILA',
+      script: 'Helping you find addiction treatment in Israel.',
+      summary: 'Find rehab centers, clinics, and addiction therapists in Israel, with a free consultation.',
       sections: [
         {
-          heading: 'Who runs the site',
+          heading: 'How we help',
           paragraphs: [
-            'GMILA publishes this directory. It is not the Health Ministry, not a center on the list, and not a therapist on the list.',
-            'A question about the directory goes to the contact page. A question for a program opens from that program’s card.',
+            'Here you can find rehab centers, clinics, day programs, and addiction therapists across Israel, and contact them.',
+            'Not sure what fits? A free consultation can help you choose. Reach us from the contact page.',
           ],
         },
         {
-          heading: 'What the directory is for',
+          heading: 'Choosing a program',
           paragraphs: [
-            'The directory exists so a reader in Israel can see which programs and which therapists published their own details, and which field was left empty. There is no ranking and no promised outcome. The site does not reserve a place in a program.',
-            'Hebrew is under /he/ and English under /en/, and each page points at the other language. The site is not medical advice and it is not an emergency service.',
-          ],
-        },
-        {
-          heading: 'How a program is included',
-          paragraphs: [
-            'A center is included when it appears in the Health Ministry register downloaded on 10 November 2026, or when its own site publishes addiction treatment in Israel. The card copies only what that source published. A phone, a price, or a rating that was not published stays empty. A Google rating appears only when a matching Google listing was found.',
-            'A therapist is included when their own site publishes addiction treatment, with a phone number and a price when one is published. This is not a list of every therapist in Israel.',
-            'A city page opens only when at least three programs were published. A therapy-method page opens only when at least two therapists’ sites published that method. There is no couples-therapy page, and no centers outside Israel. A place on the list is not a recommendation.',
-            'A municipal welfare day center with no address in the register is reached through the addiction social worker in the local authority.',
+            'There are several kinds of care: physical detox under medical supervision, a stay in a residential community, daily treatment, and a clinic. What fits depends on the substance or behavior, your health, and the support you have at home.',
+            'A common first step is an intake conversation and assessment, where you can ask about the program, follow-up care, and cost.',
           ],
         },
         {
           id: 'reviews',
           heading: 'Reviews',
           paragraphs: [
-            'A reader cannot leave a review on this site. There is no form for it, and there is no queue of reviews waiting to be published.',
-            'A line on a card is a shortened Google review, and only when the Google listing matches the center, or a sentence the program published on its own site. The line under it says which. Opening it says whether a name was published. A sentence from the program’s site is not labeled as a patient’s review.',
-            'The directory does not request a review, does not pay for a review, and does not publish a review given for a discount, a gift, or as a condition of treatment. A program cannot send a review of itself to be shown as a patient’s review.',
-            'No score is calculated from the lines. A Google rating is the score published on the matching listing. If no listing matched, there are no stars.',
+            'A review reflects one person’s experience. Read it alongside a direct conversation with the program.',
           ],
         },
         { id: 'promoted', heading: 'Promoted listings', paragraphs: ['Some listings are paid and are marked “Promoted”. This does not affect our recommendations.'] },

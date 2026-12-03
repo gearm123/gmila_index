@@ -43,10 +43,8 @@ export default function HomePage() {
       <Seo
         title={metaTitle(t.hero.title, '', lang === 'he' ? 'אשפוזיות, מרפאות ומרכזי יום' : 'detox, clinics, and care')}
         description={metaDescription(
-          t.hero.lede,
-          lang === 'he'
-            ? 'הכתובת והטלפון מופיעים רק אם פורסמו. זו אינה המלצה רפואית.'
-            : 'The address and phone appear only when they were published. This is not a medical recommendation.',
+          lang === 'he' ? 'מוצאים מרכזי גמילה, מרפאות ומטפלים בהתמכרויות בכל הארץ.' : 'Find rehab centers, clinics, and addiction therapists across Israel.',
+          lang === 'he' ? 'ייעוץ ללא עלות לבחירת הטיפול המתאים.' : 'A free consultation helps you choose the right care.',
         )}
         path="/"
       />
@@ -162,7 +160,7 @@ export default function HomePage() {
           <p className="lede">{guideCopy[lang].lede}</p>
         </div>
         {guideGroups.map((group) => {
-          const all = topicsInGroup(group.id)
+          const all = topicsInGroup(group.id).filter((topic) => topic.slug !== 'what-we-cover')
           const topics =
             group.id === 'city' ? [...all].sort((a, b) => centersForTopic(b).length - centersForTopic(a).length).slice(0, 15) : all
           if (topics.length === 0) return null

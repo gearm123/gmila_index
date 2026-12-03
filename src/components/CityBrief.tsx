@@ -84,8 +84,8 @@ export default function CityBrief({ place, centers }: { place: string; centers: 
       <h2>{lang === 'he' ? 'איך לבחור כאן' : 'How to choose here'}</h2>
       <p>
         {lang === 'he'
-          ? `הבחירה מתחילה בסוג שקיים ב${place}, אחר כך במימון הציבורי אם הכרטיס מסומן כך, ואז במחיר שפורסם בכרטיס. זו אינה המלצה רפואית.`
-          : `Start with a type that exists in ${place}, then public funding if the card is marked that way, then the price the card published. This is not a medical recommendation.`}
+          ? `הבחירה מתחילה בסוג שקיים ב${place}, אחר כך במימון הציבורי אם הכרטיס מסומן כך, ואז במחיר. ייעוץ ללא עלות יכול לעזור לבחור.`
+          : `Start with a type that exists in ${place}, then public funding if the card is marked that way, then price. A free consultation can help you choose.`}
       </p>
       {guide ? (
         <p>

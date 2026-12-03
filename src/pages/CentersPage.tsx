@@ -3,6 +3,8 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { localePath } from '../lib/locale.ts'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import CenterCard from '../components/CenterCard.tsx'
+import Link from '../components/LocaleLink.tsx'
+import { guideGroups, topicPath, topicsInGroup } from '../seo/topics.ts'
 import { breadcrumbJsonLd, pagedCrumbs } from '../seo/breadcrumbs.ts'
 import { centerSchemaType, providerItemList, providerPageUrl } from '../seo/provider.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
@@ -299,6 +301,20 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
         )}
       </div>
       {pager}
+      {mode === 'catalog' ? (
+        <section className="band" aria-labelledby="centers-cities">
+          <div className="section-head">
+            <h2 id="centers-cities">{guideGroups.find((group) => group.id === 'city')?.label[lang]}</h2>
+          </div>
+          <div className="area-grid">
+            {topicsInGroup('city').map((topic) => (
+              <Link key={topic.slug} className="area-card" to={topicPath(topic)}>
+                <strong>{topic.h1[lang]}</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   )
 }

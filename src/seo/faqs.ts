@@ -179,8 +179,8 @@ function cityFaqs(topic: Topic, list: readonly Center[]): FaqEntry[] {
         en: `How many rehab centers are there in ${place.en}?`,
       },
       answer: {
-        he: `המדריך מפרסם ${cards(facts.count, 'he')} שציינו את ${place.he}. זה אינו מפקד של כל מסגרת בעיר. עמוד עיר נפתח רק כשפורסמו לפחות ארבע.`,
-        en: `The directory publishes ${cards(facts.count, 'en')} that named ${place.en}. This is not a census of every program in the city. A city page opens only when at least four were published.`,
+        he: `המדריך מפרסם ${cards(facts.count, 'he')} שציינו את ${place.he}. זה אינו מפקד של כל מסגרת בעיר. עמוד עיר נפתח רק כשפורסמו לפחות שלוש.`,
+        en: `The directory publishes ${cards(facts.count, 'en')} that named ${place.en}. This is not a census of every program in the city. A city page opens only when at least three were published.`,
       },
     },
     {

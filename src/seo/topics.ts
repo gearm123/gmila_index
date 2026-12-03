@@ -586,8 +586,8 @@ const questions: Topic[] = [
         en: 'The CBT page and the dynamic-therapy page list only therapists whose own site publishes that method, and each name links to that card. There is no couples-therapy page, because there is no list of therapists who published that as their field.',
       },
       {
-        he: 'עמוד עיר נפתח רק כשפורסמו לפחות ארבע מסגרות באותה עיר. עיר עם פחות מזה נשארת בכרטיסים, בלי עמוד משלה.',
-        en: 'A city page opens only when at least four programs were published in that city. A city with fewer stays on the cards, without a page of its own.',
+        he: 'עמוד עיר נפתח רק כשפורסמו לפחות שלוש מסגרות באותה עיר. עיר עם פחות מזה נשארת בכרטיסים, בלי עמוד משלה.',
+        en: 'A city page opens only when at least three programs were published in that city. A city with fewer stays on the cards, without a page of its own.',
       },
       {
         he: 'לשונית המטפלים כוללת רק מי שאתר שלו מפרסם טיפול בהתמכרויות וטלפון. דומיין ציבורי מתאים לסיומת co.il, כי הקהל והמקורות הם בישראל. כתובת ההשקה היא הכתובת הקנונית של העמודים.',
@@ -672,7 +672,7 @@ function cityTopics(): Topic[] {
     counts.set(id, row)
   }
   return [...counts.entries()]
-    .filter(([, row]) => centers.filter((center) => row.ids.includes(center.cityId)).length >= 4)
+    .filter(([, row]) => centers.filter((center) => row.ids.includes(center.cityId)).length >= 3)
     .map(([slug, row]) => ({
       slug,
       group: 'city' as const,
@@ -802,7 +802,7 @@ export const guideGroups: { id: TopicGroup; label: Localized; note: Localized }[
   {
     id: 'city',
     label: { he: 'לפי עיר', en: 'By city' },
-    note: { he: 'עמוד עיר רק כשפורסמו לפחות ארבע מסגרות.', en: 'A city page only when at least four programs were published.' },
+    note: { he: 'עמוד עיר רק כשפורסמו לפחות שלוש מסגרות.', en: 'A city page only when at least three programs were published.' },
   },
   {
     id: 'therapy',

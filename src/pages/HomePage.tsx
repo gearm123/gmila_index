@@ -11,7 +11,7 @@ import { therapists } from '../data/therapists.ts'
 import { averageRating, centersByArea, filterCenters } from '../lib/centers.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
 import { articleCopy } from '../seo/articleCopy.ts'
-import { guideCopy, guideGroups, topicPath, topicsInGroup } from '../seo/topics.ts'
+import { centersForTopic, guideCopy, guideGroups, topicPath, topicsInGroup } from '../seo/topics.ts'
 import { AREA_IDS, type AreaId } from '../types/center.ts'
 import { areaName, centerAreaId } from '../lib/places.ts'
 
@@ -137,7 +137,9 @@ export default function HomePage() {
           <p className="lede">{guideCopy[lang].lede}</p>
         </div>
         {guideGroups.map((group) => {
-          const topics = topicsInGroup(group.id)
+          const all = topicsInGroup(group.id)
+          const topics =
+            group.id === 'city' ? [...all].sort((a, b) => centersForTopic(b).length - centersForTopic(a).length).slice(0, 15) : all
           if (topics.length === 0) return null
           return (
             <div key={group.id} className="guide-block">

@@ -549,7 +549,7 @@ export const copy: Record<Lang, Copy> = {
           paragraphs: [
             'מרכז נכנס כשהוא מופיע במאגר משרד הבריאות שהורד ב־10 בנובמבר 2026, או כשאתר שלו מפרסם טיפול בהתמכרות בישראל. הכרטיס מעתיק רק את מה שהמקור פרסם. טלפון, מחיר או דירוג שלא פורסמו נשארים ריקים. דירוג גוגל מופיע רק כשנמצא כרטיס גוגל תואם.',
             'מטפל נכנס כשאתר שלו מפרסם טיפול בהתמכרויות, עם טלפון, ומחיר כשהוא פורסם. זו אינה רשימה של כל המטפלים בישראל.',
-            'עמוד עיר נפתח רק כשפורסמו לפחות ארבע מסגרות. עמוד שיטת טיפול נפתח רק כשלפחות שני אתרים של מטפלים פרסמו את השיטה. אין עמוד לטיפול זוגי, ואין מרכזים מחוץ לישראל. הופעה ברשימה אינה המלצה.',
+            'עמוד עיר נפתח רק כשפורסמו לפחות שלוש מסגרות. עמוד שיטת טיפול נפתח רק כשלפחות שני אתרים של מטפלים פרסמו את השיטה. אין עמוד לטיפול זוגי, ואין מרכזים מחוץ לישראל. הופעה ברשימה אינה המלצה.',
             'מרכז יום עירוני של משרד הרווחה שאין לו כתובת במאגר מגיע דרך העובד הסוציאלי ביחידת ההתמכרויות ברשות.',
           ],
         },
@@ -953,7 +953,7 @@ export const copy: Record<Lang, Copy> = {
           paragraphs: [
             'A center is included when it appears in the Health Ministry register downloaded on 10 November 2026, or when its own site publishes addiction treatment in Israel. The card copies only what that source published. A phone, a price, or a rating that was not published stays empty. A Google rating appears only when a matching Google listing was found.',
             'A therapist is included when their own site publishes addiction treatment, with a phone number and a price when one is published. This is not a list of every therapist in Israel.',
-            'A city page opens only when at least four programs were published. A therapy-method page opens only when at least two therapists’ sites published that method. There is no couples-therapy page, and no centers outside Israel. A place on the list is not a recommendation.',
+            'A city page opens only when at least three programs were published. A therapy-method page opens only when at least two therapists’ sites published that method. There is no couples-therapy page, and no centers outside Israel. A place on the list is not a recommendation.',
             'A municipal welfare day center with no address in the register is reached through the addiction social worker in the local authority.',
           ],
         },

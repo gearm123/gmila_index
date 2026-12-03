@@ -23,8 +23,8 @@ export function therapistIsFilled(person: Therapist): boolean {
   return person.website.length > 0 && prose.length >= 180
 }
 
-/** A city page is filled when at least four listings support the count, types, and price notes. */
+/** A city page is filled when at least three listings support the count, types, and price notes. */
 export function locationIsFilled(list: readonly Center[]): boolean {
   const facts = cityFacts(list)
-  return facts.count >= 4 && facts.types.length > 0
+  return facts.count >= 3 && facts.types.length > 0
 }

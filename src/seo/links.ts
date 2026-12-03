@@ -6,7 +6,7 @@ import { centersForTopic, topicsInGroup, type Topic } from './topics.ts'
 
 const NEARBY_KM = 80
 const NEARBY_LIMIT = 4
-const RELATED_LIMIT = 6
+const RELATED_LIMIT = 4
 
 function centroid(topic: Topic): { lat: number; lng: number } | null {
   const rows = centersForTopic(topic).filter((center) => Number.isFinite(center.lat) && Number.isFinite(center.lng))
@@ -45,16 +45,22 @@ export function nearbyCities(topic: Topic): Topic[] {
     .map((row) => row.other)
 }
 
-/** Same city first, then programs that published the same focus. Not a ranking. */
+function hasPin(center: Center): boolean {
+  return Number.isFinite(center.lat) && Number.isFinite(center.lng) && (center.lat !== 0 || center.lng !== 0)
+}
+
+/** Same city first, then the nearest pins. A card without a pin falls back to a shared focus. Not a ranking. */
 export function relatedCenters(center: Center): Center[] {
   const slug = cityPathSlug(center.cityId)
-  const byName = (a: Center, b: Center) => a.name.he.localeCompare(b.name.he, 'he') || a.id.localeCompare(b.id)
+  const km = (item: Center) => (hasPin(center) && hasPin(item) ? distanceKm(center, item) : Number.MAX_VALUE)
+  const closest = (a: Center, b: Center) => km(a) - km(b) || a.name.he.localeCompare(b.name.he, 'he') || a.id.localeCompare(b.id)
   const others = centers.filter((item) => item.id !== center.id)
-  const sameCity = others.filter((item) => cityPathSlug(item.cityId) === slug).sort(byName)
-  const sameFocus = others
-    .filter((item) => cityPathSlug(item.cityId) !== slug && item.focus.some((area) => center.focus.includes(area)))
-    .sort(byName)
-  return [...sameCity, ...sameFocus].slice(0, RELATED_LIMIT)
+  const sameCity = others.filter((item) => cityPathSlug(item.cityId) === slug).sort(closest)
+  const elsewhere = others
+    .filter((item) => cityPathSlug(item.cityId) !== slug)
+    .filter((item) => (hasPin(center) ? hasPin(item) : item.focus.some((area) => center.focus.includes(area))))
+    .sort(closest)
+  return [...sameCity, ...elsewhere].slice(0, RELATED_LIMIT)
 }
 
 /** Hubs an article names, or the program and city lists that share its centers. */

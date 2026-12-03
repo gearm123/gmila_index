@@ -490,8 +490,8 @@ export const copy: Record<Lang, Copy> = {
       branches: 'סניפים וטלפונים',
       noRating: 'לא נמצא דירוג גוגל למרכז הזה.',
       source: 'מקור',
-      related: 'מסגרות קשורות',
-      relatedNote: 'מסגרות נוספות באותה עיר, ואחר כך מסגרות שפורסמו באותו תחום. זו אינה המלצה.',
+      related: 'מרכזים דומים בסביבה',
+      relatedNote: 'מסגרות באותה עיר, ואחר כך הקרובות ביותר לפי המיקום שפורסם. זו אינה המלצה.',
     },
     form: {
       name: 'שם',
@@ -893,8 +893,8 @@ export const copy: Record<Lang, Copy> = {
       branches: 'Branches and phones',
       noRating: 'No Google rating was found for this center.',
       source: 'Source',
-      related: 'Related programs',
-      relatedNote: 'Other programs in the same city, then programs published for the same focus. This is not a recommendation.',
+      related: 'Similar centers nearby',
+      relatedNote: 'Programs in the same city, then the nearest by published location. This is not a recommendation.',
     },
     form: {
       name: 'Name',

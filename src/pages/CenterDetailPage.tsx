@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import Link from '../components/LocaleLink.tsx'
 import { breadcrumbJsonLd, type Crumb } from '../seo/breadcrumbs.ts'
+import CenterCard from '../components/CenterCard.tsx'
 import CentersMap from '../components/CentersMap.tsx'
 import { ProviderArticleSection } from '../components/ProviderArticles.tsx'
 import ReviewList from '../components/ReviewList.tsx'
@@ -255,19 +256,18 @@ function CenterProfile({ center }: { center: Center }) {
             <h2>{t.detail.related}</h2>
             <p>{t.detail.relatedNote}</p>
           </div>
-          <div className="area-grid">
+          <div className="feature-list">
             {related.map((item) => (
-              <Link key={item.id} className="area-card" to={centerPath(item)}>
-                <h3>{item.name[lang]}</h3>
-                <span>{item.city[lang]}</span>
-              </Link>
+              <CenterCard key={item.id} heading="h3" center={item} selected={false} onHover={() => undefined} />
             ))}
-            {city?.place ? (
+          </div>
+          {city?.place ? (
+            <div className="area-grid">
               <Link className="area-card" to={topicPath(city)}>
                 <h3>{city.h1[lang]}</h3>
               </Link>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
         </section>
       ) : null}
 

@@ -13,7 +13,8 @@ type CenterCardProps = {
   center: Center
   selected: boolean
   onHover: (id: string | null) => void
-  onShowOnMap: (id: string) => void
+  /** Left out on a page without a list map, which hides the button. */
+  onShowOnMap?: (id: string) => void
   /** h3 when the card sits under a section heading. h2 when the card is the section. */
   heading?: 'h2' | 'h3'
 }
@@ -83,9 +84,11 @@ export default function CenterCard({ center, selected, onHover, onShowOnMap, hea
           <a className="site-cta" href={googlePlaceUrl(center)} target="_blank" rel="noreferrer">
             {t.detail.google}
           </a>
-          <button type="button" className="text-button" onClick={() => onShowOnMap(center.id)}>
-            {t.card.onMap}
-          </button>
+          {onShowOnMap ? (
+            <button type="button" className="text-button" onClick={() => onShowOnMap(center.id)}>
+              {t.card.onMap}
+            </button>
+          ) : null}
         </div>
       </div>
     </article>

@@ -12,6 +12,7 @@ import {
 } from '../types/center.ts'
 import type { Lang } from '../i18n/copy.ts'
 import { centerAreaId, centerCountryId, countryName } from './places.ts'
+import { rankCenters } from './ranking.ts'
 
 export type SortKey = 'rating' | 'name' | 'city'
 export type ViewMode = 'split' | 'list' | 'map'
@@ -190,7 +191,7 @@ export function featuredFirst(list: Center[]): Center[] {
 /** Catalog order used for /centers/page/2/. Rating, then the program groups, then a stable id. */
 export function directoryOrder(list: Center[]): Center[] {
   const sorted = filterCenters(list, { q: '', cityId: '', care: '', focus: '', minRating: 0, sort: 'rating' }, 'he')
-  return featuredFirst(PROGRAM_GROUPS.flatMap((group) => sorted.filter((center) => programGroup(center) === group)))
+  return rankCenters(PROGRAM_GROUPS.flatMap((group) => sorted.filter((center) => programGroup(center) === group)))
 }
 
 /** Same cards on page 2 in Hebrew and English. The indexed language decides the split. */

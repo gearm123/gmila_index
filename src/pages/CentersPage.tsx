@@ -31,6 +31,7 @@ import {
 } from '../lib/centers.ts'
 import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { centerPath } from '../lib/paths.ts'
+import { rankCenters } from '../lib/ranking.ts'
 import { directoryPromoted } from '../lib/promotion.ts'
 import { PROGRAM_GROUPS } from '../types/center.ts'
 import { isAreaId } from '../lib/places.ts'
@@ -132,13 +133,13 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
   )
   const listed = useMemo(
     () =>
-      featuredFirst(filtered).filter(
+      (sort === 'rating' ? rankCenters(filtered) : featuredFirst(filtered)).filter(
         (center) =>
           (!kind || programGroup(center) === kind) &&
           (!funded || center.publicFunding) &&
           (!religious || center.focus.includes('religious')),
       ),
-    [filtered, kind, funded, religious],
+    [filtered, sort, kind, funded, religious],
   )
 
   useEffect(() => {

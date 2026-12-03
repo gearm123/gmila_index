@@ -2288,6 +2288,7 @@ export const ministryCenters: Center[] = [
   },
   {
     id: "moh-15733",
+    featured: true,
     slug: "koren-lechaim",
     sample: false,
     countryId: 'il',
@@ -2578,6 +2579,7 @@ export const ministryCenters: Center[] = [
   },
   {
     id: "moh-15714",
+    featured: true,
     slug: "bereshit",
     sample: false,
     countryId: 'il',
@@ -2902,6 +2904,7 @@ export const ministryCenters: Center[] = [
   },
   {
     id: 'acheret-or-akiva',
+    featured: true,
     slug: 'acheret',
     sample: false,
     countryId: 'il',

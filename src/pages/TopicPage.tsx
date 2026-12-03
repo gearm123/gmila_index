@@ -16,6 +16,7 @@ import { useLanguage } from '../context/LanguageContext.tsx'
 import { hebrewNameOrder } from '../lib/centers.ts'
 import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { therapistCompareEntry } from '../lib/compareEntry.ts'
+import { rankCenters } from '../lib/ranking.ts'
 import { centerPath, therapistPath } from '../lib/paths.ts'
 import { topicPromoted } from '../lib/promotion.ts'
 import { hubsForTopic, nearbyCities } from '../seo/links.ts'
@@ -51,12 +52,12 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
   const { page: pageParam } = useParams()
   const requested = parseListingPage(pageParam)
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const ordered = useMemo(() => hebrewNameOrder(centersForTopic(topic)), [topic])
+  const ordered = useMemo(() => rankCenters(hebrewNameOrder(centersForTopic(topic))), [topic])
   const pages = pageCount(ordered.length)
   const page = requested ?? 1
   const pageItems = useMemo(() => slicePage(ordered, page), [ordered, page])
   const matches = useMemo(
-    () => pageItems.slice().sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang) || a.id.localeCompare(b.id)),
+    () => rankCenters(pageItems.slice().sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang) || a.id.localeCompare(b.id))),
     [pageItems, lang],
   )
   const promoted = useMemo(() => topicPromoted(topic), [topic])

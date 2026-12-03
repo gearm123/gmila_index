@@ -11,6 +11,7 @@ const none = { quotes: [], branches: [], pricing: null as Center['pricing'] }
 export const centers: Center[] = [
   {
     id: 'retorno',
+    featured: true,
     slug: 'retorno',
     sample: false,
     cityId: 'givat-shemesh',
@@ -1273,6 +1274,7 @@ export const centers: Center[] = [
   },
   {
     id: 'villa-matrix',
+    featured: true,
     slug: 'villa-matrix',
     sample: false,
     cityId: 'kfar-shmaryahu',
@@ -1489,6 +1491,7 @@ export const centers: Center[] = [
   },
   {
     id: 'oasis',
+    featured: true,
     slug: 'oasis',
     sample: false,
     cityId: 'ramat-hasharon',

@@ -1205,8 +1205,13 @@ html[dir='ltr'] .center-card h3 {
   letter-spacing: 0;
 }
 
-.faq h3 {
+.faq summary {
   margin: 1rem 0 0.3rem;
+  cursor: pointer;
+}
+
+.faq h3 {
+  display: inline;
   font-size: 1.05rem;
   letter-spacing: 0;
 }

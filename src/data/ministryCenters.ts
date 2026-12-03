@@ -2298,7 +2298,7 @@ export const ministryCenters: Center[] = [
     website: "https://koren-center.co.il/",
     googleRating: null,
     googleReviewCount: null,
-    images: ["/images/place-d.svg"],
+    images: ["/images/opt/641b90b9faad.webp"],
     care: ["detox","residential","aftercare"],
     focus: ["drugs","alcohol","gambling"],
     languages: { he: "האתר והמאגר אינם מפרטים שפות טיפול.", en: "The site and the register do not list treatment languages." },

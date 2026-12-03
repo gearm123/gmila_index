@@ -31,7 +31,7 @@ import {
 } from '../lib/centers.ts'
 import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { centerPath } from '../lib/paths.ts'
-import { rankCenters } from '../lib/ranking.ts'
+import { isTopRated, rankCenters } from '../lib/ranking.ts'
 import { directoryPromoted } from '../lib/promotion.ts'
 import { PROGRAM_GROUPS } from '../types/center.ts'
 import { isAreaId } from '../lib/places.ts'
@@ -164,6 +164,8 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
   const promoted = paging ? directoryPromoted() : []
   const visible = paging ? slicePage(sequence, page).filter((center) => !promoted.includes(center)) : listed
   const pinned = page === 1 ? promoted : []
+  const leading = mode === 'catalog' && sort === 'rating' ? rankCenters(visible.filter((center) => isTopRated(center) || center.featured)) : []
+  const grouped = visible.filter((center) => !leading.includes(center))
   const mapped = [...pinned, ...visible]
 
   useEffect(() => {
@@ -334,8 +336,18 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
               onShowOnMap={showOnMap}
             />
           ))}
+          {leading.map((center) => (
+            <CenterCard
+              key={center.id}
+              heading="h2"
+              center={center}
+              selected={selectedId === center.id}
+              onHover={setHoverId}
+              onShowOnMap={showOnMap}
+            />
+          ))}
           {PROGRAM_GROUPS.filter((group) => !kind || group === kind).map((group) => {
-            const items = visible.filter((center) => programGroup(center) === group)
+            const items = grouped.filter((center) => programGroup(center) === group)
             if (items.length === 0) return null
             return (
               <section key={group} className="program-group" aria-labelledby={`program-${group}`}>

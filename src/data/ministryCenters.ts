@@ -1518,6 +1518,7 @@ export const ministryCenters: Center[] = [
     id: "moh-15719",
     slug: "ruach-bakfar",
     featured: true,
+    featuredOrder: 2,
     officialSite: "https://sanity-il.com/",
     longDescription: {"he": "אתר קבוצת רוח בכפר מציין את כפר סבא בנתוני העסק שלו, ומציג את מרכז רוח בכפר שאטו בקיסריה כחלק מהקבוצה. האתר אינו מפרסם תיאור תוכנית נפרד לכתובת בכפר סבא.", "en": "The Ruach Bakfar group site lists Kfar Saba in its business data and presents the Ruach Bakfar Château center in Caesarea as part of the group. It does not publish a separate program description for the Kfar Saba address."},
     sourceNote: {"url": "https://sanity-il.com/", "updated": "2026-12-03"},
@@ -2279,6 +2280,7 @@ export const ministryCenters: Center[] = [
   {
     id: "moh-15733",
     featured: true,
+    featuredOrder: 12,
     slug: "koren-lechaim",
     sample: false,
     countryId: 'il',
@@ -2570,6 +2572,7 @@ export const ministryCenters: Center[] = [
   {
     id: "moh-15714",
     featured: true,
+    featuredOrder: 1,
     slug: "bereshit",
     officialSite: "https://bereshit-gmila.co.il/",
     longDescription: {"he": "בראשית הוא מרכז גמילה פרטי בדרום, שהאתר מתאר כמקום מבודד ושקט במדבר. את המרכז ייסד ומנהל יוסי אטיה, עובד סוציאלי העוסק בהתמכרויות. לפי האתר המרכז פועל לפי דרישות משרד הבריאות ובונה לכל מטופל תוכנית אישית בגישת ההתאמה (Matching).\n\nלצד המרכז פועלת בבאר שבע קליניקה לטיפול יומי, למי שאינו יכול להשתלב בתוכנית סגורה וגם כהמשך לאחר השהות. האתר מספר על קהילת בוגרים שחלקם עברו לגור בעיר.", "en": "Bereshit is a private rehab center in the south, which its site describes as a quiet, secluded spot in the desert. It was founded and is run by Yossi Atia, a social worker who works in addiction. According to the site, the center follows Health Ministry requirements and builds a personal plan for each patient using a matching approach.\n\nA day clinic in Beer Sheva serves people who cannot join a closed program and also continues care after a stay. The site describes a community of graduates, some of whom moved to the city."},

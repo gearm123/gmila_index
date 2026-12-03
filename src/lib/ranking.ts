@@ -18,13 +18,14 @@ export function isTopRated(center: Center): boolean {
   return (center.googleRating ?? 0) >= MIN_RATING && (center.googleReviewCount ?? 0) >= MIN_REVIEWS
 }
 
-/** Top-rated first, then other featured centers, then the rest in the order given. */
+/** Top-rated first, then other featured centers by featuredOrder, then the rest in the order given. */
 export function rankCenters(list: Center[]): Center[] {
   const mean = meanRating()
   const byScore = (a: Center, b: Center) => score(b, mean) - score(a, mean)
+  const byOrder = (a: Center, b: Center) => (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (b.featuredOrder ?? Number.MAX_SAFE_INTEGER)
   return [
     ...list.filter(isTopRated).sort(byScore),
-    ...list.filter((center) => !isTopRated(center) && center.featured).sort(byScore),
+    ...list.filter((center) => !isTopRated(center) && center.featured).sort(byOrder),
     ...list.filter((center) => !isTopRated(center) && !center.featured),
   ]
 }

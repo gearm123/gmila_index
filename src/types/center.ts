@@ -68,6 +68,8 @@ export type Promotion = {
 export type Center = {
   promotion?: Promotion
   featured?: boolean
+  /** Position among featured centers, lowest first. */
+  featuredOrder?: number
   officialSite?: string
   /** Paragraphs are separated by a blank line. */
   longDescription?: Localized

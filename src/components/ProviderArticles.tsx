@@ -1,3 +1,4 @@
+import { referral } from '../lib/referral.ts'
 import { centers } from '../data/centers.ts'
 import { articlesFor, type ProviderArticle } from '../data/providerArticles.ts'
 import { therapists } from '../data/therapists.ts'
@@ -60,7 +61,7 @@ export function ProviderArticleList({ articles, heading }: { articles: ProviderA
                 <Link to={provider.path}>{provider.name}</Link>
               </p>
               <Title>
-                <a href={article.url} target="_blank" rel="noreferrer">
+                <a {...referral('website', article.url, { id: provider.id, type: provider.kind, name: provider.name })} target="_blank" rel="noreferrer">
                   {article.title[lang]}
                 </a>
               </Title>
@@ -77,7 +78,7 @@ export function ProviderArticleList({ articles, heading }: { articles: ProviderA
                 </p>
               ) : null}
               <p>
-                <a href={article.url} target="_blank" rel="noreferrer">
+                <a {...referral('website', article.url, { id: provider.id, type: provider.kind, name: provider.name })} target="_blank" rel="noreferrer">
                   {copy.onSite}
                 </a>
               </p>

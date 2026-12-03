@@ -1,3 +1,4 @@
+import { referral } from '../lib/referral.ts'
 import { lazy, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
@@ -7,8 +8,7 @@ import CenterCard from '../components/CenterCard.tsx'
 import CentersMap from '../components/CentersMap.tsx'
 import { ProviderArticleSection } from '../components/ProviderArticles.tsx'
 import ReviewList from '../components/ReviewList.tsx'
-import InquiryForm from '../components/InquiryForm.tsx'
-import TourForm from '../components/TourForm.tsx'
+import LeadForm from '../components/LeadForm.tsx'
 const MissingPage = lazy(() => import('./MissingPage.tsx'))
 import RatingStars from '../components/RatingStars.tsx'
 import ListingActions from '../components/ListingActions.tsx'
@@ -61,6 +61,7 @@ function CenterProfile({ center }: { center: Center }) {
   }, [lightbox])
 
   const name = center.name[lang]
+  const listing = { id: center.id, type: 'center' as const, name }
   const path = centerPath(center)
   const city = cityTopic(cityPathSlug(center.cityId))
   const related = relatedCenters(center)
@@ -158,8 +159,7 @@ function CenterProfile({ center }: { center: Center }) {
                     <p>{branch.detail[lang]}</p>
                     {branch.phone ? (
                       <a
-                        href={telHref(branch.phone)}
-                        onClick={() => trackConversion('call', { id: center.id, type: 'center', name })}
+                        {...referral('phone', telHref(branch.phone), listing, () => trackConversion('call', listing))}
                       >
                         {branch.phone}
                       </a>
@@ -194,8 +194,7 @@ function CenterProfile({ center }: { center: Center }) {
           {center.phone ? (
             <p className="detail__phone">
               <a
-                href={telHref(center.phone)}
-                onClick={() => trackConversion('call', { id: center.id, type: 'center', name })}
+                {...referral('phone', telHref(center.phone), listing, () => trackConversion('call', listing))}
               >
                 {center.phone}
               </a>
@@ -207,24 +206,24 @@ function CenterProfile({ center }: { center: Center }) {
               {t.card.bookTour}
             </a>
             {center.whatsapp ? (
-              <a className="site-cta" href={whatsappHref(center, message)} target="_blank" rel="noreferrer">
+              <a className="site-cta" {...referral('whatsapp', whatsappHref(center, message), listing)} target="_blank" rel="noreferrer">
                 {t.card.whatsapp}
               </a>
             ) : null}
             {center.email ? (
-              <a className="site-cta" href={`mailto:${center.email}`}>
+              <a className="site-cta" {...referral('email', `mailto:${center.email}`, listing)}>
                 {t.card.email}
               </a>
             ) : null}
             {center.website ? (
-              <a className="site-cta" href={center.website} target="_blank" rel="noreferrer">
+              <a className="site-cta" {...referral('website', center.website, listing)} target="_blank" rel="noreferrer">
                 {t.card.website}
               </a>
             ) : null}
-            <a className="site-cta" href={googlePlaceUrl(center)} target="_blank" rel="noreferrer">
+            <a className="site-cta" {...referral('maps', googlePlaceUrl(center), listing)} target="_blank" rel="noreferrer">
               {t.detail.google}
             </a>
-            <a className="site-cta" href={googleDirectionsUrl(center)} target="_blank" rel="noreferrer">
+            <a className="site-cta" {...referral('maps', googleDirectionsUrl(center), listing)} target="_blank" rel="noreferrer">
               {t.detail.directions}
             </a>
           </div>
@@ -237,8 +236,14 @@ function CenterProfile({ center }: { center: Center }) {
               ))}
             </div>
           ) : null}
-          <InquiryForm center={center} />
-          <TourForm center={center} />
+          <section className="inquiry" id="inquiry">
+            <h2>{t.form.centerTitle}</h2>
+            <LeadForm subject={{ id: center.id, name }} onSent={() => trackConversion('contact', listing, 'submit')} />
+          </section>
+          <section className="inquiry" id="tour">
+            <h2>{t.form.tourTitle}</h2>
+            <LeadForm service="tour" subject={{ id: center.id, name }} />
+          </section>
         </aside>
       </div>
 
@@ -277,11 +282,11 @@ function CenterProfile({ center }: { center: Center }) {
           {t.card.bookTour}
         </a>
         {center.whatsapp ? (
-          <a className="site-cta" href={whatsappHref(center, message)} target="_blank" rel="noreferrer">
+          <a className="site-cta" {...referral('whatsapp', whatsappHref(center, message), listing)} target="_blank" rel="noreferrer">
             {t.card.whatsapp}
           </a>
         ) : null}
-        <a className="site-cta" href={googleDirectionsUrl(center)} target="_blank" rel="noreferrer">
+        <a className="site-cta" {...referral('maps', googleDirectionsUrl(center), listing)} target="_blank" rel="noreferrer">
           {t.detail.directions}
         </a>
       </div>

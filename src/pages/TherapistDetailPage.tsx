@@ -1,3 +1,4 @@
+import { referral } from '../lib/referral.ts'
 import { lazy } from 'react'
 import { useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
@@ -80,8 +81,7 @@ export default function TherapistDetailPage() {
         <p>
           {person.phone ? (
             <a
-              href={telHref(person.phone)}
-              onClick={() => trackConversion('call', { id: person.id, type: 'therapist', name: person.name[lang] })}
+              {...referral('phone', telHref(person.phone), { id: person.id, type: 'therapist', name: person.name[lang] }, () => trackConversion('call', { id: person.id, type: 'therapist', name: person.name[lang] }))}
             >
               {person.phone}
             </a>
@@ -89,13 +89,13 @@ export default function TherapistDetailPage() {
           {person.email ? (
             <>
               {' '}
-              <a href={`mailto:${person.email}`}>{person.email}</a>
+              <a {...referral('email', `mailto:${person.email}`, { id: person.id, type: 'therapist', name: person.name[lang] })}>{person.email}</a>
             </>
           ) : null}
         </p>
         {person.website ? (
           <p>
-            <a href={person.website} target="_blank" rel="noreferrer">
+            <a {...referral('website', person.website, { id: person.id, type: 'therapist', name: person.name[lang] })} target="_blank" rel="noreferrer">
               {t.card.website}
             </a>
           </p>

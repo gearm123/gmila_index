@@ -1,3 +1,4 @@
+import { referral } from '../lib/referral.ts'
 import Link from './LocaleLink.tsx'
 import { useCompare, type CompareEntry } from '../context/CompareContext.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
@@ -25,12 +26,15 @@ export default function ListingActions({ entry, contactTo }: ListingActionsProps
           {t.card.contact}
         </Link>
       ) : (
-        <a className={contactClass} href={contactTo} onClick={onContact}>
+        <a
+          className={contactClass}
+          {...(contactTo.startsWith('mailto:') ? referral('email', contactTo, listing, onContact) : { href: contactTo, onClick: onContact })}
+        >
           {t.card.contact}
         </a>
       )}
       {entry.phone ? (
-        <a className="site-cta" href={telHref(entry.phone)} onClick={() => trackConversion('call', listing)}>
+        <a className="site-cta" {...referral('phone', telHref(entry.phone), listing, () => trackConversion('call', listing))}>
           {t.card.call}
         </a>
       ) : null}

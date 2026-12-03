@@ -17,7 +17,9 @@ export type Lead = {
 export async function sendLead(lead: Lead, botField: string): Promise<boolean> {
   const params = new URLSearchParams({
     'form-name': LEAD_FORM,
-    subject: `New lead – ${lead.service} – ${lead.name}`,
+    subject: lead.centerName
+      ? `REFERRAL – ${lead.centerName} – ${lead.service}`
+      : `New lead – ${lead.service} – ${lead.name}`,
     ...lead,
     consent: 'yes',
     pageUrl: window.location.href,

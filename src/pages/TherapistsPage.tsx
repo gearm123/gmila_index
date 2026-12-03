@@ -1,3 +1,4 @@
+import { referral } from '../lib/referral.ts'
 import { lazy, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
@@ -134,7 +135,7 @@ export default function TherapistsPage() {
                   {t.card.details}
                 </Link>
                 {person.website ? (
-                  <a className="site-cta" href={person.website} target="_blank" rel="noreferrer">
+                  <a className="site-cta" {...referral('website', person.website, { id: person.id, type: 'therapist', name: person.name[lang] })} target="_blank" rel="noreferrer">
                     {t.card.website}
                   </a>
                 ) : null}

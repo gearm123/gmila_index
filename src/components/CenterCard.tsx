@@ -1,3 +1,4 @@
+import { referral } from '../lib/referral.ts'
 import Link from './LocaleLink.tsx'
 import ListingActions from './ListingActions.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
@@ -77,11 +78,11 @@ export default function CenterCard({ center, selected, onHover, onShowOnMap, hea
             {t.card.bookTour}
           </Link>
           {center.whatsapp ? (
-            <a className="site-cta" href={whatsappHref(center, message)} target="_blank" rel="noreferrer">
+            <a className="site-cta" {...referral('whatsapp', whatsappHref(center, message), { id: center.id, type: 'center', name })} target="_blank" rel="noreferrer">
               {t.card.whatsapp}
             </a>
           ) : null}
-          <a className="site-cta" href={googlePlaceUrl(center)} target="_blank" rel="noreferrer">
+          <a className="site-cta" {...referral('maps', googlePlaceUrl(center), { id: center.id, type: 'center', name })} target="_blank" rel="noreferrer">
             {t.detail.google}
           </a>
           {onShowOnMap ? (

@@ -18,6 +18,9 @@ export const PRIVATE_FACET_NAMES = [
   'city',
   'area',
   'country',
+  'program',
+  'funded',
+  'religious',
   'page',
 ] as const
 

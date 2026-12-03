@@ -59,16 +59,52 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
     care: '',
     kind: '',
     focus: '',
+    funded: '',
+    religious: '',
     minRating: '',
     sort: 'rating',
     view: (mode === 'map' ? 'map' : 'split') as ViewMode,
   })
+  // The prerendered file has no query, so the address is read only after the first render.
+  useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    setQ(params.get('q') ?? seeded)
+    setFilters((prev) => ({
+      ...prev,
+      cityId: params.get('city') ?? '',
+      focus: params.get('type') ?? '',
+      kind: params.get('program') ?? '',
+      funded: params.get('funded') === '1' ? '1' : '',
+      religious: params.get('religious') === '1' ? '1' : '',
+      minRating: params.get('rating') ?? '',
+      sort: params.get('sort') ?? 'rating',
+    }))
+  }, [location.search, seeded])
+
+  function writeAddress(next: typeof filters, text: string) {
+    const params = new URLSearchParams()
+    const rows = [
+      ['q', text],
+      ['city', next.cityId],
+      ['type', next.focus],
+      ['program', next.kind],
+      ['funded', next.funded],
+      ['religious', next.religious],
+      ['rating', next.minRating],
+      ['sort', next.sort === 'rating' ? '' : next.sort],
+    ]
+    for (const [key, value] of rows) if (value) params.set(key, value)
+    const query = params.toString()
+    navigate({ pathname: location.pathname, search: query ? `?${query}` : '' }, { replace: true, preventScrollReset: true })
+  }
   const areaId = isAreaId(filters.areaId) ? filters.areaId : ''
   const countryId = filters.countryId
   const cityId = filters.cityId
   const care = isCareType(filters.care) ? filters.care : ''
   const kind = isProgramGroup(filters.kind) ? filters.kind : ''
   const focus = isFocusArea(filters.focus) ? filters.focus : ''
+  const funded = filters.funded === '1'
+  const religious = filters.religious === '1'
   const minRating = filters.minRating === '4' || filters.minRating === '4.5' ? Number(filters.minRating) : 0
   const sort = isSortKey(filters.sort) ? filters.sort : 'rating'
   const requested: ViewMode = mode === 'map' ? 'map' : filters.view
@@ -93,8 +129,14 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
     [q, areaId, countryId, cityId, care, focus, minRating, sort, lang],
   )
   const listed = useMemo(
-    () => (kind ? filtered.filter((center) => programGroup(center) === kind) : filtered),
-    [filtered, kind],
+    () =>
+      filtered.filter(
+        (center) =>
+          (!kind || programGroup(center) === kind) &&
+          (!funded || center.publicFunding) &&
+          (!religious || center.focus.includes('religious')),
+      ),
+    [filtered, kind, funded, religious],
   )
 
   useEffect(() => {
@@ -113,7 +155,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
 
   const areaScope = useMemo(() => centersInScope(areaId, ''), [areaId])
   const scope = useMemo(() => centersInScope(areaId, countryId), [areaId, countryId])
-  const narrowed = Boolean(q || areaId || countryId || cityId || care || kind || focus || minRating || sort !== 'rating')
+  const narrowed = Boolean(q || areaId || countryId || cityId || care || kind || focus || funded || religious || minRating || sort !== 'rating')
   const paging = mode === 'catalog' && !narrowed
   const page = pageNumber ?? 1
   const visible = paging ? slicePage(sequence, page) : listed
@@ -151,20 +193,30 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
     />
   )
 
-  // Filters stay in memory. Writing them into the address would publish a new URL per combination.
+  // The address keeps a filtered view shareable. Its canonical stays /centers/.
   function setFilter(key: string, value: string) {
-    setFilters((prev) => {
+    const apply = (prev: typeof filters) => {
       if (key === 'area') return { ...prev, areaId: value, countryId: '', cityId: '' }
       if (key === 'country') return { ...prev, countryId: value, cityId: '' }
       if (key === 'city') return { ...prev, cityId: value }
       if (key === 'care') return { ...prev, care: value }
       if (key === 'kind') return { ...prev, kind: value }
       if (key === 'focus') return { ...prev, focus: value }
+      if (key === 'funded') return { ...prev, funded: value }
+      if (key === 'religious') return { ...prev, religious: value }
       if (key === 'rating') return { ...prev, minRating: value }
       if (key === 'sort') return { ...prev, sort: value }
       if (key === 'view' && isViewMode(value)) return { ...prev, view: value }
       return prev
-    })
+    }
+    const next = apply(filters)
+    setFilters(next)
+    if (key !== 'view') writeAddress(next, q)
+  }
+
+  function search(value: string) {
+    setQ(value)
+    writeAddress(filters, value)
   }
 
   function showOnMap(id: string) {
@@ -220,12 +272,14 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
       </header>
       <CenterFilters
         q={q}
-        onQ={setQ}
+        onQ={search}
         areaId={areaId}
         countryId={countryId}
         cityId={cityId}
         kind={kind}
         focus={focus}
+        funded={funded}
+        religious={religious}
         minRating={minRating ? String(minRating) : ''}
         sort={sort}
         view={view}
@@ -235,17 +289,21 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
         onChange={setFilter}
         onReset={() => {
           setQ('')
-          setFilters({
+          const cleared = {
             areaId: '',
             countryId: '',
             cityId: '',
             care: '',
             kind: '',
             focus: '',
+            funded: '',
+            religious: '',
             minRating: '',
             sort: 'rating',
-            view: mode === 'map' ? 'map' : 'split',
-          })
+            view: (mode === 'map' ? 'map' : 'split') as ViewMode,
+          }
+          setFilters(cleared)
+          writeAddress(cleared, '')
         }}
       />
 

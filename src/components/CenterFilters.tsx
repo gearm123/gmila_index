@@ -12,6 +12,8 @@ type CenterFiltersProps = {
   cityId: string
   kind: ProgramGroup | ''
   focus: string
+  funded: boolean
+  religious: boolean
   minRating: string
   sort: string
   view: ViewMode
@@ -30,6 +32,8 @@ export default function CenterFilters({
   cityId,
   kind,
   focus,
+  funded,
+  religious,
   minRating,
   sort,
   view,
@@ -135,6 +139,21 @@ export default function CenterFilters({
             {t.program[item].title}
           </button>
         ))}
+      </div>
+
+      <div className="filters__checks">
+        <label>
+          <input type="checkbox" checked={funded} onChange={(event) => onChange('funded', event.target.checked ? '1' : '')} />
+          <span>{t.card.funded}</span>
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={religious}
+            onChange={(event) => onChange('religious', event.target.checked ? '1' : '')}
+          />
+          <span>{t.focus.religious}</span>
+        </label>
       </div>
 
       <div className="filters__meta">

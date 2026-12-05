@@ -1,5 +1,5 @@
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
-import { ProviderArticleList, providerArticleJsonLd } from '../components/ProviderArticles.tsx'
+import { ProviderArticleList } from '../components/ProviderArticles.tsx'
 import Seo from '../components/Seo.tsx'
 import { providerArticles } from '../data/providerArticles.ts'
 import { useLanguage } from '../context/LanguageContext.tsx'
@@ -14,9 +14,6 @@ export default function ArticlesPage() {
     { name: t.nav.home, path: '/' },
     { name: copy.nav, path: '/articles/' },
   ]
-  const nodes = providerArticles
-    .map((article) => providerArticleJsonLd(article, lang))
-    .filter((node) => node != null)
 
   return (
     <>
@@ -32,16 +29,6 @@ export default function ArticlesPage() {
             '@type': 'CollectionPage',
             name: copy.title,
             description: copy.lede,
-            mainEntity: {
-              '@type': 'ItemList',
-              name: copy.title,
-              numberOfItems: nodes.length,
-              itemListElement: nodes.map((node, index) => ({
-                '@type': 'ListItem',
-                position: index + 1,
-                item: node,
-              })),
-            },
           },
           breadcrumbJsonLd(crumbs, lang),
         ]}

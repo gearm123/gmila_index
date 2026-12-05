@@ -38,15 +38,13 @@ export function providerPageUrl(path: string, lang: Lang): string {
   return absoluteUrl(localePath(path, lang))
 }
 
-/** Same id on the listing page and in an ItemList, so both describe one provider. */
 export function providerId(pageUrl: string): string {
   return `${pageUrl}#provider`
 }
 
 export function providerItemList(
   name: string,
-  entries: { type: string; name: string; url: string }[],
-  start = 1,
+  entries: { name: string; url: string }[],
 ): Record<string, unknown> | null {
   if (entries.length === 0) return null
   return {
@@ -56,13 +54,9 @@ export function providerItemList(
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
     itemListElement: entries.map((entry, index) => ({
       '@type': 'ListItem',
-      position: start + index,
-      item: {
-        '@type': entry.type,
-        '@id': providerId(entry.url),
-        name: entry.name,
-        url: entry.url,
-      },
+      position: index + 1,
+      url: entry.url,
+      name: entry.name,
     })),
   }
 }

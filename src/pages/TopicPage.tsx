@@ -14,7 +14,7 @@ import ListingPages from '../components/ListingPages.tsx'
 import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { hebrewNameOrder } from '../lib/centers.ts'
-import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
+import { listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { therapistCompareEntry } from '../lib/compareEntry.ts'
 import { rankCenters } from '../lib/ranking.ts'
 import { centerPath, therapistPath } from '../lib/paths.ts'
@@ -23,7 +23,7 @@ import { hubsForTopic, nearbyCities } from '../seo/links.ts'
 import { faqJsonLd, faqsForTopic } from '../seo/faqs.ts'
 import { GUIDE_MODIFIED, GUIDE_PUBLISHED, articleCopy as guideMeta, publishedDateLabel } from '../seo/articleCopy.ts'
 import { organizationId } from '../seo/organization.ts'
-import { centerSchemaType, providerItemList, providerPageUrl, therapistSchemaType } from '../seo/provider.ts'
+import { providerItemList, providerPageUrl } from '../seo/provider.ts'
 import { absoluteUrl } from '../seo/site.ts'
 import {
   articleCopy,
@@ -96,12 +96,10 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
   const crumbs = pagedCrumbs(trail, page, t.pager.page, path)
   const listing = providerItemList(
     topic.h1[lang],
-    matches.map((center) => ({
-      type: centerSchemaType(center),
+    shown.map((center) => ({
       name: center.name[lang],
       url: providerPageUrl(centerPath(center), lang),
     })),
-    (page - 1) * LISTING_PAGE_SIZE + 1,
   )
   const article =
     shape === 'article'
@@ -118,15 +116,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
             : {}),
         }
       : null
-  const peopleListing = providerItemList(
-    topic.group === 'therapy' ? topic.h1[lang] : copy.peopleHeading,
-    people.map((person) => ({
-      type: therapistSchemaType(person),
-      name: person.name[lang],
-      url: providerPageUrl(therapistPath(person.slug), lang),
-    })),
-  )
-  const structured = [article, breadcrumbJsonLd(crumbs, lang), listing, peopleListing, faqItems.length > 0 ? faqJsonLd(faqItems, lang) : null].filter(
+  const structured = [article, breadcrumbJsonLd(crumbs, lang), listing, faqItems.length > 0 ? faqJsonLd(faqItems, lang) : null].filter(
     (item) => item != null,
   )
 

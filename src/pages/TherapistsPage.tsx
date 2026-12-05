@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import Link from '../components/LocaleLink.tsx'
 import { breadcrumbJsonLd, pagedCrumbs } from '../seo/breadcrumbs.ts'
-import { providerItemList, providerPageUrl, therapistSchemaType } from '../seo/provider.ts'
+import { providerItemList, providerPageUrl } from '../seo/provider.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
 import { localePath } from '../lib/locale.ts'
 import ListingActions from '../components/ListingActions.tsx'
@@ -14,7 +14,7 @@ import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { therapists } from '../data/therapists.ts'
 import { therapistCompareEntry } from '../lib/compareEntry.ts'
-import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
+import { listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { therapistPath } from '../lib/paths.ts'
 const MissingPage = lazy(() => import('./MissingPage.tsx'))
 
@@ -80,11 +80,9 @@ export default function TherapistsPage() {
             : providerItemList(
                 t.therapists.title,
                 visible.map((person) => ({
-                  type: therapistSchemaType(person),
                   name: person.name[lang],
                   url: providerPageUrl(therapistPath(person.slug), lang),
                 })),
-                (page - 1) * LISTING_PAGE_SIZE + 1,
               ),
         ].filter((node) => node != null)}
       />

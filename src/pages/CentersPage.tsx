@@ -6,7 +6,7 @@ import CenterCard from '../components/CenterCard.tsx'
 import Link from '../components/LocaleLink.tsx'
 import { guideGroups, topicPath, topicsInGroup } from '../seo/topics.ts'
 import { breadcrumbJsonLd, pagedCrumbs } from '../seo/breadcrumbs.ts'
-import { centerSchemaType, providerItemList, providerPageUrl } from '../seo/provider.ts'
+import { providerItemList, providerPageUrl } from '../seo/provider.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
 import FaqList from '../components/FaqList.tsx'
 import { categoryCopy } from '../seo/categoryCopy.ts'
@@ -32,7 +32,7 @@ import {
   programGroup,
   type ViewMode,
 } from '../lib/centers.ts'
-import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
+import { listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { centerPath } from '../lib/paths.ts'
 import { isTopRated, rankCenters } from '../lib/ranking.ts'
 import { directoryPromoted } from '../lib/promotion.ts'
@@ -259,11 +259,9 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
             ? providerItemList(
                 t.meta.centersH1,
                 visible.map((center) => ({
-                  type: centerSchemaType(center),
                   name: center.name[lang],
                   url: providerPageUrl(centerPath(center), lang),
                 })),
-                (page - 1) * LISTING_PAGE_SIZE + 1,
               )
             : null,
           faqItems.length > 0 ? faqJsonLd(faqItems, lang) : null,

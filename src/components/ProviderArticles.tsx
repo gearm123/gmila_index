@@ -5,44 +5,21 @@ import { therapists } from '../data/therapists.ts'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { centerPath, therapistPath } from '../lib/paths.ts'
 import { articleCopy, publishedDateLabel } from '../seo/articleCopy.ts'
-import { centerSchemaType, providerPageUrl, therapistSchemaType } from '../seo/provider.ts'
 import Link from './LocaleLink.tsx'
 
-type ProviderRef = { kind: 'center' | 'therapist'; id: string; name: string; path: string; type: string }
+type ProviderRef = { kind: 'center' | 'therapist'; id: string; name: string; path: string }
 
 function providerOf(article: ProviderArticle, lang: 'he' | 'en'): ProviderRef | null {
   if (article.provider.kind === 'center') {
     const center = centers.find((item) => item.id === article.provider.id)
     if (!center) return null
     const path = centerPath(center)
-    return { kind: 'center', id: center.id, name: center.name[lang], path, type: centerSchemaType(center) }
+    return { kind: 'center', id: center.id, name: center.name[lang], path }
   }
   const person = therapists.find((item) => item.id === article.provider.id)
   if (!person) return null
   const path = therapistPath(person.slug)
-  return { kind: 'therapist', id: person.id, name: person.name[lang], path, type: therapistSchemaType(person) }
-}
-
-export function providerArticleJsonLd(article: ProviderArticle, lang: 'he' | 'en'): Record<string, unknown> | null {
-  const provider = providerOf(article, lang)
-  if (!provider) return null
-  const publisher = {
-    '@type': provider.type,
-    name: provider.name,
-    url: providerPageUrl(provider.path, lang),
-  }
-  return {
-    '@type': 'Article',
-    headline: article.title[lang],
-    description: article.note[lang],
-    inLanguage: 'he-IL',
-    url: article.url,
-    mainEntityOfPage: article.url,
-    ...(article.published ? { datePublished: article.published } : {}),
-    ...(article.modified ? { dateModified: article.modified } : {}),
-    author: article.byline ? { '@type': 'Person', name: article.byline } : publisher,
-    publisher,
-  }
+  return { kind: 'therapist', id: person.id, name: person.name[lang], path }
 }
 
 export function ProviderArticleList({ articles, heading }: { articles: ProviderArticle[]; heading: 'h2' | 'h3' }) {

@@ -389,6 +389,31 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
       </div>
       {pager}
       {mode === 'catalog' ? (
+        <>
+        <section className="band" aria-labelledby="centers-regions">
+          <div className="section-head">
+            <h2 id="centers-regions">{lang === 'he' ? 'לפי אזור' : 'By region'}</h2>
+          </div>
+          <div className="area-grid">
+            {topicsInGroup('region').map((topic) => (
+              <Link key={topic.slug} className="area-card" to={topicPath(topic)}>
+                <strong>{topic.h1[lang]}</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="band" aria-labelledby="centers-topics">
+          <div className="section-head">
+            <h2 id="centers-topics">{lang === 'he' ? 'לפי נושא' : 'By topic'}</h2>
+          </div>
+          <div className="area-grid">
+            {[...topicsInGroup('landing'), ...topicsInGroup('focus').filter((topic) => topic.slug === 'gambling')].map((topic) => (
+              <Link key={topic.slug} className="area-card" to={topicPath(topic)}>
+                <strong>{topic.h1[lang]}</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
         <section className="band" aria-labelledby="centers-cities">
           <div className="section-head">
             <h2 id="centers-cities">{guideGroups.find((group) => group.id === 'city')?.label[lang]}</h2>
@@ -401,6 +426,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
             ))}
           </div>
         </section>
+        </>
       ) : null}
     </div>
   )

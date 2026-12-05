@@ -3,6 +3,8 @@ import { hebrewNameOrder } from '../lib/centers.ts'
 import { centerPath } from '../lib/paths.ts'
 import { cityFacts } from './cityFacts.ts'
 import { nearbyCities } from './links.ts'
+import { regionSeeds } from './regions.ts'
+import { gamblingLanding, landingSeeds } from './landings.ts'
 import { centersForTopic, topicPath, topicsInGroup, type Topic } from './topics.ts'
 import type { Center } from '../types/center.ts'
 import type { Therapist } from '../types/therapist.ts'
@@ -208,8 +210,11 @@ function therapyFaqs(topic: Topic, people: readonly Therapist[]): FaqEntry[] {
 
 /** Questions people ask on a treatment hub or a city page. Answers use only this page's cards. */
 export function faqsForTopic(topic: Topic, list: readonly Center[], people: readonly Therapist[]): FaqEntry[] {
+  if (topic.slug === gamblingLanding.slug && topic.group === 'focus') return gamblingLanding.faqs
+  if (topic.group === 'landing') return landingSeeds.find((seed) => seed.slug === topic.slug)?.faqs ?? []
   if (topic.group === 'city' || topic.group === 'focus' || topic.group === 'program') return directoryFaqs(topic, list)
   if (topic.group === 'therapy') return therapyFaqs(topic, people)
+  if (topic.group === 'region') return regionSeeds.find((seed) => seed.region === topic.region)?.faqs ?? []
   return []
 }
 

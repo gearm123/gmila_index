@@ -3,14 +3,19 @@ import { metaDescription, metaTitle } from './meta.ts'
 import { centers } from '../data/centers.ts'
 import { therapists } from '../data/therapists.ts'
 import { programGroup } from '../lib/centers.ts'
+import { cityRegion, type RegionId } from '../lib/regions.ts'
+import { regionSeeds } from './regions.ts'
+import { gamblingLanding, landingSeeds } from './landings.ts'
+import { detoxHe } from './detoxHe.ts'
 import { pagedPaths } from '../lib/pagination.ts'
 import { localePath } from '../lib/locale.ts'
+import { centerCountryId } from '../lib/places.ts'
 import { centerPath, therapistPath } from '../lib/paths.ts'
 import type { Center, FocusArea, Localized, ProgramGroup } from '../types/center.ts'
 import type { Therapist, TherapyMethod } from '../types/therapist.ts'
 import type { Lang } from '../i18n/copy.ts'
 
-export type TopicGroup = 'focus' | 'program' | 'city' | 'therapy' | 'question'
+export type TopicGroup = 'focus' | 'program' | 'region' | 'landing' | 'city' | 'therapy' | 'question'
 
 /** The page type those searches already rank: an article, a map of places, or a directory list. */
 export type TopicShape = 'article' | 'map' | 'directory'
@@ -29,6 +34,10 @@ export type Topic = {
     sources?: { href: string; he: string; en: string }[]
   }[]
   cityIds?: string[]
+  region?: RegionId
+  match?: (center: Center) => boolean
+  /** Replaces the generated FAQ on the Hebrew page only. */
+  faqsHe?: { question: Localized; answer: Localized }[]
   /** Short place name for a city page, used in the breadcrumb. */
   place?: Localized
   focus?: FocusArea
@@ -617,6 +626,21 @@ function focusTopics(): Topic[] {
     },
     intro: [{ he: seed.introHe, en: seed.introEn }],
     official: seed.official,
+    ...(seed.slug === gamblingLanding.slug
+      ? { h1: gamblingLanding.h1, title: gamblingLanding.title, description: gamblingLanding.description, intro: gamblingLanding.intro }
+      : {}),
+  }))
+}
+
+function landingTopics(): Topic[] {
+  return landingSeeds.map((seed) => ({
+    slug: seed.slug,
+    group: 'landing' as const,
+    match: seed.match,
+    h1: seed.h1,
+    title: seed.title,
+    description: seed.description,
+    intro: seed.intro,
   }))
 }
 
@@ -642,8 +666,20 @@ function therapyTopics(): Topic[] {
   })
 }
 
+function withDetoxHebrew(topic: Topic): Topic {
+  if (topic.kind !== 'detox') return topic
+  return {
+    ...topic,
+    h1: { ...topic.h1, he: detoxHe.h1 },
+    title: { ...topic.title, he: detoxHe.title },
+    description: { ...topic.description, he: detoxHe.description },
+    intro: topic.intro.map((paragraph) => ({ ...paragraph, he: detoxHe.intro })),
+    faqsHe: detoxHe.faqs,
+  }
+}
+
 function programTopics(): Topic[] {
-  return programSeeds.map((seed) => ({
+  return programSeeds.map((seed): Topic => ({
     slug: seed.slug,
     group: 'program' as const,
     kind: seed.kind,
@@ -657,6 +693,18 @@ function programTopics(): Topic[] {
       en: metaDescription(seed.textEn, 'The address and phone appear only when the source published them. An empty field stays empty. This is not a medical recommendation.'),
     },
     intro: [{ he: seed.textHe, en: seed.textEn }],
+  }))
+}
+
+function regionTopics(): Topic[] {
+  return regionSeeds.map((seed) => ({
+    slug: seed.region,
+    group: 'region' as const,
+    region: seed.region,
+    h1: seed.h1,
+    title: seed.title,
+    description: seed.description,
+    intro: seed.intro,
   }))
 }
 
@@ -709,6 +757,8 @@ let cached: Topic[] | null = null
 function publishesAlone(topic: Topic): boolean {
   const dimensions =
     Number(Boolean(topic.cityIds?.length)) +
+    Number(Boolean(topic.region)) +
+    Number(Boolean(topic.match)) +
     Number(Boolean(topic.focus)) +
     Number(Boolean(topic.kind)) +
     Number(Boolean(topic.method))
@@ -718,7 +768,7 @@ function publishesAlone(topic: Topic): boolean {
 
 export function allTopics(): Topic[] {
   if (cached) return cached
-  const inventory = [...focusTopics(), ...programTopics(), ...cityTopics()].filter((topic) => {
+  const inventory = [...focusTopics(), ...programTopics().map(withDetoxHebrew), ...regionTopics(), ...landingTopics(), ...cityTopics()].filter((topic) => {
     if (!publishesAlone(topic)) return false
     const count = centersForTopic(topic).length
     if (topic.group === 'program') return count >= 2
@@ -733,6 +783,8 @@ export function centersForTopic(topic: Topic): Center[] {
   if (topic.group === 'question' || topic.group === 'therapy') return []
   return centers.filter((center) => {
     if (topic.cityIds && !topic.cityIds.includes(center.cityId)) return false
+    if (topic.region && (centerCountryId(center) !== 'il' || cityRegion(center.cityId) !== topic.region)) return false
+    if (topic.match && !topic.match(center)) return false
     if (topic.focus && !center.focus.includes(topic.focus)) return false
     if (topic.kind && programGroup(center) !== topic.kind) return false
     return true
@@ -741,7 +793,7 @@ export function centersForTopic(topic: Topic): Center[] {
 
 /** Therapists whose own site named this addiction, this city, or this method. */
 export function therapistsForTopic(topic: Topic): Therapist[] {
-  if (topic.group === 'question' || topic.group === 'program') return []
+  if (topic.group === 'question' || topic.group === 'program' || topic.group === 'region' || topic.group === 'landing') return []
   return therapists
     .filter((person) => {
       if (topic.method && !person.methods.includes(topic.method)) return false
@@ -778,7 +830,7 @@ export function topicsInGroup(group: TopicGroup): Topic[] {
 
 export function topicShape(topic: Topic): TopicShape {
   if (topic.group === 'city') return 'map'
-  if (topic.group === 'program' || topic.group === 'therapy') return 'directory'
+  if (topic.group === 'program' || topic.group === 'region' || topic.group === 'landing' || topic.group === 'therapy') return 'directory'
   return 'article'
 }
 
@@ -848,7 +900,7 @@ export type SitemapKind = 'listings' | 'locations' | 'articles'
 
 export function sitemapKind(topic: Topic): SitemapKind {
   if (topic.group === 'city') return 'locations'
-  if (topic.group === 'program' || topic.group === 'therapy') return 'listings'
+  if (topic.group === 'program' || topic.group === 'region' || topic.group === 'landing' || topic.group === 'therapy') return 'listings'
   return 'articles'
 }
 

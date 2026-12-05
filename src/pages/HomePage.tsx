@@ -43,8 +43,7 @@ export default function HomePage() {
       <Seo
         title={metaTitle(t.hero.title, '', lang === 'he' ? 'אשפוזיות, מרפאות ומרכזי יום' : 'detox, clinics, and care')}
         description={metaDescription(
-          lang === 'he' ? 'מוצאים מרכזי גמילה, מרפאות ומטפלים בהתמכרויות בכל הארץ.' : 'Find rehab centers, clinics, and addiction therapists across Israel.',
-          lang === 'he' ? 'ייעוץ ללא עלות לבחירת הטיפול המתאים.' : 'A free consultation helps you choose the right care.',
+          lang === 'he' ? 'מדריך מרכזי גמילה בישראל: אשפוזיות, קהילות טיפוליות, מרפאות ומטפלים בהתמכרויות – לפי אזור, סוג טיפול ומימון.' : 'Guide to addiction rehab centers in Israel: inpatient detox, therapeutic communities, clinics and therapists – by region, treatment type and funding.',
         )}
         path="/"
       />

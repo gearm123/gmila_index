@@ -29,7 +29,7 @@ import {
 import { centerCountryId, countryName } from '../lib/places.ts'
 import { cityTopic, topicPath } from '../seo/topics.ts'
 import { centerPath, cityPathSlug } from '../lib/paths.ts'
-import { metaDescription, metaTitle } from '../seo/meta.ts'
+import { metaDescription } from '../seo/meta.ts'
 import { centerIsFilled } from '../seo/filled.ts'
 import { centerFaqJsonLd, centerProviderJsonLd } from '../seo/provider.ts'
 import { relatedCenters } from '../seo/links.ts'
@@ -91,7 +91,7 @@ function CenterProfile({ center }: { center: Center }) {
   return (
     <article className="detail">
       <Seo
-        title={metaTitle(name, lang === 'he' ? `ב${center.city[lang]}` : `in ${center.city[lang]}`, lang === 'he' ? 'גמילה, כתובת, טלפון, פרטים ומקור פתוח' : 'rehab, address, phone, info')}
+        title={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he} | כתובת, טלפון וביקורות | GMILA` : `${name} – Rehab Center in ${center.city.en} | Address, Phone & Reviews | GMILA`}
         description={metaDescription(
           `${name} ${lang === 'he' ? 'ב' : 'in '}${center.city[lang]}. ${center.summary[lang]}`,
           lang === 'he'

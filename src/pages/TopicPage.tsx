@@ -66,8 +66,11 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
   const shown = [...pinned, ...rest]
   const people = useMemo(() => (page === 1 ? therapistsForTopic(topic) : []), [topic, page])
   const faqItems = useMemo(
-    () => (page === 1 ? faqsForTopic(topic, ordered, therapistsForTopic(topic)) : []),
-    [page, topic, ordered],
+    () => {
+      if (page !== 1) return []
+      return (lang === 'he' ? topic.faqsHe : undefined) ?? faqsForTopic(topic, ordered, therapistsForTopic(topic))
+    },
+    [page, topic, ordered, lang],
   )
   const related =
     topic.group === 'city' ? [] : topicsInGroup(topic.group).filter((item) => item.slug !== topic.slug).slice(0, 8)

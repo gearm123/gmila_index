@@ -58,6 +58,8 @@ export function redirectsFile(): string {
   const lines = [
     '# This host is exact, so a deploy preview on another netlify.app address is left alone.',
     'https://rehab-index.netlify.app/*  https://gmila-rehab.com/:splat  301!',
+    '# The root file is only the empty app shell. Forced, because that file exists.',
+    '/ /he/ 301!',
     '# Unprefixed addresses go to Hebrew. Removed listings redirect in each language.',
   ]
   const seen = new Set<string>()
@@ -80,12 +82,14 @@ export function redirectsFile(): string {
     add(path.slice(0, -1), hebrew, result.status)
     add(path, hebrew, result.status)
   }
-  for (const path of [...indexablePaths(), ...unfilledPaths(), '/map/', ...aliasPaths()]) {
+  for (const path of aliasPaths()) {
+    const base = path.replace(/page\/1\/$/, '')
+    add(path, localePath(base, 'he'), 301)
+    for (const lang of ['he', 'en'] as const) lines.push(`/${lang}${path} /${lang}${base} 301!`)
+  }
+  for (const path of [...indexablePaths(), ...unfilledPaths(), '/map/']) {
     const target = localePath(path, 'he')
-    if (path === '/') {
-      add('/', target, 301)
-      continue
-    }
+    if (path === '/') continue
     add(path.slice(0, -1), target, 301)
     add(path, target, 301)
   }

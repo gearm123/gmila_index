@@ -210,6 +210,7 @@ function therapyFaqs(topic: Topic, people: readonly Therapist[]): FaqEntry[] {
 
 /** Questions people ask on a treatment hub or a city page. Answers use only this page's cards. */
 export function faqsForTopic(topic: Topic, list: readonly Center[], people: readonly Therapist[]): FaqEntry[] {
+  if (topic.faqs) return topic.faqs
   if (topic.slug === gamblingLanding.slug && topic.group === 'focus') return gamblingLanding.faqs
   if (topic.group === 'landing') return landingSeeds.find((seed) => seed.slug === topic.slug)?.faqs ?? []
   if (topic.group === 'city' || topic.group === 'focus' || topic.group === 'program') return directoryFaqs(topic, list)

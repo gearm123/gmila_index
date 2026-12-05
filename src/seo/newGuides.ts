@@ -1,0 +1,71 @@
+import type { Topic } from './topics.ts'
+
+const qa = (qHe: string, qEn: string, aHe: string, aEn: string) => ({ question: { he: qHe, en: qEn }, answer: { he: aHe, en: aEn } })
+
+const SAFETY = {
+  he: 'המידע כאן כללי ואינו ייעוץ רפואי. לפני כל החלטה יש להתייעץ עם רופא. במצב חירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201.',
+  en: 'This is general information, not medical advice. Consult a doctor before any decision. In an emergency call Magen David Adom 101, and for emotional support ERAN 1201.',
+}
+
+export const newGuides: Topic[] = [
+  {
+    slug: 'cannabis',
+    group: 'question',
+    published: '2026-12-05',
+    h1: { he: 'גמילה מקנאביס וסמים קלים', en: 'Rehab for cannabis and “soft” drugs' },
+    title: { he: 'גמילה מקנאביס וסמים קלים – אפשרויות טיפול בישראל | GMILA', en: 'Cannabis rehab – treatment options in Israel | GMILA' },
+    description: {
+      he: 'גמילה מקנאביס וסמים קלים בישראל: טיפול אמבולטורי או עם לינה, מימון ציבורי ופרטי, ואיפה אפשר לפנות.',
+      en: 'Cannabis rehab in Israel: outpatient or residential care, public and private funding, and where to turn.',
+    },
+    intro: [
+      {
+        he: '״סמים קלים״ הוא כינוי נפוץ, בעיקר לקנאביס, אך הוא אינו אומר שהשימוש תמיד קל לעצירה או חסר השפעה. מי שמרגיש שהשימוש פוגע בעבודה, בלימודים, בקשרים או במצב הרוח, וכן בני משפחה שמודאגים, יכולים לפנות להערכה מקצועית. ההערכה בוחנת את דפוס השימוש, המצב הנפשי והגופני והסביבה, ומסייעת לבחור סוג מסגרת. אפשר להגיע אליה גם בלי להחליט מראש על טיפול.',
+        en: '“Soft drugs” is a common label, mostly for cannabis, but it does not mean use is always easy to stop or without effect. Anyone who feels use is harming work, study, relationships or mood, and concerned family members, can ask for a professional assessment. It looks at the pattern of use, mental and physical health and surroundings, and helps choose a type of setting.',
+      },
+      {
+        he: 'טיפול אמבולטורי נעשה בלי לינה: מרפאה, מרכז יום או מטפל, עם פגישות אישיות או קבוצתיות, תוך המשך החיים בבית. מסגרת עם לינה, כמו קהילה טיפולית או פנימייה, שוקלים לרוב כשהסביבה בבית מקשה, כשיש שימוש בכמה חומרים, או כשטיפול ללא לינה לא הספיק. שירותים ציבוריים קיימים דרך היחידה להתמכרויות ברשות המקומית וקופות החולים, ויש גם מסגרות פרטיות בתשלום. תנאי הקבלה, ההשתתפות העצמית וזמני ההמתנה משתנים, ויש לאשר אותם מול המקום. לנוער יש מסגרות ייעודיות, וגיל הקבלה נקבע בכל מקום.',
+        en: 'Outpatient care involves no overnight stay: a clinic, day center or therapist, with individual or group meetings while living at home. A residential setting such as a therapeutic community is usually considered when home surroundings make it harder, when several substances are used, or when outpatient care was not enough. Public services exist through the local authority addiction unit and the health funds, and there are paid private programs. Admission terms, copays and waiting times vary and should be confirmed. There are programs for youth, each with its own admission age.',
+      },
+      SAFETY,
+    ],
+    faqs: [
+      qa('האם חייבים אשפוז?', 'Is a residential stay required?', 'לא תמיד. סוג המסגרת נקבע בהערכה מקצועית.', 'Not always. A professional assessment decides the setting.'),
+      qa('יש טיפול במימון ציבורי?', 'Is there publicly funded care?', 'יש שירותים ציבוריים. את הזכאות יש לאשר מול המסגרת או היחידה להתמכרויות.', 'There are public services. Confirm eligibility with the program or addiction unit.'),
+      qa('בני משפחה יכולים לפנות?', 'Can family members get in touch?', 'כן, אפשר לפנות כדי לקבל מידע על ליווי למשפחה.', 'Yes, family can ask about guidance for relatives.'),
+    ],
+    links: [
+      { to: '/rehab/drugs/', he: 'מרכזי גמילה מסמים', en: 'Drug rehab centers' },
+      { to: '/rehab/clinic/', he: 'מרפאות וטיפול ללא לינה', en: 'Outpatient clinics' },
+      { to: '/rehab/free-drugs/', he: 'גמילה מסמים בחינם', en: 'Free drug rehab' },
+    ],
+  },
+  {
+    slug: 'prescription-drugs',
+    group: 'question',
+    published: '2026-12-05',
+    h1: { he: 'גמילה מתרופות מרשם ומשככי כאבים', en: 'Rehab for prescription drugs and painkillers' },
+    title: { he: 'גמילה מתרופות מרשם, משככי כאבים ואופיאטים | GMILA', en: 'Prescription drug, painkiller and opioid rehab | GMILA' },
+    description: {
+      he: 'גמילה מתרופות מרשם, משככי כאבים ואופיאטים: הפסקת תרופה רק בפיקוח רפואי, וסוגי המסגרות בישראל.',
+      en: 'Prescription drug, painkiller and opioid rehab: stop medication only under medical supervision; settings in Israel.',
+    },
+    intro: [
+      {
+        he: 'חשוב לפני הכול: לא מפסיקים ולא משנים תרופה לבד. הפסקת תרופת מרשם, משכך כאבים או אופיאט נעשית רק בפיקוח רפואי, משום שהפסקה ללא ליווי עלולה להיות מסוכנת. הרופא שרשם את התרופה, רופא המשפחה או רופא מומחה הם נקודת הפתיחה.',
+        en: 'First of all: do not stop or change a medication on your own. Stopping a prescription drug, painkiller or opioid is done only under medical supervision, because stopping without it can be dangerous. The prescribing doctor, a family doctor or a specialist is the starting point.',
+      },
+      {
+        he: 'תלות יכולה להתפתח גם כשהתרופה ניתנה מסיבה רפואית, ופנייה לעזרה אינה סיבה לאשמה. אם התרופה ניתנה בגלל כאב או קושי נפשי, כדאי שהטיפול יתייחס גם אליהם. בין האפשרויות: אשפוזית לגמילה גופנית עם צוות רפואי, מרפאה ללא לינה, מרכז יום, ובהמשך קהילה טיפולית או מעקב. הרופא קובע מה מתאים. יש מסגרות ציבוריות, שאליהן מגיעים לרוב עם הפניה, ומסגרות פרטיות בתשלום. כדאי להביא לפגישה רשימה של כל התרופות שאתם נוטלים ומסמכים רפואיים, ולשאול את המסגרת על צוות רפואי, תנאי קבלה, מימון והמשך טיפול. בני משפחה יכולים להצטרף לפגישה, אם הפונה מעוניין בכך.',
+        en: 'Dependence can develop even when a drug was given for a medical reason, so asking for help carries no blame. If it was prescribed for pain or a mental health difficulty, care should address that too. Options include a detox ward with medical staff, an outpatient clinic, a day center, and later a therapeutic community or follow-up. A doctor decides what fits. There are public settings, usually reached by referral, and paid private ones. Bring a list of all your medications and medical documents, and ask about medical staff, admission terms, funding and aftercare.',
+      },
+      SAFETY,
+    ],
+    faqs: [
+      qa('אפשר להפסיק את התרופה לבד?', 'Can I stop on my own?', 'לא. הפסקה או שינוי נעשים רק בפיקוח רפואי.', 'No. Stopping or changing it is done only under medical supervision.'),
+      qa('למי פונים קודם?', 'Whom should I contact first?', 'לרופא המטפל או לרופא המשפחה בקופת החולים.', 'Your treating doctor or health-fund family doctor.'),
+      qa('מהי אשפוזית גמילה?', 'What is a detox ward?', 'מסגרת עם לינה לשלב הגמילה הגופנית בליווי צוות רפואי.', 'A residential setting for physical withdrawal with medical staff.'),
+    ],
+    links: [{ to: '/rehab/detox/', he: 'אשפוזיות לגמילה גופנית', en: 'Detox wards' }],
+  },
+]

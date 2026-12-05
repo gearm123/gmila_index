@@ -91,6 +91,32 @@ export const landingSeeds: (LandingSeed & { match: (center: Center) => boolean }
   },
 ]
 
+const freeAlcohol = landingSeeds.find((seed) => seed.slug === 'free-alcohol')!
+
+landingSeeds.push({
+  slug: 'free-drugs',
+  match: (center) => inIsrael(center) && center.publicFunding && center.focus.includes('drugs'),
+  h1: { he: 'גמילה מסמים בחינם', en: 'Free drug rehab' },
+  title: { he: 'גמילה מסמים בחינם ובמימון ציבורי | GMILA', en: 'Free and publicly funded drug rehab in Israel | GMILA' },
+  description: {
+    he: 'מסגרות גמילה מסמים בישראל שמסומנות במימון ציבורי. את הזכאות, ההשתתפות העצמית וזמני ההמתנה יש לאשר מול המסגרת.',
+    en: 'Drug rehab programs in Israel marked as publicly funded. Confirm eligibility, any copay, and waiting times with the program.',
+  },
+  intro: [
+    {
+      he: 'העמוד מציג מסגרות בישראל שהכרטיס שלהן מציין סמים וגם מסומן במימון ציבורי. ברשימה יכולים להופיע אשפוזיות לגמילה גופנית, קהילות טיפוליות, מרכזי יום ומרפאות. כל מרכז גמילה מפרסם פרטים אחרים, ולכן כדאי לבדוק בכרטיס את סוג המסגרת, הכתובת והטלפון.',
+      en: 'This page shows programs in Israel whose card mentions drugs and is also marked as publicly funded. The list can include detox wards, therapeutic communities, day centers and clinics. Each center publishes different details, so check the setting, address and phone on the card.',
+    },
+    freeAlcohol.intro[1],
+    freeAlcohol.intro[2],
+  ],
+  faqs: [
+    { question: { he: 'האם הגמילה מסמים באמת בחינם?', en: 'Is drug rehab really free?' }, answer: freeAlcohol.faqs[0].answer },
+    freeAlcohol.faqs[1],
+    freeAlcohol.faqs[2],
+  ],
+})
+
 /** Replaces the copy of the existing /rehab/gambling/ page. */
 export const gamblingLanding: LandingSeed = {
   slug: 'gambling',

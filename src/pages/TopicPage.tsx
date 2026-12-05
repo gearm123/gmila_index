@@ -14,14 +14,13 @@ import ListingPages from '../components/ListingPages.tsx'
 import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { hebrewNameOrder } from '../lib/centers.ts'
-import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
+import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { therapistCompareEntry } from '../lib/compareEntry.ts'
 import { rankCenters } from '../lib/ranking.ts'
 import { centerPath, therapistPath } from '../lib/paths.ts'
 import { topicPromoted } from '../lib/promotion.ts'
 import { hubsForTopic, nearbyCities } from '../seo/links.ts'
 import { faqJsonLd, faqsForTopic } from '../seo/faqs.ts'
-import { locationIsFilled } from '../seo/filled.ts'
 import { GUIDE_MODIFIED, GUIDE_PUBLISHED, articleCopy as guideMeta, publishedDateLabel } from '../seo/articleCopy.ts'
 import { organizationId } from '../seo/organization.ts'
 import { centerSchemaType, providerItemList, providerPageUrl, therapistSchemaType } from '../seo/provider.ts'
@@ -117,7 +116,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
           author: { '@id': organizationId() },
           publisher: { '@id': organizationId() },
           ...(topic.group === 'question'
-            ? { datePublished: GUIDE_PUBLISHED, dateModified: GUIDE_MODIFIED }
+            ? { datePublished: topic.published ?? GUIDE_PUBLISHED, dateModified: topic.published ?? GUIDE_MODIFIED }
             : {}),
         }
       : null
@@ -165,25 +164,31 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
     <>
       <Seo
         title={pagedTitle(topic.title[lang], page, t.pager.page)}
-        description={topic.description[lang]}
+        description={pagedText(topic.description[lang], page, t.pager.page)}
         path={path}
-        index={topic.slug !== 'what-we-cover' && (topic.group !== 'city' || locationIsFilled(ordered))}
         jsonLd={structured}
       />
       <article className="prose">
         <Breadcrumbs items={crumbs} />
-        <h1>{topic.h1[lang]}</h1>
+        <h1>{pagedText(topic.h1[lang], page, t.pager.page)}</h1>
         {topic.group === 'question' ? (
           <p>
-            {guideMeta[lang].guideBy} {guideMeta[lang].guidePublished} {publishedDateLabel(GUIDE_PUBLISHED, lang)}
-            {GUIDE_MODIFIED === GUIDE_PUBLISHED
+            {guideMeta[lang].guideBy} {guideMeta[lang].guidePublished} {publishedDateLabel(topic.published ?? GUIDE_PUBLISHED, lang)}
+            {topic.published || GUIDE_MODIFIED === GUIDE_PUBLISHED
               ? '.'
               : `. ${guideMeta[lang].guideUpdated} ${publishedDateLabel(GUIDE_MODIFIED, lang)}.`}
           </p>
         ) : null}
-        {topic.intro.map((paragraph) => (
-          <p key={paragraph[lang]}>{paragraph[lang]}</p>
-        ))}
+        {page === 1 ? topic.intro.map((paragraph) => <p key={paragraph[lang]}>{paragraph[lang]}</p>) : null}
+        {page === 1 && topic.links ? (
+          <ul>
+            {topic.links.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to}>{link[lang]}</Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {topic.sections?.map((section) => (
           <section key={section.heading.he}>
             <h2>{section.heading[lang]}</h2>
@@ -204,7 +209,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
         {topic.group === 'city' && page === 1 && topic.place ? (
           <CityBrief place={topic.place[lang]} centers={ordered} />
         ) : null}
-        {shape === 'article' && topic.group === 'focus' ? (
+        {page === 1 && shape === 'article' && topic.group === 'focus' ? (
           <>
             <p>{copy.lead}</p>
             <p>{copy.readCard}</p>

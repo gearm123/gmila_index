@@ -1,4 +1,4 @@
-import { centerIsFilled, locationIsFilled, therapistIsFilled } from './filled.ts'
+import { centerIsFilled, therapistIsFilled } from './filled.ts'
 import { metaDescription, metaTitle } from './meta.ts'
 import { centers } from '../data/centers.ts'
 import { therapists } from '../data/therapists.ts'
@@ -7,6 +7,8 @@ import { cityRegion, type RegionId } from '../lib/regions.ts'
 import { regionSeeds } from './regions.ts'
 import { gamblingLanding, landingSeeds } from './landings.ts'
 import { detoxHe } from './detoxHe.ts'
+import { categoryCopy, type CategoryCopy } from './categoryCopy.ts'
+import { newGuides } from './newGuides.ts'
 import { pagedPaths } from '../lib/pagination.ts'
 import { localePath } from '../lib/locale.ts'
 import { centerCountryId } from '../lib/places.ts'
@@ -38,6 +40,12 @@ export type Topic = {
   match?: (center: Center) => boolean
   /** Replaces the generated FAQ on the Hebrew page only. */
   faqsHe?: { question: Localized; answer: Localized }[]
+  /** Hand-written FAQ for both languages. */
+  faqs?: { question: Localized; answer: Localized }[]
+  /** Links listed under the intro. */
+  links?: { to: string; he: string; en: string }[]
+  /** Publication day of a guide added after the first set. */
+  published?: string
   /** Short place name for a city page, used in the breadcrumb. */
   place?: Localized
   focus?: FocusArea
@@ -413,9 +421,9 @@ const questions: Topic[] = [
   {
     slug: 'rehab-costs',
     group: 'question',
-    h1: { he: 'כמה עולה גמילה בישראל', en: 'What rehab costs in Israel' },
+    h1: { he: 'כמה עולה גמילה? מחירי מרכזי גמילה בישראל', en: 'What rehab costs in Israel' },
     title: {
-      he: metaTitle('כמה עולה גמילה בישראל', '', 'מה שפורסם בכרטיס, בלי טווח'),
+      he: 'כמה עולה גמילה מסמים ומאלכוהול – מחירים ומימון | GMILA',
       en: metaTitle('What rehab costs in Israel', '', 'only a published price'),
     },
     description: {
@@ -666,6 +674,12 @@ function therapyTopics(): Topic[] {
   })
 }
 
+function withCategoryCopy(topic: Topic): Topic {
+  if (topic.group !== 'focus' && topic.group !== 'landing') return topic
+  const copy: CategoryCopy | undefined = (categoryCopy as Record<string, CategoryCopy>)[topic.slug]
+  return copy ? { ...topic, ...copy } : topic
+}
+
 function withDetoxHebrew(topic: Topic): Topic {
   if (topic.kind !== 'detox') return topic
   return {
@@ -768,14 +782,14 @@ function publishesAlone(topic: Topic): boolean {
 
 export function allTopics(): Topic[] {
   if (cached) return cached
-  const inventory = [...focusTopics(), ...programTopics().map(withDetoxHebrew), ...regionTopics(), ...landingTopics(), ...cityTopics()].filter((topic) => {
+  const inventory = [...focusTopics(), ...programTopics().map(withDetoxHebrew), ...regionTopics(), ...landingTopics(), ...cityTopics()].map(withCategoryCopy).filter((topic) => {
     if (!publishesAlone(topic)) return false
     const count = centersForTopic(topic).length
     if (topic.group === 'program') return count >= 2
     return count >= 3
   })
   const methods = therapyTopics().filter((topic) => publishesAlone(topic) && therapistsForTopic(topic).length >= 2)
-  cached = [...inventory, ...methods, ...questions.filter(publishesAlone)]
+  cached = [...inventory, ...methods, ...[...questions, ...newGuides].filter(publishesAlone)]
   return cached
 }
 
@@ -913,15 +927,11 @@ export function sitemapPaths(): { path: string; kind: SitemapKind }[] {
     { path: '/articles/', kind: 'articles' },
     { path: '/guides/', kind: 'articles' },
     { path: '/about/', kind: 'articles' },
-    { path: '/privacy/', kind: 'articles' },
-    { path: '/accessibility/', kind: 'articles' },
     { path: '/contact/', kind: 'articles' },
   ]
   for (const path of pagedPaths('/centers/', centers.length)) rows.push({ path, kind: 'listings' })
   for (const path of pagedPaths('/therapists/', therapists.length)) rows.push({ path, kind: 'listings' })
   for (const topic of allTopics()) {
-    if (topic.slug === 'what-we-cover') continue
-    if (topic.group === 'city' && !locationIsFilled(centersForTopic(topic))) continue
     const kind = sitemapKind(topic)
     const base = topicPath(topic)
     rows.push({ path: base, kind })
@@ -949,14 +959,10 @@ export function indexablePaths(): string[] {
 export function unfilledPaths(): string[] {
   const live = new Set(indexablePaths())
   const published = [
+    '/privacy/',
+    '/accessibility/',
     ...centers.map((center) => centerPath(center)),
     ...therapists.map((person) => therapistPath(person.slug)),
-    ...allTopics()
-      .filter((topic) => topic.group === 'city' || topic.slug === 'what-we-cover')
-      .flatMap((topic) => {
-        const base = topicPath(topic)
-        return [base, ...pagedPaths(base, centersForTopic(topic).length)]
-      }),
   ]
   return published.filter((path) => !live.has(path))
 }
@@ -969,6 +975,6 @@ export function aliasPaths(): string[] {
 
 /** The map is a view of the catalog, so it is prerendered and kept out of the sitemap. */
 export function prerenderPaths(): string[] {
-  const content = [...indexablePaths(), ...unfilledPaths(), '/map/', ...aliasPaths(), '/404/', '/410/']
+  const content = [...indexablePaths(), ...unfilledPaths(), '/map/', '/404/', '/410/']
   return content.flatMap((path) => [localePath(path, 'he'), localePath(path, 'en')])
 }

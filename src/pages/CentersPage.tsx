@@ -8,6 +8,9 @@ import { guideGroups, topicPath, topicsInGroup } from '../seo/topics.ts'
 import { breadcrumbJsonLd, pagedCrumbs } from '../seo/breadcrumbs.ts'
 import { centerSchemaType, providerItemList, providerPageUrl } from '../seo/provider.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
+import FaqList from '../components/FaqList.tsx'
+import { categoryCopy } from '../seo/categoryCopy.ts'
+import { faqJsonLd } from '../seo/faqs.ts'
 import CenterFilters from '../components/CenterFilters.tsx'
 import CentersMap from '../components/CentersMap.tsx'
 import ListingPages from '../components/ListingPages.tsx'
@@ -29,7 +32,7 @@ import {
   programGroup,
   type ViewMode,
 } from '../lib/centers.ts'
-import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
+import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { centerPath } from '../lib/paths.ts'
 import { isTopRated, rankCenters } from '../lib/ranking.ts'
 import { directoryPromoted } from '../lib/promotion.ts'
@@ -190,6 +193,8 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
           t.pager.page,
           catalogPath,
         )
+  const copy = categoryCopy.centers
+  const faqItems = mode === 'catalog' && page === 1 ? copy.faqs : []
   const pager = (
     <ListingPages
       base="/centers/"
@@ -239,16 +244,13 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
         title={
           mode === 'map'
             ? metaTitle(lang === 'he' ? 'מפת המרכזים' : 'Map of the centers', lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'לפי אזור' : 'by area')
-            : pagedTitle(
-                metaTitle(t.meta.centersH1, lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'כל הכרטיסים שבמדריך הפתוח' : 'every card on one list'),
-                paging ? page : 1,
-                t.pager.page,
-              )
+            : pagedTitle(copy.title[lang], paging ? page : 1, t.pager.page)
         }
-        description={metaDescription(
-          mode === 'map' ? (lang === 'he' ? 'מפת מרכזי הגמילה בישראל.' : 'A map of rehab centers in Israel.') : t.meta.centersLede,
-          lang === 'he' ? 'ייעוץ ללא עלות יכול לעזור לבחור.' : 'A free consultation can help you choose.',
-        )}
+        description={
+          mode === 'map'
+            ? metaDescription(lang === 'he' ? 'מפת מרכזי הגמילה בישראל.' : 'A map of rehab centers in Israel.', lang === 'he' ? 'ייעוץ ללא עלות יכול לעזור לבחור.' : 'A free consultation can help you choose.')
+            : pagedText(copy.description[lang], paging ? page : 1, t.pager.page)
+        }
         path={mode === 'map' ? '/map/' : catalogPath}
         index={mode === 'catalog' && q.trim().length === 0}
         jsonLd={[
@@ -264,19 +266,15 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
                 (page - 1) * LISTING_PAGE_SIZE + 1,
               )
             : null,
+          faqItems.length > 0 ? faqJsonLd(faqItems, lang) : null,
         ].filter((node) => node != null)}
       />
       <Breadcrumbs items={crumbs} />
       <header className="page-intro">
         <p className="kicker">{t.nav.centers}</p>
-        <h1>{mode === 'map' ? (lang === 'he' ? 'מפת המרכזים בישראל' : 'Map of the centers in Israel') : t.meta.centersH1}</h1>
-        <p className="lede">
-          {mode === 'map'
-            ? lang === 'he'
-              ? 'מפת מרכזי הגמילה בישראל.'
-              : 'A map of rehab centers in Israel.'
-            : t.meta.centersLede}
-        </p>
+        <h1>{mode === 'map' ? (lang === 'he' ? 'מפת המרכזים בישראל' : 'Map of the centers in Israel') : pagedText(copy.h1[lang], paging ? page : 1, t.pager.page)}</h1>
+        {mode === 'map' ? <p className="lede">{lang === 'he' ? 'מפת מרכזי הגמילה בישראל.' : 'A map of rehab centers in Israel.'}</p> : null}
+        {mode === 'catalog' && page === 1 ? copy.intro.map((paragraph) => <p key={paragraph.he} className="lede">{paragraph[lang]}</p>) : null}
       </header>
       <CenterFilters
         q={q}
@@ -390,6 +388,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
       {pager}
       {mode === 'catalog' ? (
         <>
+        <FaqList items={faqItems} />
         <section className="band" aria-labelledby="centers-regions">
           <div className="section-head">
             <h2 id="centers-regions">{lang === 'he' ? 'לפי אזור' : 'By region'}</h2>

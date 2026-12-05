@@ -14,7 +14,7 @@ import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { therapists } from '../data/therapists.ts'
 import { therapistCompareEntry } from '../lib/compareEntry.ts'
-import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
+import { LISTING_PAGE_SIZE, listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { therapistPath } from '../lib/paths.ts'
 const MissingPage = lazy(() => import('./MissingPage.tsx'))
 
@@ -63,9 +63,13 @@ export default function TherapistsPage() {
           narrowed ? 1 : page,
           t.pager.page,
         )}
-        description={metaDescription(
-          t.therapists.lede,
-          lang === 'he' ? 'זו אינה רשימת המרכזים, ואינה המלצה רפואית.' : 'This is not the list of centers, and it is not a medical recommendation.',
+        description={pagedText(
+          metaDescription(
+            t.therapists.lede,
+            lang === 'he' ? 'זו אינה רשימת המרכזים, ואינה המלצה רפואית.' : 'This is not the list of centers, and it is not a medical recommendation.',
+          ),
+          narrowed ? 1 : page,
+          t.pager.page,
         )}
         path={path}
         index={query.length === 0}
@@ -87,8 +91,8 @@ export default function TherapistsPage() {
       <Breadcrumbs items={crumbs} />
       <section className="page-intro">
         <p className="kicker">{t.therapists.kicker}</p>
-        <h1>{t.therapists.title}</h1>
-        <p className="lede">{t.therapists.lede}</p>
+        <h1>{pagedText(t.therapists.title, narrowed ? 1 : page, t.pager.page)}</h1>
+        {narrowed || page === 1 ? <p className="lede">{t.therapists.lede}</p> : null}
         <label className="field field--search">
           <span>{t.filters.search}</span>
           <input value={q} onChange={(event) => setQ(event.target.value)} placeholder={t.therapists.search} />

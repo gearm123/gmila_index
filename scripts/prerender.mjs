@@ -69,7 +69,6 @@ function writePage(path, html) {
   const nested = resolve(dist, relative, 'index.html')
   mkdirSync(dirname(nested), { recursive: true })
   writeFileSync(nested, html)
-  writeFileSync(resolve(dist, `${relative}.html`), html)
 }
 
 function sibling(path, lang) {

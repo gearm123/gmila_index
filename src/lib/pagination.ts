@@ -36,6 +36,10 @@ export function slicePage<T>(items: readonly T[], page: number): T[] {
 export function pagedTitle(title: string, page: number, pageWord: string): string {
   if (page <= 1) return title
   const split = title.lastIndexOf(' | ')
-  if (split === -1) return `${title} — ${pageWord} ${page}`
-  return `${title.slice(0, split)} — ${pageWord} ${page}${title.slice(split)}`
+  if (split === -1) return `${title} – ${pageWord} ${page}`
+  return `${title.slice(0, split)} – ${pageWord} ${page}${title.slice(split)}`
+}
+
+export function pagedText(text: string, page: number, pageWord: string): string {
+  return page <= 1 ? text : `${text} – ${pageWord} ${page}`
 }

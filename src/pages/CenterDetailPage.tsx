@@ -1,3 +1,4 @@
+import { centerDescription } from '../seo/centerDescription.ts'
 import CenterProfileSections from '../components/CenterProfileSections.tsx'
 import { referral } from '../lib/referral.ts'
 import { lazy, useEffect, useState } from 'react'
@@ -29,7 +30,7 @@ import {
 import { centerCountryId, countryName } from '../lib/places.ts'
 import { cityTopic, topicPath } from '../seo/topics.ts'
 import { centerPath, cityPathSlug } from '../lib/paths.ts'
-import { metaDescription } from '../seo/meta.ts'
+
 import { centerIsFilled } from '../seo/filled.ts'
 import { centerFaqJsonLd, centerProviderJsonLd } from '../seo/provider.ts'
 import { relatedCenters } from '../seo/links.ts'
@@ -92,12 +93,7 @@ function CenterProfile({ center }: { center: Center }) {
     <article className="detail">
       <Seo
         title={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he} | כתובת, טלפון וביקורות | GMILA` : `${name} – Rehab Center in ${center.city.en} | Address, Phone & Reviews | GMILA`}
-        description={metaDescription(
-          `${name} ${lang === 'he' ? 'ב' : 'in '}${center.city[lang]}. ${center.summary[lang]}`,
-          lang === 'he'
-            ? 'הכתובת והטלפון בכרטיס הם אלה שפורסמו, ושדה ריק נשאר ריק. זו אינה המלצה רפואית.'
-            : 'The address and phone on the card are the ones that were published, and an empty field stays empty. This is not a medical recommendation or a ranking.',
-        )}
+        description={centerDescription(name, center.city[lang], center.summary[lang], lang)}
         path={path}
         index={centerIsFilled(center)}
         jsonLd={[centerProviderJsonLd(center, lang, path), breadcrumbJsonLd(crumbs, lang), ...(center.faq?.length ? [centerFaqJsonLd(center.faq, lang)] : [])]}

@@ -29,6 +29,7 @@ export default function StatementPage({ kind }: StatementPageProps) {
         title={metaTitle(page.title, lang === 'he' ? 'בישראל' : 'in Israel', titleDetail)}
         description={metaDescription(page.summary, support)}
         path={path}
+        index={false}
         jsonLd={breadcrumbJsonLd(crumbs, lang)}
       />
       <article className="prose">

@@ -89,4 +89,22 @@ export const regionSeeds: RegionSeed[] = [
     ],
     faqs: faqs({ he: 'במרכז הארץ', en: 'in central Israel' }),
   },
+  {
+    region: 'south',
+    h1: { he: 'מרכזי גמילה בדרום', en: 'Rehab centers in southern Israel' },
+    title: { he: 'מרכזי גמילה בדרום – באר שבע, אשדוד, אשקלון והסביבה | GMILA', en: 'Rehab in southern Israel – Beer Sheva, Ashdod, Ashkelon | GMILA' },
+    description: {
+      he: 'מרכזי גמילה בדרום: מסגרות שפורסמו בבאר שבע, אשדוד, אשקלון, קרית גת, רמת נגב ואילת, עם סוג המסגרת ופרטי קשר.',
+      en: 'Rehab centers in southern Israel: programs in Beer Sheva, Ashdod, Ashkelon, Kiryat Gat, Ramat Negev and Eilat.',
+    },
+    intro: [
+      {
+        he: 'העמוד מרכז מסגרות גמילה מסמים, מאלכוהול ומהתמכרויות נוספות שפורסמו בדרום הארץ: בבאר שבע, באשדוד, באשקלון, בקרית גת, ברמת נגב ובאילת. מרכז גמילה קרוב לבית יכול להקל על ההגעה לטיפול יום או למרפאה, ואילו בשהות עם לינה המרחק משפיע בעיקר על ביקורים והמשך הקשר. כדאי לבדוק בכל כרטיס את סוג המסגרת והמימון, ולאשר זמינות מול המקום.',
+        en: 'This page gathers rehab programs for drug, alcohol and other addictions published in southern Israel: Beer Sheva, Ashdod, Ashkelon, Kiryat Gat, Ramat Negev and Eilat. A center close to home can make day care or a clinic easier to attend, while for a residential stay distance mainly affects visits and later contact. Check the setting and funding on each card and confirm availability with the place.',
+      },
+      TYPES,
+      FUNDING,
+    ],
+    faqs: faqs({ he: 'בדרום', en: 'in the south' }),
+  },
 ]

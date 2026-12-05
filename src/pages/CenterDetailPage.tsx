@@ -28,7 +28,8 @@ import {
   whatsappHref,
 } from '../lib/centers.ts'
 import { centerCountryId, countryName } from '../lib/places.ts'
-import { cityTopic, topicPath } from '../seo/topics.ts'
+import { cityRegion } from '../lib/regions.ts'
+import { cityTopic, topicBySlug, topicPath } from '../seo/topics.ts'
 import { centerPath, cityPathSlug } from '../lib/paths.ts'
 
 import { centerIsFilled } from '../seo/filled.ts'
@@ -67,6 +68,14 @@ function CenterProfile({ center }: { center: Center }) {
   const listing = { id: center.id, type: 'center' as const, name }
   const path = centerPath(center)
   const city = cityTopic(cityPathSlug(center.cityId))
+  const regionId = cityRegion(center.cityId)
+  const tagPages = [
+    city,
+    regionId ? topicBySlug(regionId, 'region') : undefined,
+    ...(['alcohol', 'drugs', 'gambling', 'dual', 'women', 'religious', 'youth'] as const)
+      .filter((tag) => center.focus.includes(tag))
+      .map((tag) => topicBySlug(tag, 'focus')),
+  ].filter((topic) => topic != null)
   const related = withPromotedSimilar(center, relatedCenters(center))
   const crumbs: Crumb[] = [
     { name: t.nav.home, path: '/' },
@@ -104,6 +113,11 @@ function CenterProfile({ center }: { center: Center }) {
           {center.city[lang]} · {countryName(centerCountryId(center), lang)} · {center.region[lang]}
         </p>
         <h1 data-wa-subject>{name}</h1>
+        {center.altNames?.length ? (
+          <p className="source-note">
+            {lang === 'he' ? 'ידוע גם בשם' : 'Also known as'}: {center.altNames.join(', ')}
+          </p>
+        ) : null}
         {center.featured ? <span className="badge">{lang === 'he' ? 'מרכז מומלץ' : 'Featured center'}</span> : null}
         {center.googleRating != null ? (
           <RatingStars
@@ -189,6 +203,17 @@ function CenterProfile({ center }: { center: Center }) {
             )}
           </p>
           <CenterProfileSections center={center} />
+          {tagPages.length > 0 ? (
+            <nav aria-label={lang === 'he' ? 'עמודים קשורים' : 'Related pages'}>
+              <div className="area-grid">
+                {tagPages.map((topic) => (
+                  <Link key={topic.slug} className="area-card" to={topicPath(topic)}>
+                    <strong>{topic.h1[lang]}</strong>
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          ) : null}
         </div>
         <aside className="detail__contact">
           {center.phone ? (

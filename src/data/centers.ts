@@ -297,6 +297,7 @@ export const centers: Center[] = [
     sample: false,
     cityId: 'eilabun',
     name: { he: 'עמותת הדרך', en: 'Haderech Association' },
+    altNames: ['עמותת הדרך'],
     city: { he: 'עיילבון', en: 'Eilabun' },
     region: { he: 'הגליל התחתון', en: 'Lower Galilee' },
     address: { he: 'ת.ד. 537, עיילבון 1697200', en: 'P.O. Box 537, Eilabun 1697200' },

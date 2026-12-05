@@ -223,7 +223,7 @@ export const copy: Record<Lang, Copy> = {
       contact: 'צור קשר',
       aria: 'ניווט ראשי',
     },
-    crumbs: { nav: 'מיקום בדף', rehab: 'גמילה' },
+    crumbs: { nav: 'מיקום בדף', rehab: 'מרכזים' },
     hero: {
       kicker: 'מדריך לגמילה בישראל',
       title: 'מרכזי גמילה בישראל',
@@ -615,7 +615,7 @@ export const copy: Record<Lang, Copy> = {
       contact: 'Contact',
       aria: 'Primary',
     },
-    crumbs: { nav: 'Breadcrumb', rehab: 'Rehab' },
+    crumbs: { nav: 'Breadcrumb', rehab: 'Centers' },
     hero: {
       kicker: 'An Israel directory',
       title: 'Rehab centers in Israel',

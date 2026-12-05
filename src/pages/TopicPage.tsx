@@ -90,11 +90,9 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
       ? [home, { name: guideCopy[lang].nav, path: '/guides/' }, { name: topic.h1[lang], path: base }]
       : topic.group === 'therapy'
         ? [home, { name: t.nav.therapists, path: '/therapists/' }, { name: topic.h1[lang], path: base }]
-        : [
-            home,
-            { name: t.crumbs.rehab, path: '/centers/' },
-            { name: topic.place ? topic.place[lang] : topic.h1[lang], path: base },
-          ]
+        : topic.group === 'city'
+          ? [home, { name: t.crumbs.rehab, path: '/centers/' }, { name: topic.place ? topic.place[lang] : topic.h1[lang], path: base }]
+          : [home, { name: topic.h1[lang], path: base }]
   const crumbs = pagedCrumbs(trail, page, t.pager.page, path)
   const listing = providerItemList(
     topic.h1[lang],

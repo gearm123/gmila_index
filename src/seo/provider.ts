@@ -90,14 +90,16 @@ export function centerFaqJsonLd(items: NonNullable<Center['faq']>, lang: Lang) {
  */
 export function centerProviderJsonLd(center: Center, lang: Lang, path: string): Record<string, unknown> {
   const hours = publishedHours(center.hours[lang])
-  const sameAs = links([center.website, center.officialSite ?? '', ...center.social.map((link) => link.url)])
+  const sameAs = links(center.social.map((link) => link.url))
   const url = providerPageUrl(path, lang)
   return {
-    '@type': centerSchemaType(center),
+    '@type': ['LocalBusiness', centerSchemaType(center)],
     '@id': providerId(url),
     name: center.name[lang],
+    ...(center.altNames?.length ? { alternateName: center.altNames } : {}),
     description: center.summary[lang],
-    url,
+    url: center.website.trim() || url,
+    mainEntityOfPage: url,
     ...(center.images.find((src) => src.startsWith('https://'))
       ? { image: center.images.find((src) => src.startsWith('https://')) }
       : {}),
@@ -110,15 +112,6 @@ export function centerProviderJsonLd(center: Center, lang: Lang, path: string): 
       longitude: center.lng,
     },
     ...(hours ? { openingHours: hours } : {}),
-    ...(center.googleRating != null && center.googleReviewCount != null
-      ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: center.googleRating,
-            reviewCount: center.googleReviewCount,
-          },
-        }
-      : {}),
   }
 }
 

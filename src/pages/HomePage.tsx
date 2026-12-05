@@ -18,6 +18,22 @@ import { AREA_IDS, type AreaId } from '../types/center.ts'
 import { areaName, centerAreaId } from '../lib/places.ts'
 import { serviceCards } from '../seo/services.ts'
 
+const POPULAR = [
+  ['/rehab/north/', 'גמילה בצפון', 'Rehab in the north'],
+  ['/rehab/center/', 'גמילה במרכז', 'Rehab in the center'],
+  ['/rehab/south/', 'גמילה בדרום', 'Rehab in the south'],
+  ['/rehab/alcohol/', 'גמילה מאלכוהול', 'Alcohol rehab'],
+  ['/rehab/detox/', 'אשפוזית', 'Detox'],
+  ['/rehab/luxury/', 'גמילה פרטית', 'Private rehab'],
+  ['/rehab/free-alcohol/', 'גמילה מאלכוהול בחינם', 'Free alcohol rehab'],
+  ['/rehab/free-drugs/', 'גמילה מסמים בחינם', 'Free drug rehab'],
+  ['/rehab/gambling/', 'גמילה מהימורים', 'Gambling rehab'],
+  ['/rehab/dual/', 'תחלואה כפולה', 'Dual diagnosis'],
+  ['/rehab/religious/', 'גמילה לציבור הדתי', 'Religious rehab'],
+  ['/rehab/women/', 'גמילה לנשים', 'Rehab for women'],
+  ['/guides/rehab-costs/', 'כמה עולה גמילה', 'Rehab costs'],
+] as const
+
 export default function HomePage() {
   const { lang, t } = useLanguage()
   const navigate = useNavigate()
@@ -183,6 +199,19 @@ export default function HomePage() {
           {articleCopy[lang].nav}
         </Link>
       </section>
+
+      <nav className="band" aria-labelledby="home-popular">
+        <div className="section-head">
+          <h2 id="home-popular">{lang === 'he' ? 'חיפושים נפוצים' : 'Popular searches'}</h2>
+        </div>
+        <div className="area-grid">
+          {POPULAR.map(([to, he, en]) => (
+            <Link key={to} className="area-card" to={to}>
+              <strong>{lang === 'he' ? he : en}</strong>
+            </Link>
+          ))}
+        </div>
+      </nav>
 
       <section className="band" id="home-map">
         <div className="section-head">

@@ -95,6 +95,8 @@ export type Center = {
   areaId?: AreaId
   cityId: string
   name: Localized
+  /** Other names people search for. */
+  altNames?: string[]
   city: Localized
   region: Localized
   address: Localized

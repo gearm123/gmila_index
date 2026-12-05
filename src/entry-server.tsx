@@ -19,6 +19,8 @@ export async function render(url: string): Promise<string> {
         </LanguageProvider>
       </MemoryRouter>
     </StrictMode>,
+    // Keep every page inline. Outlined content sits in a hidden div until a script moves it.
+    { progressiveChunkSize: Number.POSITIVE_INFINITY },
   )
   return new Response(prelude).text()
 }

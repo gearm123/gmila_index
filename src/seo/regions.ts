@@ -81,8 +81,8 @@ export const regionSeeds: RegionSeed[] = [
     },
     intro: [
       {
-        he: 'העמוד מרכז מסגרות גמילה מסמים, מאלכוהול ומהתמכרויות נוספות שפורסמו במרכז הארץ. בגוש דן מכוסות תל אביב-יפו, רמת גן, בני ברק, בת ים, חולון, סביון ויהוד. בשרון: נתניה, כפר סבא, רעננה, הוד השרון, רמת השרון, כפר שמריהו, בני ציון, חרוצים, קדימה, אבן יהודה, פרדסיה, כפר יונה, טירה וטייבה. בהמשך המרכז והשפלה: פתח תקווה, ראשון לציון, באר יעקב, לוד, רמלה וקרית עקרון.',
-        en: 'This page gathers rehab frameworks for drug, alcohol, and other addictions that were published in central Israel. In Gush Dan it covers Tel Aviv-Yafo, Ramat Gan, Bnei Brak, Bat Yam, Holon, Savyon, and Yehud. In the Sharon: Netanya, Kfar Saba, Ra’anana, Hod HaSharon, Ramat Hasharon, Kfar Shmaryahu, Bnei Zion, Harutzim, Kadima, Even Yehuda, Pardesiya, Kfar Yona, Tira, and Tayibe. Further across the center and the Shfela: Petah Tikva, Rishon LeZion, Beer Yaakov, Lod, Ramla, and Kiryat Ekron.',
+        he: 'העמוד מרכז מסגרות גמילה מסמים, מאלכוהול ומהתמכרויות נוספות שפורסמו במרכז הארץ. בגוש דן מכוסות תל אביב-יפו, רמת גן, בני ברק, בת ים, חולון, סביון ויהוד. בשרון: נתניה, כפר סבא, רעננה, הוד השרון, רמת השרון, כפר שמריהו, בני ציון, חרוצים, קדימה, אבן יהודה, פרדסיה, כפר יונה, טירה וטייבה. בהמשך המרכז והשפלה: פתח תקווה, ראשון לציון, באר יעקב, לוד, רמלה וקרית עקרון. באזור ירושלים: ירושלים, בית שמש וגבעת שמש.',
+        en: 'This page gathers rehab frameworks for drug, alcohol, and other addictions that were published in central Israel. In Gush Dan it covers Tel Aviv-Yafo, Ramat Gan, Bnei Brak, Bat Yam, Holon, Savyon, and Yehud. In the Sharon: Netanya, Kfar Saba, Ra’anana, Hod HaSharon, Ramat Hasharon, Kfar Shmaryahu, Bnei Zion, Harutzim, Kadima, Even Yehuda, Pardesiya, Kfar Yona, Tira, and Tayibe. Further across the center and the Shfela: Petah Tikva, Rishon LeZion, Beer Yaakov, Lod, Ramla, and Kiryat Ekron. In the Jerusalem area: Jerusalem, Beit Shemesh, and Givat Shemesh.',
       },
       TYPES,
       FUNDING,

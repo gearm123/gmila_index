@@ -12,6 +12,7 @@ import { averageRating, centersByArea, filterCenters } from '../lib/centers.ts'
 import { rankCenters } from '../lib/ranking.ts'
 import { homePromoted } from '../lib/promotion.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
+import { breadcrumbJsonLd } from '../seo/breadcrumbs.ts'
 import { articleCopy } from '../seo/articleCopy.ts'
 import { centersForTopic, guideCopy, guideGroups, topicPath, topicsInGroup } from '../seo/topics.ts'
 import { AREA_IDS, type AreaId } from '../types/center.ts'
@@ -62,6 +63,7 @@ export default function HomePage() {
           lang === 'he' ? 'מדריך מרכזי גמילה בישראל: אשפוזיות, קהילות טיפוליות, מרפאות ומטפלים בהתמכרויות – לפי אזור, סוג טיפול ומימון.' : 'Guide to addiction rehab centers in Israel: inpatient detox, therapeutic communities, clinics and therapists – by region, treatment type and funding.',
         )}
         path="/"
+        jsonLd={breadcrumbJsonLd([{ name: t.nav.home, path: '/' }], lang)}
       />
       <section className="hero">
         <p className="kicker">{t.hero.kicker}</p>

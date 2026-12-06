@@ -23,7 +23,7 @@ export function siteGraph(lang: Lang): Record<string, unknown>[] {
     '@id': organizationId(),
     name: 'GMILA',
     alternateName: copy[lang].brandTagline,
-    url: absoluteUrl('/'),
+    url: absoluteUrl('/he/'),
     logo: {
       '@type': 'ImageObject',
       '@id': `${absoluteUrl('/')}#logo`,
@@ -43,7 +43,7 @@ export function siteGraph(lang: Lang): Record<string, unknown>[] {
       '@id': websiteId(),
       name: 'GMILA',
       alternateName: copy[lang].brandTagline,
-      url: absoluteUrl('/'),
+      url: absoluteUrl('/he/'),
       description: copy[lang].footer.blurb,
       inLanguage: lang === 'he' ? 'he-IL' : 'en-US',
       publisher: { '@id': organizationId() },

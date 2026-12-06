@@ -42,7 +42,7 @@ export function siteGraph(lang: Lang): Record<string, unknown>[] {
       '@type': 'WebSite',
       '@id': websiteId(),
       name: 'GMILA',
-      alternateName: copy[lang].brandTagline,
+      alternateName: ['גמילה', 'Gmila Rehab'],
       url: absoluteUrl('/he/'),
       description: copy[lang].footer.blurb,
       inLanguage: lang === 'he' ? 'he-IL' : 'en-US',

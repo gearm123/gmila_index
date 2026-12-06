@@ -106,6 +106,7 @@ function CenterProfile({ center }: { center: Center }) {
         description={centerDescription(name, center.city[lang], center.summary[lang], lang)}
         path={path}
         index={centerIsFilled(center)}
+        image={center.images[0]}
         jsonLd={[centerProviderJsonLd(center, lang, path), breadcrumbJsonLd(crumbs, lang), ...(center.faq?.length ? [centerFaqJsonLd(center.faq, lang)] : [])]}
       />
       <Breadcrumbs items={crumbs} />

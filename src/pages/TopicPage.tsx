@@ -114,7 +114,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
           author: { '@id': organizationId() },
           publisher: { '@id': organizationId() },
           ...(topic.group === 'question'
-            ? { datePublished: topic.published ?? GUIDE_PUBLISHED, dateModified: topic.published ?? GUIDE_MODIFIED }
+            ? { datePublished: topic.published ?? GUIDE_PUBLISHED, dateModified: topic.modified ?? topic.published ?? GUIDE_MODIFIED }
             : {}),
         }
       : null
@@ -170,11 +170,10 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
         {topic.group === 'question' ? (
           <p>
             {guideMeta[lang].guideBy} {guideMeta[lang].guidePublished} {publishedDateLabel(topic.published ?? GUIDE_PUBLISHED, lang)}
-            {topic.published || GUIDE_MODIFIED === GUIDE_PUBLISHED
-              ? '.'
-              : `. ${guideMeta[lang].guideUpdated} ${publishedDateLabel(GUIDE_MODIFIED, lang)}.`}
+            {`. ${guideMeta[lang].guideUpdated}: ${publishedDateLabel(topic.modified ?? topic.published ?? GUIDE_MODIFIED, lang)}.`}
           </p>
         ) : null}
+        {page === 1 ? <img className="topic-hero" src="/og-default.png" alt="" width="1200" height="630" /> : null}
         {page === 1 ? topic.intro.map((paragraph) => <p key={paragraph[lang]}>{paragraph[lang]}</p>) : null}
         {page === 1 && topic.links ? (
           <ul>

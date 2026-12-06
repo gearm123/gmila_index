@@ -47,6 +47,8 @@ export type Topic = {
   links?: { to: string; he: string; en: string }[]
   /** Publication day of a guide added after the first set. */
   published?: string
+  /** Day the content last changed. Update only when the text changes. */
+  modified?: string
   /** Short place name for a city page, used in the breadcrumb. */
   place?: Localized
   focus?: FocusArea

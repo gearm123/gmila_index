@@ -1634,3 +1634,5 @@ html:has(.lead-popup) .whatsapp-float {
 .comparison-table { border-collapse: collapse; min-width: 36rem; width: 100%; font-size: 0.95rem; }
 .comparison-table th, .comparison-table td { padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: top; }
 .comparison-table thead th { font-weight: 700; white-space: nowrap; }
+
+.topic-hero { display: block; width: 100%; max-width: 28rem; height: auto; border-radius: 0.5rem; margin: 0 0 1rem; }

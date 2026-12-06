@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext.tsx'
 import { LANGS, contentPath, localePath } from '../lib/locale.ts'
 import { isPrivateFacetSearch } from '../seo/facets.ts'
 import { siteGraph } from '../seo/organization.ts'
-import { absoluteUrl, clipText } from '../seo/site.ts'
+import { absoluteUrl, assetUrl, clipText } from '../seo/site.ts'
 
 type SeoProps = {
   title: string
@@ -14,9 +14,11 @@ type SeoProps = {
   /** Missing pages stay out of the index. A price, insurance, type, or sort query does too. */
   index?: boolean
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
+  /** Absolute or site path. Defaults to the site image. */
+  image?: string
 }
 
-export default function Seo({ title, description, path, index = true, jsonLd }: SeoProps) {
+export default function Seo({ title, description, path, index = true, jsonLd, image }: SeoProps) {
   const { lang } = useLanguage()
   const location = useLocation()
   const [mounted, setMounted] = useState(false)
@@ -29,21 +31,27 @@ export default function Seo({ title, description, path, index = true, jsonLd }: 
   // The prerendered file has no query, so the first render must match it.
   // After mount, a price, insurance, type, or sort query is noindex.
   const allowIndex = index && !(mounted && isPrivateFacetSearch(location.search))
+  const imageUrl = image ? (/^https?:\/\//.test(image) ? image : assetUrl(image)) : assetUrl('/og-default.png')
   const pageNodes = jsonLd == null ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd]
+  const NO_IMAGE = ['BreadcrumbList', 'FAQPage', 'ItemList']
   const structured = JSON.stringify({
     '@context': 'https://schema.org',
-    '@graph': [...siteGraph(lang), ...pageNodes.map((node) => {
-      const rest = { ...node }
-      delete rest['@context']
-      return rest
-    })],
+    '@graph': [
+      ...siteGraph(lang),
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, image: imageUrl, inLanguage: lang === 'he' ? 'he-IL' : 'en-US' },
+      ...pageNodes.map((node) => {
+        const rest = { ...node }
+        delete rest['@context']
+        return NO_IMAGE.includes(String(rest['@type'])) || rest.image ? rest : { ...rest, image: imageUrl }
+      }),
+    ],
   }).replace(/</g, '\\u003c')
 
   return (
     <>
       <title>{title}</title>
       {summary ? <meta name="description" content={summary} /> : null}
-      <meta name="robots" content={allowIndex ? 'index,follow' : 'noindex,follow'} />
+      <meta name="robots" content={allowIndex ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
       <link rel="canonical" href={url} />
       {LANGS.map((code) => (
         <link key={code} rel="alternate" href={absoluteUrl(localePath(contentPath(path), code))} {...{ hreflang: code }} />
@@ -52,6 +60,8 @@ export default function Seo({ title, description, path, index = true, jsonLd }: 
       <meta property="og:site_name" content="GMILA" />
       <meta property="og:type" content="website" />
       <meta property="og:title" content={title} />
+      <meta property="og:image" content={imageUrl} />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta property="og:url" content={url} />
       <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_US'} />
       <meta property="og:locale:alternate" content={lang === 'he' ? 'en_US' : 'he_IL'} />

@@ -5,10 +5,14 @@ import { PRIVATE_FACET_NAMES } from './facets.ts'
  * Numbered lists stay at /centers/page/2/. A city stays at /rehab/haifa/.
  * Admin, internal search, and filter queries are blocked.
  */
+/** Named so the policy is explicit. They share the group below, so they follow the same rules as everyone. */
+const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Google-Extended']
+
 export function robotsTxt(origin: string): string {
   const filters = PRIVATE_FACET_NAMES.filter((name) => name !== 'q')
   const lines = [
     'User-agent: *',
+    ...AI_CRAWLERS.map((name) => `User-agent: ${name}`),
     'Allow: /',
     '',
     'Disallow: /admin',

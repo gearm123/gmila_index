@@ -36,6 +36,7 @@ import {
   topicsInGroup,
   type TopicGroup,
 } from '../seo/topics.ts'
+import ComparisonTable from '../components/ComparisonTable.tsx'
 const MissingPage = lazy(() => import('./MissingPage.tsx'))
 
 export default function TopicPage({ group }: { group: TopicGroup | 'rehab' }) {
@@ -122,6 +123,10 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
   )
 
   const list = shown.length > 0 ? (
+    <>
+      {page === 1 && (topic.group === 'landing' || topic.group === 'focus' || topic.group === 'program' || topic.group === 'region' || topic.group === 'city') ? (
+        <ComparisonTable centers={shown} />
+      ) : null}
     <section className="band" aria-label={shape === 'article' ? copy.listHeading : topic.h1[lang]}>
       {shape === 'article' || topic.group === 'city' ? <h2 className="list-heading">{copy.listHeading}</h2> : null}
       <CentersMap
@@ -147,6 +152,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
       </div>
       <ListingPages base={base} page={page} pages={pages} label={t.pager.nav} prev={t.pager.prev} next={t.pager.next} />
     </section>
+    </>
   ) : null
 
   return (

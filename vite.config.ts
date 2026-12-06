@@ -171,7 +171,7 @@ function buildStamp(reuse: boolean): { date: string; seed: number } {
 export default defineConfig(({ mode, isSsrBuild }) => {
   const stamp = buildStamp(!!isSsrBuild)
   const env = loadEnv(mode, process.cwd(), '')
-  const origin = (env.VITE_SITE_URL || '').trim().replace(/\/$/, '')
+  const origin = (env.VITE_SITE_URL || 'https://gmila-rehab.com').trim().replace(/\/$/, '')
   return {
     define: { __BUILD_DATE__: JSON.stringify(stamp.date), __BUILD_SEED__: String(stamp.seed) },
     plugins: [react(), retirementPlugin(), sitemapPlugin(origin)],

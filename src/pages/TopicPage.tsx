@@ -173,7 +173,6 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
             {`. ${guideMeta[lang].guideUpdated}: ${publishedDateLabel(topic.modified ?? topic.published ?? GUIDE_MODIFIED, lang)}.`}
           </p>
         ) : null}
-        {page === 1 ? <img className="topic-hero" src="/og-default.png" alt="" width="1200" height="630" /> : null}
         {page === 1 ? topic.intro.map((paragraph) => <p key={paragraph[lang]}>{paragraph[lang]}</p>) : null}
         {page === 1 && topic.links ? (
           <ul>

@@ -6,10 +6,12 @@ import { metaDescription } from './meta.ts'
  * Set VITE_SITE_URL when the .co.il host is chosen. Until then, canonicals
  * stay on the path so a preview host is not named as the main address.
  */
+export const DEFAULT_SITE_ORIGIN = 'https://gmila-rehab.com'
+
 export function siteOrigin(): string {
   const configured = import.meta.env.VITE_SITE_URL
   if (typeof configured === 'string' && configured.trim()) return configured.trim().replace(/\/$/, '')
-  return ''
+  return DEFAULT_SITE_ORIGIN
 }
 
 export function absoluteUrl(path: string): string {

@@ -29,7 +29,7 @@ export function robotsTxt(origin: string): string {
   }
 
   lines.push('')
-  const host = origin.trim().replace(/\/$/, '')
+  const host = (origin.trim() || 'https://gmila-rehab.com').replace(/\/$/, '')
   if (host) lines.push(`Sitemap: ${host}/sitemap.xml`, '')
 
   return `${lines.join('\n')}\n`

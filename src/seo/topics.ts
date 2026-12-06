@@ -9,6 +9,7 @@ import { gamblingLanding, landingSeeds } from './landings.ts'
 import { detoxHe } from './detoxHe.ts'
 import { categoryCopy, type CategoryCopy } from './categoryCopy.ts'
 import { newGuides } from './newGuides.ts'
+import { afterListBySlug, audienceTopics, type AfterList } from './audienceGuides.ts'
 import { pagedPaths } from '../lib/pagination.ts'
 import { localePath } from '../lib/locale.ts'
 import { centerCountryId } from '../lib/places.ts'
@@ -51,6 +52,10 @@ export type Topic = {
   focus?: FocusArea
   kind?: ProgramGroup
   method?: TherapyMethod
+  /** A guide served under /rehab/ instead of /guides/. */
+  rehabPath?: boolean
+  /** Guide section shown below the list, with its FAQ added to the page FAQ. */
+  afterList?: AfterList
   /** Public explainer that already ranks. Linked, not copied. */
   official?: { href: string; he: string; en: string }
 }
@@ -649,6 +654,9 @@ function landingTopics(): Topic[] {
     title: seed.title,
     description: seed.description,
     intro: seed.intro,
+    links: seed.slug.startsWith('free-')
+      ? [{ to: '/guides/free-rehab/', he: 'איך מקבלים טיפול גמילה בחינם?', en: 'How do you get free rehab treatment?' }]
+      : undefined,
   }))
 }
 
@@ -678,6 +686,11 @@ function withCategoryCopy(topic: Topic): Topic {
   if (topic.group !== 'focus' && topic.group !== 'landing') return topic
   const copy: CategoryCopy | undefined = (categoryCopy as Record<string, CategoryCopy>)[topic.slug]
   return copy ? { ...topic, ...copy } : topic
+}
+
+function withAfterList(topic: Topic): Topic {
+  const guide = topic.group === 'focus' ? afterListBySlug[topic.slug] : undefined
+  return guide ? { ...topic, afterList: guide } : topic
 }
 
 function withDetoxHebrew(topic: Topic): Topic {
@@ -782,14 +795,14 @@ function publishesAlone(topic: Topic): boolean {
 
 export function allTopics(): Topic[] {
   if (cached) return cached
-  const inventory = [...focusTopics(), ...programTopics().map(withDetoxHebrew), ...regionTopics(), ...landingTopics(), ...cityTopics()].map(withCategoryCopy).filter((topic) => {
+  const inventory = [...focusTopics(), ...programTopics().map(withDetoxHebrew), ...regionTopics(), ...landingTopics(), ...audienceTopics().filter((topic) => topic.group === 'landing'), ...cityTopics()].map(withCategoryCopy).map(withAfterList).filter((topic) => {
     if (!publishesAlone(topic)) return false
     const count = centersForTopic(topic).length
     if (topic.group === 'program') return count >= 2
     return count >= 3
   })
   const methods = therapyTopics().filter((topic) => publishesAlone(topic) && therapistsForTopic(topic).length >= 2)
-  cached = [...inventory, ...methods, ...[...questions, ...newGuides].filter(publishesAlone)]
+  cached = [...inventory, ...methods, ...[...questions, ...newGuides, ...audienceTopics().filter((topic) => topic.group === 'question')].filter(publishesAlone)]
   return cached
 }
 
@@ -819,7 +832,7 @@ export function therapistsForTopic(topic: Topic): Therapist[] {
 }
 
 export function topicPath(topic: Topic): string {
-  if (topic.group === 'question') return `/guides/${topic.slug}/`
+  if (topic.group === 'question' && !topic.rehabPath) return `/guides/${topic.slug}/`
   if (topic.group === 'therapy') return `/therapists/${topic.slug}/`
   return `/rehab/${topic.slug}/`
 }
@@ -833,7 +846,8 @@ export function topicBySlug(slug: string | undefined, group: TopicGroup | 'rehab
   if (!slug) return undefined
   return allTopics().find((topic) => {
     if (topic.slug !== slug) return false
-    if (group === 'rehab') return topic.group !== 'question'
+    if (group === 'rehab') return topic.group !== 'question' || Boolean(topic.rehabPath)
+    if (group === 'question') return topic.group === 'question' && !topic.rehabPath
     return topic.group === group
   })
 }
@@ -926,6 +940,7 @@ export function sitemapPaths(): { path: string; kind: SitemapKind }[] {
     { path: '/therapists/', kind: 'listings' },
     { path: '/articles/', kind: 'articles' },
     { path: '/guides/', kind: 'articles' },
+    { path: '/match/', kind: 'articles' },
     { path: '/about/', kind: 'articles' },
     { path: '/contact/', kind: 'articles' },
   ]

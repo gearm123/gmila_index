@@ -551,7 +551,8 @@ export const copy: Record<Lang, Copy> = {
             'ביקורת משקפת חוויה של אדם אחד. כדאי לקרוא אותה לצד שיחה ישירה עם המסגרת.',
           ],
         },
-        { id: 'promoted', heading: 'רישומים מקודמים', paragraphs: ['חלק מהרישומים באתר בתשלום ומסומנים „מקודם”. זה אינו משפיע על ההמלצות שלנו.'] },
+        { id: 'method', heading: 'איך אנחנו בונים את המדריך', paragraphs: ['הרישומים נאספים מהאתרים הרשמיים של המרכזים, ממאגר משרד הבריאות ומדירוגי גוגל הציבוריים. הדירוג במדריך מבוסס על דירוג גוגל, ואינו בתשלום. רישומים ממומנים, אם יש כאלה, מסומנים תמיד בתווית „ממומן”.'] },
+        { id: 'promoted', heading: 'רישומים ממומנים', paragraphs: ['חלק מהרישומים באתר בתשלום ומסומנים „ממומן”. זה אינו משפיע על ההמלצות שלנו.'] },
       ],
     },
     contact: {
@@ -944,7 +945,8 @@ export const copy: Record<Lang, Copy> = {
             'A review reflects one person’s experience. Read it alongside a direct conversation with the program.',
           ],
         },
-        { id: 'promoted', heading: 'Promoted listings', paragraphs: ['Some listings are paid and are marked “Promoted”. This does not affect our recommendations.'] },
+        { id: 'method', heading: 'How we build the directory', paragraphs: ['Listings are compiled from the centers’ official websites, the Ministry of Health registry, and public Google ratings. Ranking is by Google rating and is not paid. Sponsored listings, if any, are always labeled “Sponsored”.'] },
+        { id: 'promoted', heading: 'Sponsored listings', paragraphs: ['Some listings are paid and are marked “Sponsored”. This does not affect our recommendations.'] },
       ],
     },
     contact: {

@@ -68,4 +68,63 @@ export const newGuides: Topic[] = [
     ],
     links: [{ to: '/rehab/detox/', he: 'אשפוזיות לגמילה גופנית', en: 'Detox wards' }],
   },
+  {
+    slug: 'free-rehab',
+    group: 'question',
+    published: '2026-12-06',
+    h1: { he: 'איך מקבלים טיפול גמילה בחינם?', en: 'How do you get free rehab treatment?' },
+    title: { he: 'גמילה בחינם – איך מקבלים טיפול במימון ציבורי | GMILA', en: 'Free rehab – how to get publicly funded treatment | GMILA' },
+    description: {
+      he: 'איך מגיעים לטיפול גמילה במימון ציבורי: הפנייה ליחידה לטיפול בהתמכרויות ברשות המקומית, השלבים, מה משפחות יכולות לעשות ומקורות רשמיים.',
+      en: 'How to reach publicly funded rehab: contacting the local authority addiction unit, the steps, what families can do, and official sources.',
+    },
+    intro: [
+      {
+        he: 'הכתובת הראשונה לטיפול במימון ציבורי היא בדרך כלל היחידה לטיפול בהתמכרויות ברשות המקומית. היא מטפלת באנשים עם התמכרות ובבני משפחתם, ומפנה לטיפול מתאים.',
+        en: 'The first address for publicly funded treatment is usually the addiction unit in the local authority. It treats people with addictions and their family members, and refers them to suitable treatment.',
+      },
+      {
+        he: 'בחירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201. המידע כאן כללי ואינו ייעוץ רפואי.',
+        en: 'In an emergency call Magen David Adom 101, and for emotional support ERAN 1201. This is general information, not medical advice.',
+      },
+    ],
+    sections: [
+      {
+        heading: { he: 'השלבים', en: 'The steps' },
+        paragraphs: [
+          { he: '1. פונים ליחידה לטיפול בהתמכרויות ברשות המקומית.', en: '1. Contact the addiction unit in the local authority.' },
+          { he: '2. היחידה מעריכה את המצב.', en: '2. The unit assesses the situation.' },
+          { he: '3. היחידה מפנה למסגרת טיפול מתאימה.', en: '3. The unit refers to a suitable treatment framework.' },
+          { he: '4. הקבלה למסגרת. את פרטי הזכאות וההפניה יש לאשר מול היחידה המקומית ומסגרת הטיפול.', en: '4. Admission to the framework. Confirm eligibility and referral details with the local unit and the framework.' },
+          { he: 'אשפוזית היא יחידת גמילה גופנית באשפוז, ובדרך כלל השלב הראשון בתהליך הטיפול. לאחריה מגיעים לא פעם קהילה טיפולית, מרכז יום או טיפול אמבולטורי. קיימות אפשרויות במימון ציבורי.', en: 'A detox ward is an inpatient unit for physical withdrawal and is usually the first stage of the treatment process. It is often followed by a therapeutic community, a day center or outpatient care. Publicly funded options exist.' },
+        ],
+      },
+      {
+        heading: { he: 'מה משפחות יכולות לעשות', en: 'What families can do' },
+        paragraphs: [
+          { he: 'בני משפחה יכולים לפנות בעצמם ליחידה לטיפול בהתמכרויות ברשות המקומית, גם אם האדם הקרוב עדיין לא פנה. היחידה מטפלת גם בבני משפחה.', en: 'Family members can contact the local authority addiction unit themselves, even if their relative has not yet asked for help. The unit also treats family members.' },
+        ],
+      },
+      {
+        heading: { he: 'מקורות', en: 'Sources' },
+        paragraphs: [],
+        sources: [
+          { href: 'https://www.kolzchut.org.il/he/טיפול_בנפגעי_התמכרויות_ובני_משפחתם_ברשות_המקומית', he: 'כל־זכות: טיפול בנפגעי התמכרויות ובני משפחתם ברשות המקומית', en: 'Kol Zchut: addiction treatment for people and families in the local authority' },
+          { href: 'https://www.kolzchut.org.il/he/אשפוזית-_גמילה_גופנית_באשפוז_לנפגעי_סמים', he: 'כל־זכות: אשפוזית, גמילה גופנית באשפוז', en: 'Kol Zchut: inpatient detox ward' },
+          { href: 'https://www.gov.il/he/Departments/DynamicCollectors/drug-rehab', he: 'gov.il: מאגר מסגרות גמילה', en: 'gov.il: rehab frameworks directory' },
+        ],
+      },
+    ],
+    faqs: [
+      qa('למי פונים קודם?', 'Whom should I contact first?', 'בדרך כלל ליחידה לטיפול בהתמכרויות ברשות המקומית.', 'Usually the addiction unit in the local authority.'),
+      qa('מה זו אשפוזית?', 'What is a detox ward?', 'יחידת גמילה גופנית באשפוז, בדרך כלל השלב הראשון בתהליך הטיפול.', 'An inpatient unit for physical withdrawal, usually the first stage of treatment.'),
+      qa('בני משפחה יכולים לפנות?', 'Can family members get in touch?', 'כן. היחידה ברשות המקומית מטפלת גם בבני משפחה.', 'Yes. The local authority unit also treats family members.'),
+    ],
+    links: [
+      { to: '/rehab/free-alcohol/', he: 'גמילה מאלכוהול בחינם', en: 'Free alcohol rehab' },
+      { to: '/rehab/free-drugs/', he: 'גמילה מסמים בחינם', en: 'Free drug rehab' },
+      { to: '/rehab/detox/', he: 'אשפוזיות לגמילה גופנית', en: 'Detox wards' },
+      { to: '/match/', he: 'שאלון התאמה למסגרת גמילה', en: 'Rehab matching quiz' },
+    ],
+  },
 ]

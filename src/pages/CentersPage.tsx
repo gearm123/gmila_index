@@ -4,7 +4,7 @@ import { localePath } from '../lib/locale.ts'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import CenterCard from '../components/CenterCard.tsx'
 import Link from '../components/LocaleLink.tsx'
-import { guideGroups, topicPath, topicsInGroup } from '../seo/topics.ts'
+import { guideGroups, topicBySlug, topicPath, topicsInGroup } from '../seo/topics.ts'
 import { breadcrumbJsonLd, pagedCrumbs } from '../seo/breadcrumbs.ts'
 import { providerItemList, providerPageUrl } from '../seo/provider.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
@@ -270,6 +270,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
       <Breadcrumbs items={crumbs} />
       <header className="page-intro">
         <p className="kicker">{t.nav.centers}</p>
+        <p><Link className="site-cta site-cta--solid" to="/match/">{lang === 'he' ? 'לא בטוחים מה מתאים? שאלון התאמה ב-2 דקות' : 'Not sure what fits? 2-minute matching quiz'}</Link></p>
         <h1>{mode === 'map' ? (lang === 'he' ? 'מפת המרכזים בישראל' : 'Map of the centers in Israel') : pagedText(copy.h1[lang], paging ? page : 1, t.pager.page)}</h1>
         {mode === 'map' ? <p className="lede">{lang === 'he' ? 'מפת מרכזי הגמילה בישראל.' : 'A map of rehab centers in Israel.'}</p> : null}
         {mode === 'catalog' && page === 1 ? copy.intro.map((paragraph) => <p key={paragraph.he} className="lede">{paragraph[lang]}</p>) : null}
@@ -404,7 +405,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
             <h2 id="centers-topics">{lang === 'he' ? 'לפי נושא' : 'By topic'}</h2>
           </div>
           <div className="area-grid">
-            {[...topicsInGroup('landing'), ...topicsInGroup('focus').filter((topic) => topic.slug === 'gambling')].map((topic) => (
+            {[...topicsInGroup('landing'), ...topicsInGroup('focus').filter((topic) => topic.slug === 'gambling'), ...(['english-speaking', 'arabic-speaking'] as const).map((slug) => topicBySlug(slug, 'rehab')), topicBySlug('lgbtq', 'question')].filter((topic, index, all) => topic != null && all.findIndex((other) => other?.slug === topic.slug) === index).map((topic) => topic!).map((topic) => (
               <Link key={topic.slug} className="area-card" to={topicPath(topic)}>
                 <strong>{topic.h1[lang]}</strong>
               </Link>

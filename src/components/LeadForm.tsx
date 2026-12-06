@@ -10,6 +10,8 @@ export type LeadFormProps = {
   /** Center or therapist the lead is about. */
   subject?: { id: string; name: string }
   onSent?: () => void
+  /** Prefilled text for the message field. */
+  defaultMessage?: string
 }
 
 const text = {
@@ -69,7 +71,7 @@ const text = {
   },
 }
 
-export default function LeadForm({ service = 'phone', subject, onSent }: LeadFormProps) {
+export default function LeadForm({ service = 'phone', subject, onSent, defaultMessage }: LeadFormProps) {
   const { lang } = useLanguage()
   const s = text[lang]
   const errorId = useId()
@@ -162,7 +164,7 @@ export default function LeadForm({ service = 'phone', subject, onSent }: LeadFor
           </fieldset>
           <label className="field">
             <span>{s.message}</span>
-            <textarea name="message" rows={2} />
+            <textarea name="message" rows={defaultMessage ? 4 : 2} defaultValue={defaultMessage} />
           </label>
           <div className="method-row">
             <label>

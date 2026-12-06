@@ -28,10 +28,14 @@ const POPULAR = [
   ['/rehab/luxury/', 'גמילה פרטית', 'Private rehab'],
   ['/rehab/free-alcohol/', 'גמילה מאלכוהול בחינם', 'Free alcohol rehab'],
   ['/rehab/free-drugs/', 'גמילה מסמים בחינם', 'Free drug rehab'],
+  ['/guides/free-rehab/', 'איך מקבלים גמילה בחינם', 'How to get free rehab'],
   ['/rehab/gambling/', 'גמילה מהימורים', 'Gambling rehab'],
   ['/rehab/dual/', 'תחלואה כפולה', 'Dual diagnosis'],
   ['/rehab/religious/', 'גמילה לציבור הדתי', 'Religious rehab'],
   ['/rehab/women/', 'גמילה לנשים', 'Rehab for women'],
+  ['/rehab/english-speaking/', 'גמילה עם טיפול באנגלית', 'Rehab for English speakers'],
+  ['/rehab/arabic-speaking/', 'גמילה עם טיפול בערבית', 'Rehab in Arabic'],
+  ['/guides/lgbtq/', 'גמילה ולהט״ב', 'Rehab and LGBTQ'],
   ['/guides/rehab-costs/', 'כמה עולה גמילה', 'Rehab costs'],
 ] as const
 
@@ -82,6 +86,9 @@ export default function HomePage() {
         <div className="hero__actions">
           <Link className="site-cta site-cta--solid" to="/centers/">
             {t.hero.all}
+          </Link>
+          <Link className="site-cta site-cta--solid" to="/match/">
+            {lang === 'he' ? 'שאלון התאמה – 2 דקות' : 'Matching quiz – 2 minutes'}
           </Link>
           <Link className="site-cta" to="/map/">
             {t.hero.map}

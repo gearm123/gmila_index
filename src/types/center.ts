@@ -85,6 +85,8 @@ export type Center = {
   /** The gallery is shown only when this is true. */
   galleryApproved?: boolean
   sourceNote?: { url: string; updated: string }
+  /** YYYY-MM-DD, set only after the details were verified by phone. */
+  lastVerified?: string
   id: string
   slug: string
   /** True until a scraped record replaces this sample. */

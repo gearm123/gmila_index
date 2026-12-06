@@ -204,6 +204,12 @@ export default function CenterProfileSections({ center }: { center: Center }) {
           </a>
         </p>
       ) : null}
+      {center.lastVerified ? (
+        <p className="source-note">
+          {lang === 'he' ? 'מידע עודכן' : 'Information updated'}:{' '}
+          {new Date(`${center.lastVerified}T00:00:00Z`).toLocaleDateString(lang === 'he' ? 'he-IL' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}
+        </p>
+      ) : null}
       {center.sourceNote ? (
         <p className="source-note">
           <a href={center.sourceNote.url} target="_blank" rel="noopener">

@@ -5,6 +5,7 @@ import { lazy, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import Link from '../components/LocaleLink.tsx'
+import PromotedLabel from '../components/PromotedLabel.tsx'
 import { breadcrumbJsonLd, type Crumb } from '../seo/breadcrumbs.ts'
 import CenterCard from '../components/CenterCard.tsx'
 import CentersMap from '../components/CentersMap.tsx'
@@ -112,6 +113,7 @@ function CenterProfile({ center }: { center: Center }) {
         <p className="kicker">
           {center.city[lang]} · {countryName(centerCountryId(center), lang)} · {center.region[lang]}
         </p>
+        {isPromoted(center) ? <PromotedLabel /> : null}
         <h1 data-wa-subject>{name}</h1>
         {center.altNames?.length ? (
           <p className="source-note">

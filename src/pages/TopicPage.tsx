@@ -67,7 +67,8 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
   const faqItems = useMemo(
     () => {
       if (page !== 1) return []
-      return (lang === 'he' ? topic.faqsHe : undefined) ?? faqsForTopic(topic, ordered, therapistsForTopic(topic))
+      const base = (lang === 'he' ? topic.faqsHe : undefined) ?? faqsForTopic(topic, ordered, therapistsForTopic(topic))
+      return topic.afterList ? [...base, ...topic.afterList.faqs] : base
     },
     [page, topic, ordered, lang],
   )
@@ -159,6 +160,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
       <article className="prose">
         <Breadcrumbs items={crumbs} />
         <h1>{pagedText(topic.h1[lang], page, t.pager.page)}</h1>
+        {topic.group !== 'question' ? <p><Link className="site-cta site-cta--solid" to="/match/">{lang === 'he' ? 'לא בטוחים מה מתאים? שאלון התאמה ב-2 דקות' : 'Not sure what fits? 2-minute matching quiz'}</Link></p> : null}
         {topic.group === 'question' ? (
           <p>
             {guideMeta[lang].guideBy} {guideMeta[lang].guidePublished} {publishedDateLabel(topic.published ?? GUIDE_PUBLISHED, lang)}
@@ -211,6 +213,9 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
             ) : null}
           </>
         ) : null}
+        <p>
+          <Link to="/about/#method">{lang === 'he' ? 'איך אנחנו בונים את המדריך' : 'How we build the directory'}</Link>
+        </p>
         <p className="site-footer__emergency">{t.footer.emergency}</p>
       </article>
       {hubs.length > 0 ? (
@@ -228,6 +233,33 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
         </section>
       ) : null}
       {list}
+      {page === 1 && topic.afterList ? (
+        <article className="prose">
+          <h2>{topic.afterList.heading[lang]}</h2>
+          {topic.afterList.paragraphs.map((paragraph) => (
+            <p key={paragraph.he}>{paragraph[lang]}</p>
+          ))}
+          {topic.afterList.bullets ? (
+            <>
+              {topic.afterList.bulletsHeading ? <h3>{topic.afterList.bulletsHeading[lang]}</h3> : null}
+              <ul>
+                {topic.afterList.bullets.map((item) => (
+                  <li key={item.he}>{item[lang]}</li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+          {topic.afterList.links ? (
+            <ul>
+              {topic.afterList.links.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to}>{link[lang]}</Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </article>
+      ) : null}
       {people.length > 0 ? (
         <section className="band" aria-label={copy.peopleHeading}>
           {topic.group === 'therapy' ? null : (

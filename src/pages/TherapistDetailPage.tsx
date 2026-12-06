@@ -1,5 +1,6 @@
 import { referral } from '../lib/referral.ts'
 import { isPromoted } from '../lib/promotion.ts'
+import PromotedLabel from '../components/PromotedLabel.tsx'
 import { lazy } from 'react'
 import { useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
@@ -59,6 +60,7 @@ export default function TherapistDetailPage() {
             <SafeImage src={person.image} alt={person.name[lang]} priority />
           </p>
         ) : null}
+        {isPromoted(person) ? <PromotedLabel /> : null}
         <h1 data-wa-subject>{person.name[lang]}</h1>
         <p>{person.credential[lang]}</p>
         <p className="lede">{person.summary[lang]}</p>

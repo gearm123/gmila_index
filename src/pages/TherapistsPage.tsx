@@ -3,6 +3,8 @@ import { lazy, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import Link from '../components/LocaleLink.tsx'
+import PromotedLabel from '../components/PromotedLabel.tsx'
+import { isPromoted } from '../lib/promotion.ts'
 import { breadcrumbJsonLd, pagedCrumbs } from '../seo/breadcrumbs.ts'
 import { providerItemList, providerPageUrl } from '../seo/provider.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
@@ -118,6 +120,7 @@ export default function TherapistsPage() {
               </Link>
             ) : null}
             <div className="center-card__body">
+              {isPromoted(person) ? <PromotedLabel /> : null}
               <p className="kicker">{person.city[lang]}</p>
               <h2>
                 <Link to={therapistPath(person.slug)}>{person.name[lang]}</Link>
@@ -137,7 +140,7 @@ export default function TherapistsPage() {
                   {t.card.details}
                 </Link>
                 {person.website ? (
-                  <a className="site-cta" {...referral('website', person.website, { id: person.id, type: 'therapist', name: person.name[lang] })} target="_blank" rel="noreferrer">
+                  <a className="site-cta" {...referral('website', person.website, { id: person.id, type: 'therapist', name: person.name[lang] })} target="_blank" rel={isPromoted(person) ? 'sponsored noopener' : 'noreferrer'}>
                     {t.card.website}
                   </a>
                 ) : null}

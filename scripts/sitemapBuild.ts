@@ -55,6 +55,7 @@ function sourcesFor(path: string): string[] {
   if (path === '/') return [...CATALOG, ...THERAPISTS, ...TOPIC_COPY, ...SITE_COPY, 'src/pages/HomePage.tsx']
   if (path === '/about/') return [...SITE_COPY, 'src/pages/AboutPage.tsx']
   if (path === '/contact/') return [...SITE_COPY, 'src/pages/ContactPage.tsx']
+  if (path === '/match/') return [...CATALOG, 'src/pages/MatchPage.tsx']
   if (path === '/guides/') return [...TOPIC_COPY, ...CATALOG]
   if (path.startsWith('/guides/')) return [...TOPIC_COPY]
   if (path.startsWith('/therapists/')) return [...THERAPISTS]

@@ -13,6 +13,9 @@ export default function DataPage() {
   const he = lang === 'he'
   const total = countedCenters().length
   const tables = statTables()
+  // The last row of each table is its unknown count. A mostly unknown breakdown is not shown.
+  const shown = tables.filter((table) => table.rows.at(-1)!.count / total <= 0.7)
+  const isShown = (id: StatTable['id']) => shown.some((table) => table.id === id)
   const url = absoluteUrl(localePath('/data/', lang))
   const month = new Intl.DateTimeFormat(he ? 'he-IL' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(__BUILD_DATE__))
   const h1 = he ? 'מרכזי הגמילה בישראל במספרים' : 'Rehab centers in Israel in numbers'
@@ -20,8 +23,8 @@ export default function DataPage() {
     ? 'מרכזי הגמילה בישראל במספרים – נתונים לפי אזור, מימון וסוג טיפול | GMILA'
     : 'Rehab centers in Israel in numbers – by region, funding and care type | GMILA'
   const description = he
-    ? `נתונים מצטברים על ${total} מסגרות גמילה במדריך GMILA: לפי סוג, אזור, מימון, אוכלוסייה ושפת טיפול, עם קובץ CSV להורדה.`
-    : `Aggregate figures on ${total} rehab frameworks listed on GMILA: by type, region, funding, population and language, with a CSV download.`
+    ? `נתונים מצטברים על ${total} מסגרות גמילה במדריך GMILA: לפי סוג, אזור, מימון ואוכלוסייה, עם קובץ CSV להורדה.`
+    : `Aggregate figures on ${total} rehab frameworks listed on GMILA: by type, region, funding and population, with a CSV download.`
   const crumbs = [
     { name: t.nav.home, path: '/' },
     { name: h1, path: '/data/' },
@@ -34,8 +37,8 @@ export default function DataPage() {
     {
       id: 'funding',
       text: he
-        ? `${percent(count('funding', 0))}% מהמסגרות במדריך מסומנות במימון ציבורי; ב-${percent(unstated('funding'))}% המימון לא ידוע.`
-        : `${percent(count('funding', 0))}% of listed frameworks are marked publicly funded; funding is unknown for ${percent(unstated('funding'))}%.`,
+        ? `${count('funding', 0)} מסגרות מציינות מימון ציבורי, ${count('funding', 1)} מציינות שהן פרטיות, ולגבי ${unstated('funding')} המימון אינו מצוין.`
+        : `${count('funding', 0)} frameworks state public funding, ${count('funding', 1)} state they are private, and for ${unstated('funding')} funding is not stated.`,
     },
     {
       id: 'type',
@@ -77,13 +80,13 @@ export default function DataPage() {
         <p>{he ? `סך הכול ${total} מסגרות גמילה בישראל במדריך GMILA, נכון לחודש ${month}.` : `${total} rehab frameworks in Israel are listed on GMILA, as of ${month}.`}</p>
         <h2>{he ? 'ממצאים מרכזיים' : 'Key findings'}</h2>
         <ul>
-          {findings.map((finding) => (
+          {findings.filter((finding) => isShown(finding.id)).map((finding) => (
             <li key={finding.id}>
               {finding.text} <a href={`#${finding.id}`}>{he ? 'לטבלה' : 'See table'}</a>
             </li>
           ))}
         </ul>
-        {tables.map((table) => (
+        {shown.map((table) => (
           <section key={table.id} id={table.id}>
             <h2>{table.heading[lang]}</h2>
             <table className="stat-table">

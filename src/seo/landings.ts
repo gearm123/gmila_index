@@ -117,6 +117,23 @@ landingSeeds.push({
   ],
 })
 
+const SOBER_LIVING = new Set(['avivim-hostel', 'ben-yair-hasharon', 'elpatam', 'malkishua', 'ruach-bamidbar', 'victoria', 'beit-or-aviva'])
+
+landingSeeds.push({
+  slug: 'sober-living',
+  match: (center) => SOBER_LIVING.has(center.slug),
+  h1: { he: "הוסטלים ודירות מעבר לאחר גמילה", en: "Sober living: hostels and continuation units after rehab" },
+  title: { he: "הוסטלים ודירות מעבר לאחר גמילה | GMILA", en: "Sober living and hostels after rehab in Israel | GMILA" },
+  description: { he: "הוסטלים ויחידות המשך לאחר גמילה בישראל: מסגרות שהכרטיס שלהן מציין הוסטל או יחידת המשך.", en: "Hostels and continuation units after rehab in Israel: programs whose card mentions a hostel or a continuation unit." },
+  intro: [
+    { he: "הוסטל או יחידת המשך הם שלב שאחרי הגמילה והטיפול הראשוני, שבו חוזרים בהדרגה לחיים עצמאיים. ברשימה מופיעות מסגרות שהכרטיס שלהן מציין הוסטל או יחידת המשך. בחלקן זו רק אחת מכמה יחידות, וכרטיס אחד הוא של העמותה המפעילה ולא של מקום מגורים. תנאי הקבלה, משך השהות, המימון ומקומות פנויים יש לאשר ישירות.", en: "A hostel or continuation unit is a stage after detox and initial treatment, with a gradual return to independent living. The list shows programs whose card mentions a hostel or a continuation unit. For some it is only one of several units, and one card is the operating association rather than a residence. Confirm admission terms, length of stay, funding and vacancies directly." },
+  ],
+  faqs: [
+    { question: { he: "מתי עוברים להוסטל?", en: "When does someone move to a hostel?" }, answer: { he: "בדרך כלל אחרי גמילה וטיפול, לפי תנאי הקבלה של כל מקום.", en: "Usually after detox and treatment, according to each place’s admission terms." } },
+    { question: { he: "האם יש מימון ציבורי?", en: "Is public funding available?" }, answer: { he: "זה משתנה בין המסגרות. יש לברר מול המקום או מול היחידה להתמכרויות ברשות המקומית.", en: "It varies. Check with the place or the local authority addiction unit." } },
+  ],
+})
+
 /** Replaces the copy of the existing /rehab/gambling/ page. */
 export const gamblingLanding: LandingSeed = {
   slug: 'gambling',

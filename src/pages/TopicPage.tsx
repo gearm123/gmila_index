@@ -39,8 +39,15 @@ import {
 import ComparisonTable from '../components/ComparisonTable.tsx'
 const MissingPage = lazy(() => import('./MissingPage.tsx'))
 
-export default function TopicPage({ group }: { group: TopicGroup | 'rehab' }) {
-  const { slug, page } = useParams()
+const SUPPORT_GROUPS: Record<string, { id: string; he: string; en: string }> = {
+  alcohol: { id: 'aa', he: 'קבוצות תמיכה AA (אלכוהוליסטים אנונימיים)', en: 'AA support groups (Alcoholics Anonymous)' },
+  drugs: { id: 'na', he: 'קבוצות תמיכה NA (נרקומנים אנונימיים)', en: 'NA support groups (Narcotics Anonymous)' },
+  gambling: { id: 'ga', he: 'קבוצות תמיכה GA (מהמרים אנונימיים)', en: 'GA support groups (Gamblers Anonymous)' },
+}
+
+export default function TopicPage({ group, slug: fixed }: { group: TopicGroup | 'rehab'; slug?: string }) {
+  const { slug: param, page } = useParams()
+  const slug = fixed ?? param
   const topic = topicBySlug(slug, group)
   if (!topic) return <MissingPage />
   return <TopicProfile key={`${topic.slug}-${page ?? '1'}`} topic={topic} />
@@ -184,21 +191,35 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
           </ul>
         ) : null}
         {topic.sections?.map((section) => (
-          <section key={section.heading.he}>
+          <section key={section.heading.he} id={section.id}>
             <h2>{section.heading[lang]}</h2>
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph.he}>{paragraph[lang]}</p>
             ))}
             {section.sources?.map((source) => (
               <p key={source.href}>
-                {lang === 'he' ? 'לפי העמוד:' : 'According to the page:'}{' '}
+                {section.sourcesLabel?.[lang] ?? (lang === 'he' ? 'לפי העמוד:' : 'According to the page:')}{' '}
                 <a href={source.href} target="_blank" rel="noreferrer">
                   {source[lang]}
                 </a>
               </p>
             ))}
+            {section.links ? (
+              <ul>
+                {section.links.map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to}>{link[lang]}</Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </section>
         ))}
+        {page === 1 && topic.group !== 'question' && topic.group !== 'therapy' && SUPPORT_GROUPS[topic.slug] ? (
+          <p>
+            <Link to={`/support-groups/#${SUPPORT_GROUPS[topic.slug].id}`}>{SUPPORT_GROUPS[topic.slug][lang]}</Link>
+          </p>
+        ) : null}
         {topic.slug === 'rehab-costs' ? <PublishedPrices /> : null}
         {topic.group === 'city' && page === 1 && topic.place ? (
           <CityBrief place={topic.place[lang]} centers={ordered} />

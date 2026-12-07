@@ -17,8 +17,8 @@ export const categoryCopy: Record<'alcohol' | 'dual' | 'women' | 'religious' | '
     h1: { he: 'מרכזי גמילה מאלכוהול', en: 'Alcohol rehab centers' },
     title: { he: 'מרכזי גמילה מאלכוהול – אשפוזיות, מכונים ומרכזים פרטיים | GMILA', en: 'Alcohol rehab centers – detox wards and private programs | GMILA' },
     description: {
-      he: 'מרכזי גמילה מאלכוהול בישראל: אשפוזית, קהילה, מרכז יום ומרפאה, במסגרות ציבוריות ופרטיות, עם פרטי קשר כפי שפורסמו.',
-      en: 'Alcohol rehab centers in Israel: detox wards, communities, day centers and clinics, public and private, with published contacts.',
+      he: 'מרכזי גמילה מאלכוהול בישראל: אשפוזית, קהילה, מרכז יום ומרפאה, במסגרות ציבוריות ופרטיות, וייעוץ ראשוני ללא עלות.',
+      en: 'Alcohol rehab centers in Israel: detox wards, communities, day centers and clinics, public and private, and a free initial consultation.',
     },
     intro: [
       {
@@ -44,8 +44,8 @@ export const categoryCopy: Record<'alcohol' | 'dual' | 'women' | 'religious' | '
     h1: { he: 'תחלואה כפולה – אשפוזיות ומרכזי טיפול', en: 'Dual diagnosis – detox wards and treatment centers' },
     title: { he: 'אשפוזית תחלואה כפולה – מרכזים לטיפול בתחלואה כפולה | GMILA', en: 'Dual diagnosis detox and treatment centers in Israel | GMILA' },
     description: {
-      he: 'תחלואה כפולה: אשפוזיות ומרכזי טיפול בישראל להתמכרות לצד קושי נפשי, ציבוריים ופרטיים, עם פרטי קשר כפי שפורסמו.',
-      en: 'Dual diagnosis in Israel: detox wards and centers for addiction alongside a mental health condition, public and private.',
+      he: 'תחלואה כפולה: אשפוזיות ומרכזי טיפול בישראל להתמכרות לצד קושי נפשי, ציבוריים ופרטיים, וייעוץ ראשוני ללא עלות.',
+      en: 'Dual diagnosis in Israel: detox wards and centers for addiction alongside a mental health condition, public and private, and a free initial consultation.',
     },
     intro: [
       {
@@ -67,8 +67,8 @@ export const categoryCopy: Record<'alcohol' | 'dual' | 'women' | 'religious' | '
     h1: { he: 'קהילה טיפולית לנשים ומרכזי גמילה לנשים', en: 'Therapeutic communities and rehab centers for women' },
     title: { he: 'קהילה טיפולית לנשים – מרכזי גמילה לנשים ונערות | GMILA', en: 'Women’s therapeutic communities and rehab for women and girls | GMILA' },
     description: {
-      he: 'קהילה טיפולית לנשים ומרכזי גמילה לנשים ונערות בישראל: מסגרות ציבוריות ופרטיות, עם סוג המסגרת ופרטי קשר שפורסמו.',
-      en: 'Therapeutic communities and rehab for women and girls in Israel: public and private programs with published contacts.',
+      he: 'קהילה טיפולית לנשים ומרכזי גמילה לנשים ונערות בישראל: מסגרות ציבוריות ופרטיות, עם סוג המסגרת וייעוץ ראשוני ללא עלות.',
+      en: 'Therapeutic communities and rehab for women and girls in Israel: public and private programs and a free initial consultation.',
     },
     intro: [
       {
@@ -90,8 +90,8 @@ export const categoryCopy: Record<'alcohol' | 'dual' | 'women' | 'religious' | '
     h1: { he: 'מרכזי גמילה והחלמה לדתיים ולחרדים', en: 'Rehab and recovery centers for religious and Haredi people' },
     title: { he: 'מרכז גמילה לדתיים ולחרדים – החלמה בהתאמה דתית | GMILA', en: 'Religious and Haredi rehab – recovery with religious adaptation | GMILA' },
     description: {
-      he: 'מרכז גמילה לדתיים ולחרדים: מסגרות החלמה בישראל בהתאמה דתית, ציבוריות ופרטיות, עם פרטי קשר כפי שפורסמו.',
-      en: 'Rehab for religious and Haredi people in Israel: recovery programs with religious adaptation, public and private.',
+      he: 'מרכז גמילה לדתיים ולחרדים: מסגרות החלמה בישראל בהתאמה דתית, ציבוריות ופרטיות, וייעוץ ראשוני ללא עלות.',
+      en: 'Rehab for religious and Haredi people in Israel: recovery programs with religious adaptation, public and private, and a free initial consultation.',
     },
     intro: [
       {

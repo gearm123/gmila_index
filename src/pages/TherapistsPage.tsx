@@ -15,6 +15,7 @@ import ListingPages from '../components/ListingPages.tsx'
 import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { therapists } from '../data/therapists.ts'
+import { topicPath, topicsInGroup } from '../seo/topics.ts'
 import { therapistCompareEntry } from '../lib/compareEntry.ts'
 import { listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { therapistPath } from '../lib/paths.ts'
@@ -155,6 +156,18 @@ export default function TherapistsPage() {
           <p>{t.filters.emptyText}</p>
         </section>
       ) : null}
+      <section className="band">
+        <div className="section-head">
+          <h2>{lang === 'he' ? 'מטפלים לפי תחום ושיטה' : 'Therapists by area and method'}</h2>
+        </div>
+        <div className="area-grid">
+          {topicsInGroup('therapy').map((topic) => (
+            <Link key={topic.slug} className="area-card" to={topicPath(topic)}>
+              <strong>{topic.h1[lang]}</strong>
+            </Link>
+          ))}
+        </div>
+      </section>
     </>
   )
 }

@@ -9,6 +9,88 @@ const SAFETY = {
 
 export const newGuides: Topic[] = [
   {
+    slug: 'support-groups',
+    group: 'question',
+    rootPath: true,
+    published: '2026-12-07',
+    h1: { he: 'קבוצות תמיכה להתמכרויות: AA, NA ו-GA', en: 'Addiction support groups: AA, NA and GA' },
+    title: { he: 'קבוצות תמיכה להתמכרויות – אלכוהוליסטים, נרקומנים ומהמרים אנונימיים | GMILA', en: 'Addiction support groups – Alcoholics, Narcotics and Gamblers Anonymous | GMILA' },
+    description: {
+      he: 'קבוצות עזרה עצמית בישראל לאלכוהול (AA), סמים (NA) והימורים (GA): ללא תשלום, אנונימיות, ואיך מוצאים פגישה.',
+      en: 'Self-help groups in Israel for alcohol (AA), drugs (NA) and gambling (GA): free, anonymous, and how to find a meeting.',
+    },
+    intro: [
+      {
+        he: 'בישראל פועלות קבוצות עזרה עצמית ללא תשלום ובאנונימיות לאלכוהול (AA), לסמים (NA) ולהימורים (GA). הן משלימות טיפול מקצועי ואינן מחליפות אותו.',
+        en: 'Israel has free, anonymous self-help groups for alcohol (AA), drugs (NA) and gambling (GA). They complement professional treatment and do not replace it.',
+      },
+    ],
+    sections: [
+      {
+        id: 'aa',
+        heading: { he: 'AA – אלכוהוליסטים אנונימיים', en: 'AA – Alcoholics Anonymous' },
+        paragraphs: [
+          { he: 'הקבוצה מיועדת למי שהשתייה פוגעת בחייו ורוצה להפסיק לשתות. ההשתתפות ללא תשלום ואנונימית.', en: 'For people whose drinking is harming their life and who want to stop. Taking part is free and anonymous.' },
+        ],
+        sourcesLabel: { he: 'איך מוצאים פגישה:', en: 'How to find a meeting:' },
+        sources: [
+          { href: 'https://www.kolzchut.org.il/he/קבוצות_עזרה_עצמית_לנפגעי_אלכוהול_AA', he: 'כל־זכות: קבוצות AA', en: 'Kol Zchut: AA groups (Hebrew)' },
+        ],
+      },
+      {
+        id: 'na',
+        heading: { he: 'NA – נרקומנים אנונימיים', en: 'NA – Narcotics Anonymous' },
+        paragraphs: [
+          { he: 'הקבוצה מיועדת למי שמתמודד עם שימוש בסמים ורוצה להפסיק. ההשתתפות ללא תשלום ואנונימית.', en: 'For people struggling with drug use who want to stop. Taking part is free and anonymous.' },
+        ],
+        sourcesLabel: { he: 'איך מוצאים פגישה:', en: 'How to find a meeting:' },
+        sources: [
+          { href: 'https://www.naisrael.org.il/', he: 'אתר NA ישראל', en: 'NA Israel website' },
+          { href: 'https://www.kolzchut.org.il/he/קבוצות_עזרה_עצמית_לנפגעי_סמים_NA', he: 'כל־זכות: קבוצות NA', en: 'Kol Zchut: NA groups (Hebrew)' },
+        ],
+      },
+      {
+        id: 'ga',
+        heading: { he: 'GA – מהמרים אנונימיים', en: 'GA – Gamblers Anonymous' },
+        paragraphs: [
+          { he: 'הקבוצה מיועדת למי שההימורים פוגעים בחייו ורוצה להפסיק להמר. ההשתתפות ללא תשלום ואנונימית.', en: 'For people whose gambling is harming their life and who want to stop. Taking part is free and anonymous.' },
+        ],
+        sourcesLabel: { he: 'איך מוצאים פגישה:', en: 'How to find a meeting:' },
+        sources: [
+          { href: 'https://www.kolzchut.org.il/he/הקפאה:קבוצות_עזרה_עצמית_לנפגעי_הימורים_GA', he: 'כל־זכות: קבוצות GA', en: 'Kol Zchut: GA groups (Hebrew)' },
+        ],
+      },
+      {
+        heading: { he: 'למשפחות', en: 'For families' },
+        paragraphs: [
+          { he: 'גם בני משפחה יכולים לחפש תמיכה. העמוד על קבוצות NA מתייחס גם לבני משפחה, ובמדריך להורים לנוער יש צעדים ראשונים.', en: 'Family members can look for support too. The NA groups page also covers family members, and our parents’ guide for youth has first steps.' },
+        ],
+        sources: [
+          { href: 'https://www.kolzchut.org.il/he/קבוצות_עזרה_עצמית_לנפגעי_סמים_NA', he: 'כל־זכות: קבוצות NA', en: 'Kol Zchut: NA groups (Hebrew)' },
+        ],
+        links: [{ to: '/rehab/youth/', he: 'מדריך להורים: גמילה לנוער', en: 'Parents’ guide: youth rehab' }],
+      },
+      {
+        heading: { he: 'טיפול מקצועי', en: 'Professional treatment' },
+        paragraphs: [
+          { he: 'המידע כאן כללי ואינו ייעוץ רפואי. במצב חירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201.', en: 'This is general information, not medical advice. In an emergency call Magen David Adom 101, and for emotional support ERAN 1201.' },
+        ],
+        links: [
+          { to: '/rehab/alcohol/', he: 'גמילה מאלכוהול', en: 'Alcohol rehab' },
+          { to: '/rehab/drugs/', he: 'גמילה מסמים', en: 'Drug rehab' },
+          { to: '/rehab/gambling/', he: 'גמילה מהימורים', en: 'Gambling rehab' },
+          { to: '/guides/free-rehab/', he: 'איך מקבלים גמילה בחינם', en: 'How to get free rehab' },
+          { to: '/match/', he: 'שאלון התאמה למסגרת גמילה', en: 'Rehab matching quiz' },
+        ],
+      },
+    ],
+    faqs: [
+      qa('האם הקבוצות עולות כסף?', 'Do the groups cost money?', 'לא. ההשתתפות ללא תשלום.', 'No. Taking part is free.'),
+      qa('האם ההשתתפות אנונימית?', 'Is taking part anonymous?', 'כן. אנונימיות היא עיקרון בסיסי בקבוצות AA, NA ו-GA.', 'Yes. Anonymity is a basic principle of AA, NA and GA.'),
+      qa('האם קבוצה מחליפה טיפול מקצועי?', 'Does a group replace professional treatment?', 'לא. הקבוצות משלימות טיפול מקצועי ואינן מחליפות אותו.', 'No. The groups complement professional treatment and do not replace it.'),
+    ],
+  },
+  {
     slug: 'cannabis',
     group: 'question',
     published: '2026-12-05',

@@ -47,6 +47,7 @@ export function AppRoutes() {
         <Route path="therapists/:slug" element={<TherapistSlugPage />} />
         <Route path="articles" element={<ArticlesPage />} />
         <Route path="guides" element={<GuidesPage />} />
+        <Route path="support-groups" element={<TopicPage group="question" slug="support-groups" />} />
         <Route path="guides/:slug/page/:page" element={<TopicPage group="question" />} />
         <Route path="guides/:slug" element={<TopicPage group="question" />} />
         <Route path="rehab/:slug/page/:page" element={<TopicPage group="rehab" />} />

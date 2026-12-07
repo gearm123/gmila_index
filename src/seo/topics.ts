@@ -35,6 +35,10 @@ export type Topic = {
     heading: Localized
     paragraphs: Localized[]
     sources?: { href: string; he: string; en: string }[]
+    /** Replaces the "According to the page" lead of the sources. */
+    sourcesLabel?: Localized
+    links?: { to: string; he: string; en: string }[]
+    id?: string
   }[]
   cityIds?: string[]
   region?: RegionId
@@ -56,6 +60,8 @@ export type Topic = {
   method?: TherapyMethod
   /** A guide served under /rehab/ instead of /guides/. */
   rehabPath?: boolean
+  /** A guide served at /<slug>/ with its own route. */
+  rootPath?: boolean
   /** Guide section shown below the list, with its FAQ added to the page FAQ. */
   afterList?: AfterList
   /** Public explainer that already ranks. Linked, not copied. */
@@ -217,6 +223,12 @@ const therapySeeds: { method: TherapyMethod; slug: string; he: string; en: strin
     textHe: 'מטפלים שאתר שלהם מפרסם טיפול דינמי בהתמכרויות. שיטה שלא פורסמה באתר לא נכנסת לעמוד.',
     textEn: 'Therapists whose own site publishes dynamic therapy for addiction. A method that was not published on the site is not on this page.',
   },
+]
+
+const specialtySeeds: { slug: string; focus: FocusArea; he: string; en: string; lead: Localized }[] = [
+  { slug: 'drugs', focus: 'drugs', he: "מטפלים בהתמכרות לסמים", en: "Therapists for drug addiction", lead: { he: "בעמוד מופיעים מטפלים ומכונים בישראל שציינו בעמוד שלהם טיפול בשימוש בסמים או בחומרים, כולל קנאביס אצל חלקם.", en: "This page lists therapists and institutes in Israel whose own page names care for drug or substance use, including cannabis for some of them." } },
+  { slug: 'alcohol', focus: 'alcohol', he: "מטפלים בהתמכרות לאלכוהול", en: "Therapists for alcohol addiction", lead: { he: "בעמוד מופיעים מטפלים ומכונים בישראל שציינו בעמוד שלהם טיפול בשתייה או בהתמכרות לאלכוהול.", en: "This page lists therapists and institutes in Israel whose own page names care for drinking or alcohol addiction." } },
+  { slug: 'family-therapy', focus: 'family', he: "מטפלים בהתמכרויות עם ליווי למשפחה", en: "Addiction therapists who involve the family", lead: { he: "בעמוד מופיעים מטפלים ומכונים בישראל שציינו בעמוד שלהם עבודה עם המשפחה לצד הטיפול בהתמכרות, למשל טיפול משפחתי, הדרכת הורים או ליווי בני זוג.", en: "This page lists therapists and institutes in Israel whose own page names work with the family alongside addiction care, such as family therapy, parent guidance or support for partners." } },
 ]
 
 const WARD_PAGE = {
@@ -684,6 +696,30 @@ function therapyTopics(): Topic[] {
   })
 }
 
+function specialtyTopics(): Topic[] {
+  return specialtySeeds.map((seed) => {
+    if (therapists.some((person) => person.slug === seed.slug)) throw new Error(`Specialty page /therapists/${seed.slug}/ uses a therapist address`)
+    return {
+      slug: seed.slug,
+      group: 'therapy' as const,
+      focus: seed.focus,
+      h1: { he: seed.he, en: seed.en },
+      title: { he: `${seed.he} | GMILA`, en: `${seed.en} in Israel | GMILA` },
+      description: seed.lead,
+      intro: [
+        {
+          he: `${seed.lead.he} הרשימה נבנית רק ממה שכל מטפל או מכון פרסם בעמוד שלו: היא אינה דירוג, אינה המלצה ואינה בדיקה של הסמכות. המטפלים ברשימה שונים זה מזה בהכשרה ובמקצוע, ולכן כדאי לקרוא בכל כרטיס איך האדם מוצג, ולבקש לראות רישיון כשמדובר במקצוע שדורש רישוי. לפני פגישה ראשונה אפשר לשאול על ניסיון עם הקושי שלכם, על מחיר, על תדירות המפגשים ועל מה עושים אם נדרשת גמילה גופנית. טיפול אצל מטפל אינו מחליף השגחה רפואית בזמן גמילה. במצב חירום מתקשרים למד״א 101. אם אינכם בטוחים איזה סוג טיפול מתאים, אפשר להתחיל בהערכה אצל רופא או ביחידה להתמכרויות ברשות המקומית.`,
+          en: `${seed.lead.en} The list is built only from what each therapist or institute published on their own page: it is not a ranking, a recommendation or a check of credentials. The people listed differ in training and profession, so read on each card how the person is presented, and ask to see a license where the profession requires one. Before a first session you can ask about experience with your difficulty, price, how often you would meet, and what happens if physical detox is needed. Seeing a therapist does not replace medical supervision during withdrawal. In an emergency call Magen David Adom 101. If unsure what fits, start with a doctor or the local addiction unit.`,
+        },
+      ],
+      faqs: [
+        { question: { he: "איך נבנתה הרשימה?", en: "How was the list built?" }, answer: { he: "לפי מה שכל מטפל פרסם בעמוד שלו. מטפל שלא ציין את התחום אינו מופיע, וזה לא אומר שאינו עוסק בו.", en: "From what each therapist published on their own page. Someone who did not name the area is not listed, which does not mean they do not work in it." } },
+        { question: { he: "האם כל המטפלים ברשימה הם בעלי רישיון?", en: "Is everyone on the list licensed?" }, answer: { he: "לא בהכרח. בכל כרטיס כתוב איך המטפל מוצג בעמוד שלו, ואם פורסם מספר רישיון. כדאי לבדוק זאת ישירות.", en: "Not necessarily. Each card says how the therapist is presented on their page and whether a license number was published. Check directly." } },
+      ],
+    }
+  })
+}
+
 function withCategoryCopy(topic: Topic): Topic {
   if (topic.group !== 'focus' && topic.group !== 'landing') return topic
   const copy: CategoryCopy | undefined = (categoryCopy as Record<string, CategoryCopy>)[topic.slug]
@@ -804,7 +840,8 @@ export function allTopics(): Topic[] {
     return count >= 3
   })
   const methods = therapyTopics().filter((topic) => publishesAlone(topic) && therapistsForTopic(topic).length >= 2)
-  cached = [...inventory, ...methods, ...[...questions, ...newGuides, ...audienceTopics().filter((topic) => topic.group === 'question')].filter(publishesAlone)]
+  const specialties = specialtyTopics().filter((topic) => therapistsForTopic(topic).length >= 5)
+  cached = [...inventory, ...methods, ...specialties, ...[...questions, ...newGuides, ...audienceTopics().filter((topic) => topic.group === 'question')].filter(publishesAlone)]
   return cached
 }
 
@@ -834,6 +871,7 @@ export function therapistsForTopic(topic: Topic): Therapist[] {
 }
 
 export function topicPath(topic: Topic): string {
+  if (topic.rootPath) return `/${topic.slug}/`
   if (topic.group === 'question' && !topic.rehabPath) return `/guides/${topic.slug}/`
   if (topic.group === 'therapy') return `/therapists/${topic.slug}/`
   return `/rehab/${topic.slug}/`
@@ -888,8 +926,8 @@ export const guideGroups: { id: TopicGroup; label: Localized; note: Localized }[
   },
   {
     id: 'therapy',
-    label: { he: 'לפי שיטת טיפול', en: 'By therapy method' },
-    note: { he: 'רשימת המטפלים שפרסמו את השיטה, עם קישור לכל כרטיס.', en: 'Therapists who published that method, with a link to each card.' },
+    label: { he: 'מטפלים לפי תחום ושיטה', en: 'Therapists by area and method' },
+    note: { he: 'רשימת המטפלים שפרסמו את התחום או השיטה, עם קישור לכל כרטיס.', en: 'Therapists who published that area or method, with a link to each card.' },
   },
   {
     id: 'question',

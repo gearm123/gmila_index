@@ -18,22 +18,23 @@ export default function ListingActions({ entry, contactTo }: ListingActionsProps
   const listing = { id: entry.id, type: entry.kind, name: entry.name[lang] }
   const contactClass = 'site-cta site-cta--solid'
   const onContact = () => trackConversion('contact', listing)
+  const contactLabel = entry.kind === 'center' ? t.card.contactGmila : t.card.contact
 
   return (
     <>
       {contactTo.startsWith('/') ? (
         <Link className={contactClass} to={contactTo} onClick={onContact}>
-          {t.card.contact}
+          {contactLabel}
         </Link>
       ) : (
         <a
           className={contactClass}
           {...(contactTo.startsWith('mailto:') ? referral('email', contactTo, listing, onContact) : { href: contactTo, onClick: onContact })}
         >
-          {t.card.contact}
+          {contactLabel}
         </a>
       )}
-      {entry.phone ? (
+      {entry.kind === 'therapist' && entry.phone ? (
         <a className="site-cta" {...referral('phone', telHref(entry.phone), listing, () => trackConversion('call', listing))}>
           {t.card.call}
         </a>

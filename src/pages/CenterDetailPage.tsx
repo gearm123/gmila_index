@@ -25,8 +25,6 @@ import {
   getCenterByPath,
   googleDirectionsUrl,
   googlePlaceUrl,
-  telHref,
-  whatsappHref,
 } from '../lib/centers.ts'
 import { centerCountryId, countryName } from '../lib/places.ts'
 import { cityRegion } from '../lib/regions.ts'
@@ -85,6 +83,8 @@ function CenterProfile({ center }: { center: Center }) {
   if (city?.place) crumbs.push({ name: city.place[lang], path: topicPath(city) })
   crumbs.push({ name, path })
   const message = `${t.whatsappText} ${name}`
+  // The build empties phone-only text, which leaves some branches with nothing to show.
+  const branches = center.branches.filter((branch) => branch.name[lang] && !/רכזת|מזכירות|coordinator|^Office$/.test(branch.name[lang]))
   const facts = [
     [t.detail.address, center.address[lang]],
     [t.detail.hours, center.hours[lang]],
@@ -102,7 +102,7 @@ function CenterProfile({ center }: { center: Center }) {
   return (
     <article className="detail">
       <Seo
-        title={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he} | כתובת, טלפון וביקורות | GMILA` : `${name} – Rehab Center in ${center.city.en} | Address, Phone & Reviews | GMILA`}
+        title={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he} | כתובת, סוגי טיפול וביקורות | GMILA` : `${name} – Rehab Center in ${center.city.en} | Address, Treatments & Reviews | GMILA`}
         description={centerDescription(name, center.city[lang], center.summary[lang], lang)}
         path={path}
         index={centerIsFilled(center)}
@@ -165,21 +165,14 @@ function CenterProfile({ center }: { center: Center }) {
               <p>{center.pricing[lang]}</p>
             </>
           ) : null}
-          {center.branches.length > 0 ? (
+          {branches.length > 0 ? (
             <>
               <h2>{t.detail.branches}</h2>
               <ul className="branch-list">
-                {center.branches.map((branch) => (
-                  <li key={`${branch.name.en}-${branch.phone}`}>
+                {branches.map((branch, index) => (
+                  <li key={index}>
                     <h3>{branch.name[lang]}</h3>
                     <p>{branch.detail[lang]}</p>
-                    {branch.phone ? (
-                      <a
-                        {...referral('phone', telHref(branch.phone), listing, () => trackConversion('call', listing))}
-                      >
-                        {branch.phone}
-                      </a>
-                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -188,7 +181,7 @@ function CenterProfile({ center }: { center: Center }) {
           <ReviewList center={center} />
           <ProviderArticleSection kind="center" id={center.id} />
           <dl className="facts">
-            {facts.map(([label, value]) => (
+            {facts.filter(([, value]) => value).map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
                 <dd>{value}</dd>
@@ -219,25 +212,11 @@ function CenterProfile({ center }: { center: Center }) {
           ) : null}
         </div>
         <aside className="detail__contact">
-          {center.phone ? (
-            <p className="detail__phone">
-              <a
-                {...referral('phone', telHref(center.phone), listing, () => trackConversion('call', listing))}
-              >
-                {center.phone}
-              </a>
-            </p>
-          ) : null}
           <div className="detail__actions">
             <ListingActions entry={centerCompareEntry(center)} contactTo="#inquiry" />
             <a className="site-cta" href="#tour">
               {t.card.bookTour}
             </a>
-            {center.whatsapp ? (
-              <a className="site-cta" {...referral('whatsapp', whatsappHref(center, message), listing)} target="_blank" rel="noreferrer">
-                {t.card.whatsapp}
-              </a>
-            ) : null}
             {center.email ? (
               <a className="site-cta" {...referral('email', `mailto:${center.email}`, listing)}>
                 {t.card.email}
@@ -266,7 +245,7 @@ function CenterProfile({ center }: { center: Center }) {
           ) : null}
           <section className="inquiry" id="inquiry">
             <h2>{t.form.centerTitle}</h2>
-            <LeadForm subject={{ id: center.id, name }} onSent={() => trackConversion('contact', listing, 'submit')} />
+            <LeadForm subject={{ id: center.id, name }} defaultMessage={message} onSent={() => trackConversion('contact', listing, 'submit')} />
           </section>
           <section className="inquiry" id="tour">
             <h2>{t.form.tourTitle}</h2>
@@ -309,11 +288,6 @@ function CenterProfile({ center }: { center: Center }) {
         <a className="site-cta" href="#tour">
           {t.card.bookTour}
         </a>
-        {center.whatsapp ? (
-          <a className="site-cta" {...referral('whatsapp', whatsappHref(center, message), listing)} target="_blank" rel="noreferrer">
-            {t.card.whatsapp}
-          </a>
-        ) : null}
         <a className="site-cta" {...referral('maps', googleDirectionsUrl(center), listing)} target="_blank" rel="noreferrer">
           {t.detail.directions}
         </a>

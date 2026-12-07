@@ -3,7 +3,7 @@ import Link from './LocaleLink.tsx'
 import ListingActions from './ListingActions.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { centerCompareEntry } from '../lib/compareEntry.ts'
-import { googlePlaceUrl, programGroup, whatsappHref } from '../lib/centers.ts'
+import { googlePlaceUrl, programGroup } from '../lib/centers.ts'
 import { centerPath } from '../lib/paths.ts'
 import { centerCountryId, countryName } from '../lib/places.ts'
 import type { Center } from '../types/center.ts'
@@ -26,7 +26,6 @@ type CenterCardProps = {
 export default function CenterCard({ center, selected, onHover, onShowOnMap, heading = 'h2', promoted = false }: CenterCardProps) {
   const { lang, t } = useLanguage()
   const name = center.name[lang]
-  const message = `${t.whatsappText} ${name}`
   const Title = heading
 
   return (
@@ -82,11 +81,6 @@ export default function CenterCard({ center, selected, onHover, onShowOnMap, hea
           <Link className="site-cta" to={`${centerPath(center)}#tour`}>
             {t.card.bookTour}
           </Link>
-          {center.whatsapp ? (
-            <a className="site-cta" {...referral('whatsapp', whatsappHref(center, message), { id: center.id, type: 'center', name })} target="_blank" rel="noreferrer">
-              {t.card.whatsapp}
-            </a>
-          ) : null}
           <a className="site-cta" {...referral('maps', googlePlaceUrl(center), { id: center.id, type: 'center', name })} target="_blank" rel="noreferrer">
             {t.detail.google}
           </a>

@@ -5,7 +5,7 @@ const MAX = 150
 
 export function centerDescription(name: string, city: string, summary: string, lang: Lang): string {
   const head = lang === 'he' ? `${name} ב${city}: ` : `${name} in ${city}: `
-  const tail = lang === 'he' ? '. כתובת, טלפון, סוגי טיפול וביקורות גוגל.' : '. Address, phone, treatment types and Google reviews.'
+  const tail = lang === 'he' ? '. כתובת, סוגי טיפול וביקורות גוגל.' : '. Address, treatment types and Google reviews.'
   const text = summary.replace(/\s+/g, ' ').trim()
   const room = Math.max(0, MAX - head.length - tail.length)
   const fits = text.length <= room ? text : text.slice(0, Math.max(0, text.slice(0, room + 1).lastIndexOf(' ')))

@@ -63,6 +63,7 @@ export type Copy = {
     sample: string
     funded: string
     call: string
+    contactGmila: string
     whatsapp: string
     details: string
     onMap: string
@@ -256,7 +257,7 @@ export const copy: Record<Lang, Copy> = {
       },
       {
         title: 'יצירת קשר',
-        text: 'שיחה, וואטסאפ, אימייל, אתר, או פנייה קצרה מתוך הכרטיס.',
+        text: 'אימייל, אתר, או פנייה קצרה מתוך הכרטיס.',
       },
     ],
     footer: {
@@ -297,7 +298,7 @@ export const copy: Record<Lang, Copy> = {
             heading: 'איפה זה נשמר, ולמי זה לא נמסר',
             paragraphs: [
               'השליחה שומרת את הרשומה באחסון של הדפדפן הזה. היא אינה נשלחת אל GMILA, אינה נשלחת אל המסגרת, ואינה נשלחת אל גוגל. חיבור של משלוח אל המסגרת אינו פעיל. כל עוד העמוד הזה אינו אומר אחרת, שליחת הטופס אינה יוצאת מהמכשיר.',
-              'אין חובה למלא את הטופס. אפשר להתקשר או לפתוח וואטסאפ מהכרטיס, כשמספר פורסם. אם לא ממלאים, לא נשמרת פנייה.',
+              'אין חובה למלא את הטופס. אם לא ממלאים, לא נשמרת פנייה.',
             ],
           },
           {
@@ -437,6 +438,7 @@ export const copy: Record<Lang, Copy> = {
       sample: 'דוגמה',
       funded: 'מימון ציבורי',
       call: 'התקשרות',
+      contactGmila: 'לפרטים ותיאום – צרו קשר עם GMILA',
       whatsapp: 'וואטסאפ',
       details: 'לכרטיס',
       onMap: 'על המפה',
@@ -478,7 +480,7 @@ export const copy: Record<Lang, Copy> = {
       contact: 'פנייה למרכז',
       gallery: 'תמונות',
       video: 'סרט שפורסם באתר',
-      sampleNote: 'זה כרטיס הדגמה. הטלפון, האתר והדירוג אינם של מסגרת אמיתית.',
+      sampleNote: 'זה כרטיס הדגמה. האתר והדירוג אינם של מסגרת אמיתית.',
       pricing: 'מחיר',
       social: 'רשתות',
       quotes: 'ביקורות והמלצות',
@@ -487,7 +489,7 @@ export const copy: Record<Lang, Copy> = {
       reviewNote:
         'ביקורת היא חוויה אישית. כדאי לשאול את המסגרת איך נראה הטיפול אצלה.',
       reviewPolicy: 'על הביקורות',
-      branches: 'סניפים וטלפונים',
+      branches: 'סניפים',
       noRating: 'אין דירוג גוגל.',
       source: 'מקור',
       related: 'מרכזים דומים בסביבה',
@@ -503,7 +505,7 @@ export const copy: Record<Lang, Copy> = {
       methodWhatsapp: 'וואטסאפ',
       methodEmail: 'אימייל',
       submit: 'שליחת פנייה',
-      success: 'הפנייה נשמרה במכשיר הזה. שליחה אוטומטית למרכז תחובר כשהרשימה תהיה מוכנה. בינתיים אפשר להתקשר או לשלוח וואטסאפ מהכרטיס.',
+      success: 'הפנייה נשמרה במכשיר הזה. שליחה אוטומטית למרכז תחובר כשהרשימה תהיה מוכנה.',
       storageError: 'לא הצלחנו לשמור את הפנייה בדפדפן. התקשרו למרכז ישירות.',
       nameError: 'נא למלא שם.',
       phoneError: 'נא למלא טלפון בן 9 ספרות לפחות.',
@@ -649,7 +651,7 @@ export const copy: Record<Lang, Copy> = {
       },
       {
         title: 'A way to reach them',
-        text: 'Call, WhatsApp, email, the website, or a short inquiry from the card.',
+        text: 'Email, the website, or a short inquiry from the card.',
       },
     ],
     footer: {
@@ -690,7 +692,7 @@ export const copy: Record<Lang, Copy> = {
             heading: 'Where it is kept, and who does not receive it',
             paragraphs: [
               'Sending the form stores the record in this browser. It is not sent to GMILA, not sent to the program, and not sent to Google. Delivery to a program is not connected. Until this page says otherwise, submitting the form does not leave the device.',
-              'You do not have to fill in the form. You can call or open WhatsApp from the card when a number was published. If you leave the form empty, no inquiry is stored.',
+              'You do not have to fill in the form. If you leave the form empty, no inquiry is stored.',
             ],
           },
           {
@@ -830,6 +832,7 @@ export const copy: Record<Lang, Copy> = {
       sample: 'Sample',
       funded: 'Publicly funded',
       call: 'Call',
+      contactGmila: 'Contact GMILA for details',
       whatsapp: 'WhatsApp',
       details: 'View',
       onMap: 'On the map',
@@ -871,7 +874,7 @@ export const copy: Record<Lang, Copy> = {
       contact: 'Contact this center',
       gallery: 'Photos',
       video: 'A film published on their site',
-      sampleNote: 'This is a sample card. The phone, website, and rating do not belong to a real program.',
+      sampleNote: 'This is a sample card. The website, and rating do not belong to a real program.',
       pricing: 'Price',
       social: 'Social',
       quotes: 'Reviews and recommendations',
@@ -880,7 +883,7 @@ export const copy: Record<Lang, Copy> = {
       reviewNote:
         'A review is one personal experience. Ask the program what treatment there looks like.',
       reviewPolicy: 'About reviews',
-      branches: 'Branches and phones',
+      branches: 'Branches',
       noRating: 'No Google rating.',
       source: 'Source',
       related: 'Similar centers nearby',
@@ -897,7 +900,7 @@ export const copy: Record<Lang, Copy> = {
       methodEmail: 'Email',
       submit: 'Send inquiry',
       success:
-        'The inquiry is saved on this device. Automatic delivery to the center will be connected once the list is ready. Until then, call or WhatsApp from the card.',
+        'The inquiry is saved on this device. Automatic delivery to the center will be connected once the list is ready.',
       storageError: 'The inquiry could not be saved in this browser. Call the center directly.',
       nameError: 'Enter a name.',
       phoneError: 'Enter a phone number with at least 9 digits.',

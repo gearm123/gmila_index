@@ -15,7 +15,7 @@ export function centerCompareEntry(center: Center): CompareEntry {
     name: center.name,
     city: center.city,
     kindLabel: { he: copy.he.program[group].title, en: copy.en.program[group].title },
-    phone: center.phone,
+    phone: '',
     price: center.pricing ?? empty,
     funded: center.publicFunding,
     path: centerPath(center),

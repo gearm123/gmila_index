@@ -210,10 +210,6 @@ export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, '')}`
 }
 
-export function whatsappHref(center: Center, text: string): string {
-  return `https://wa.me/${center.whatsapp}?text=${encodeURIComponent(text)}`
-}
-
 export function googlePlaceUrl(center: Center): string {
   const query = center.sample
     ? `${center.lat},${center.lng}`

@@ -35,9 +35,17 @@ export default function CompareBar() {
                 <p>
                   {entry.city[lang]} · {entry.kindLabel[lang]}
                 </p>
-                <p>
-                  {t.compare.phone}: {entry.phone || t.compare.unpublished}
-                </p>
+                {entry.kind === 'center' ? (
+                  <p>
+                    <Link className="site-cta" to={`${entry.path}#inquiry`}>
+                      {t.card.contactGmila}
+                    </Link>
+                  </p>
+                ) : (
+                  <p>
+                    {t.compare.phone}: {entry.phone || t.compare.unpublished}
+                  </p>
+                )}
                 <p>
                   {t.compare.price}: {entry.price[lang] || t.compare.unpublished}
                 </p>

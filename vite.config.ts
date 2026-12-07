@@ -6,6 +6,7 @@ import { loadEnv, defineConfig, type Plugin } from 'vite'
 import { langFromPath, localePath } from './src/lib/locale.ts'
 import { assertRetirementRule, redirectsFile, retirementFor } from './src/lib/retired.ts'
 import { robotsTxt } from './src/seo/robots.ts'
+import { centerContactsPlugin } from './scripts/stripCenterContacts.ts'
 import { sitemapIndexXml, sitemapUrls, urlSetXml } from './scripts/sitemapBuild.ts'
 import type { SitemapKind } from './src/seo/topics.ts'
 
@@ -174,7 +175,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   const origin = (env.VITE_SITE_URL || 'https://gmila-rehab.com').trim().replace(/\/$/, '')
   return {
     define: { __BUILD_DATE__: JSON.stringify(stamp.date), __BUILD_SEED__: String(stamp.seed) },
-    plugins: [react(), retirementPlugin(), sitemapPlugin(origin)],
+    plugins: [centerContactsPlugin(), react(), retirementPlugin(), sitemapPlugin(origin)],
     server: {
       watch: {
         ignored: ['**/*.mp4', '**/*.webm', '**/*.mov'],

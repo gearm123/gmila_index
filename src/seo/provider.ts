@@ -97,7 +97,6 @@ export function centerProviderJsonLd(center: Center, lang: Lang, path: string): 
     ...(center.images.find((src) => src.startsWith('https://'))
       ? { image: center.images.find((src) => src.startsWith('https://')) }
       : {}),
-    ...(center.phone.trim() ? { telephone: center.phone.trim() } : {}),
     ...(sameAs ? { sameAs } : {}),
     address: postalAddress(center.address[lang], center.city[lang]),
     geo: {

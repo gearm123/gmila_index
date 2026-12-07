@@ -89,8 +89,8 @@ const focusSeeds: {
     slug: 'drugs',
     he: 'גמילה מסמים',
     en: 'Drug rehab',
-    introHe: 'מסגרות בישראל שהכרטיס שלהן מציין סמים. הכתובת, הטלפון ומשך הטיפול מופיעים רק כפי שפורסמו במאגר או באתר המסגרת.',
-    introEn: 'Israeli programs whose card mentions drugs. The address, phone, and length of stay appear only as published in a register or on the program’s site.',
+    introHe: 'מסגרות בישראל שהכרטיס שלהן מציין סמים. הכתובת ומשך הטיפול מופיעים רק כפי שפורסמו במאגר או באתר המסגרת.',
+    introEn: 'Israeli programs whose card mentions drugs. The address and length of stay appear only as published in a register or on the program’s site.',
     official: {
       href: 'https://me.health.gov.il/mental-health/information-and-updates/addictions/rehab/',
       he: 'גמילה מהתמכרויות, משרד הבריאות',
@@ -115,8 +115,8 @@ const focusSeeds: {
     slug: 'dual',
     he: 'תחלואה כפולה',
     en: 'Dual diagnosis',
-    introHe: 'מסגרות שהכרטיס שלהן מציין תחלואה כפולה: התמכרות יחד עם מצב נפשי. מחלקות בית החולים שמופיעות כאן לקוחות מעמוד משרד הבריאות, עם הטלפון שפורסם שם.',
-    introEn: 'Programs whose card mentions dual diagnosis: addiction together with a mental-health condition. Hospital wards listed here come from the Health Ministry page, with the phone published there.',
+    introHe: 'מסגרות שהכרטיס שלהן מציין תחלואה כפולה: התמכרות יחד עם מצב נפשי. מחלקות בית החולים שמופיעות כאן לקוחות מעמוד משרד הבריאות.',
+    introEn: 'Programs whose card mentions dual diagnosis: addiction together with a mental-health condition. Hospital wards listed here come from the Health Ministry page.',
     official: {
       href: 'https://www.gov.il/he/pages/comorbidity',
       he: 'תחלואה כפולה, משרד הבריאות',
@@ -636,8 +636,8 @@ function focusTopics(): Topic[] {
       en: metaTitle(`${seed.en} in Israel`, '', 'programs listed here now'),
     },
     description: {
-      he: metaDescription(seed.introHe, 'הכתובת והטלפון מופיעים רק אם המקור פרסם אותם. זו אינה המלצה רפואית.'),
-      en: metaDescription(seed.introEn, 'The address and phone appear only when the source published them. This is not a medical recommendation.'),
+      he: metaDescription(seed.introHe, 'הכתובת מופיעה רק אם המקור פרסם אותה. זו אינה המלצה רפואית.'),
+      en: metaDescription(seed.introEn, 'The address appears only when the source published it. This is not a medical recommendation.'),
     },
     intro: [{ he: seed.introHe, en: seed.introEn }],
     official: seed.official,
@@ -718,8 +718,8 @@ function programTopics(): Topic[] {
       en: metaTitle(`${seed.en} in Israel`, '', 'programs of this type, as published'),
     },
     description: {
-      he: metaDescription(seed.textHe, 'הכתובת והטלפון מופיעים רק אם המקור פרסם אותם. שדה ריק נשאר ריק. זו אינה המלצה רפואית.'),
-      en: metaDescription(seed.textEn, 'The address and phone appear only when the source published them. An empty field stays empty. This is not a medical recommendation.'),
+      he: metaDescription(seed.textHe, 'הכתובת מופיעה רק אם המקור פרסם אותה. שדה ריק נשאר ריק. זו אינה המלצה רפואית.'),
+      en: metaDescription(seed.textEn, 'The address appears only when the source published it. An empty field stays empty. This is not a medical recommendation.'),
     },
     intro: [{ he: seed.textHe, en: seed.textEn }],
   }))
@@ -757,8 +757,8 @@ function cityTopics(): Topic[] {
       place: { he: row.he, en: row.en },
       h1: { he: `מרכזי גמילה ב${row.he}`, en: `Rehab centers in ${row.en}` },
       title: {
-        he: metaTitle(`מרכזי גמילה ב${row.he}`, '', 'כתובות, טלפונים, פרטים ומקור'),
-        en: metaTitle(`Rehab centers in ${row.en}`, '', 'addresses, phones, info'),
+        he: metaTitle(`מרכזי גמילה ב${row.he}`, '', 'כתובות, פרטים ומקור'),
+        en: metaTitle(`Rehab centers in ${row.en}`, '', 'addresses and info'),
       },
       description: {
         he: metaDescription(
@@ -904,7 +904,7 @@ export const articleCopy: Record<
 > = {
   he: {
     lead: 'העמוד מסביר מה פורסם במדריך על הנושא, ואחריו מופיעים הכרטיסים. הוא אינו ייעוץ רפואי.',
-    readCard: 'בכל כרטיס כתוב סוג המסגרת, הכתובת והטלפון רק אם המקור פרסם אותם. שדה ריק נשאר ריק.',
+    readCard: 'בכל כרטיס כתוב סוג המסגרת, והכתובת רק אם המקור פרסם אותה. שדה ריק נשאר ריק.',
     official: 'ההסבר הרשמי בנושא יושב באתר משרד הבריאות:',
     listHeading: 'המסגרות שפורסמו',
     peopleHeading: 'מטפלים שפרסמו את הנושא',
@@ -914,7 +914,7 @@ export const articleCopy: Record<
   },
   en: {
     lead: 'This page explains what the directory published on the subject, and the cards follow. It is not medical advice.',
-    readCard: 'Each card shows the setting, address, and phone only when the source published them. An empty field stays empty.',
+    readCard: 'Each card shows the setting, and the address only when the source published it. An empty field stays empty.',
     official: 'The official explanation is on the Ministry of Health site:',
     listHeading: 'Programs that were published',
     peopleHeading: 'Therapists who published this',

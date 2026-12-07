@@ -9,6 +9,66 @@ const SAFETY = {
 
 export const newGuides: Topic[] = [
   {
+    slug: 'screens-gaming',
+    group: 'question',
+    published: '2026-12-07',
+    h1: { he: 'התמכרות למסכים ולמשחקי מחשב – מדריך להורים', en: 'Screen and gaming addiction – a guide for parents' },
+    title: { he: 'התמכרות למסכים ולמשחקי מחשב אצל ילדים ובני נוער – מדריך להורים | GMILA', en: 'Screen and gaming addiction in children and teens – a parents’ guide | GMILA' },
+    description: {
+      he: 'מדריך להורים על שימוש במסכים ובמשחקי מחשב: מתי כדאי להתייעץ, צעדים ראשונים בבית ולמי פונים.',
+      en: 'A parents’ guide to screen and computer game use: when to ask for advice, first steps at home and whom to contact.',
+    },
+    intro: [
+      {
+        he: 'כששימוש במסכים או במשחקים מתחיל לפגוע בשינה, בלימודים או בקשרים, כדאי לדבר על כך ולהתייעץ עם איש מקצוע. זמן מסך לבדו אינו אבחנה, ורק איש מקצוע מוסמך יכול להעריך את המצב.',
+        en: 'When screen or game use starts to harm sleep, school or relationships, it is worth talking about it and asking a professional. Screen time alone is not a diagnosis, and only a qualified professional can assess the situation.',
+      },
+      {
+        he: 'ארגון הבריאות העולמי כולל את ״הפרעת משחק״ (gaming disorder) בסיווג ICD-11.',
+        en: 'The World Health Organization includes “gaming disorder” in its ICD-11 classification.',
+      },
+    ],
+    sections: [
+      {
+        heading: { he: 'סימנים שכדאי להתייעץ לגביהם', en: 'Signs worth asking about' },
+        paragraphs: [
+          { he: 'קושי לשלוט בזמן ובתדירות של השימוש, או להפסיק כשסוכם.', en: 'Loss of control: difficulty limiting how long or how often, or stopping when agreed.' },
+          { he: 'ויתור על פעילויות אחרות, כמו חברים, תחביבים, לימודים או שינה.', en: 'Giving up other activities, such as friends, hobbies, school or sleep.' },
+          { he: 'המשך השימוש למרות פגיעה ברורה.', en: 'Continuing despite clear harm.' },
+          { he: 'דפוס שנמשך לאורך זמן ולא רק בתקופה קצרה כמו חופשה.', en: 'A pattern that lasts over a long period, not only a short stretch such as a school break.' },
+          { he: 'אלה סיבות להתייעץ, לא אבחנה. לקשיים כאלה יכולים להיות הסברים שונים.', en: 'These are reasons to seek advice, not a diagnosis. Such difficulties can have different explanations.' },
+        ],
+      },
+      {
+        heading: { he: 'צעדים ראשונים להורים', en: 'First steps for parents' },
+        paragraphs: [
+          { he: 'לדבר: לשאול מה הילד או הילדה אוהבים במשחק, ולהקשיב לפני ששופטים.', en: 'Talk: ask what your child enjoys in the game, and listen before judging.' },
+          { he: 'לקבוע כללים יחד, למשל לגבי שעות, ארוחות ושינה.', en: 'Agree on rules together, for example about hours, meals and sleep.' },
+          { he: 'לא להסתפק בעונשים. כדאי להציע גם חלופות וזמן משותף.', en: 'Avoid relying on punishment alone. Offer alternatives and time together too.' },
+          { he: 'לשמש דוגמה בשימוש שלכם בטלפון ובמסכים.', en: 'Model the behavior in your own use of phones and screens.' },
+        ],
+      },
+      {
+        heading: { he: 'מתי לפנות לעזרה מקצועית', en: 'When to seek professional help' },
+        paragraphs: [
+          { he: 'כשהקושי נמשך, פוגע בתפקוד או גורם למתח רב בבית, אפשר לפנות לרופא המשפחה, ליועצת או ליועץ בבית הספר, או לפסיכולוג או פסיכיאטר של ילדים ונוער.', en: 'When the difficulty persists, affects daily functioning or causes serious tension at home, contact the family doctor, the school counselor, or a child and adolescent psychologist or psychiatrist.' },
+          SAFETY,
+        ],
+        links: [
+          { to: '/rehab/youth/', he: 'מסגרות לנוער', en: 'Youth programs' },
+          { to: '/rehab/youth/#after-list', he: 'מדריך להורים: גמילה לנוער', en: 'Parents’ guide: youth rehab' },
+          { to: '/therapists/family-therapy/', he: 'מטפלים בטיפול משפחתי', en: 'Family therapists' },
+          { to: '/match/', he: 'שאלון התאמה', en: 'Matching quiz' },
+        ],
+      },
+    ],
+    faqs: [
+      qa('האם הרבה זמן מסך הוא התמכרות?', 'Is a lot of screen time an addiction?', 'לא בהכרח. חשוב לבדוק אם יש אובדן שליטה ופגיעה בחיים לאורך זמן, ואת זה מעריך איש מקצוע.', 'Not necessarily. What matters is whether there is loss of control and harm over time, which a professional can assess.'),
+      qa('האם כדאי לקחת את המכשיר?', 'Should I take the device away?', 'עונש לבדו עלול להגביר עימותים. עדיף לדבר ולקבוע כללים יחד, ולהתייעץ אם זה לא עוזר.', 'Punishment alone can increase conflict. Talk and agree on rules together, and ask for advice if that does not help.'),
+      qa('למי פונים קודם?', 'Whom should I contact first?', 'לרופא המשפחה או ליועצת בבית הספר, שיכולים להפנות להמשך.', 'The family doctor or the school counselor, who can refer you onward.'),
+    ],
+  },
+  {
     slug: 'support-groups',
     group: 'question',
     rootPath: true,

@@ -42,6 +42,7 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
           <Link to="/articles/">{articleCopy[lang].nav}</Link>
           <Link to="/map/">{t.nav.map}</Link>
           <Link to="/about/">{t.nav.about}</Link>
+          <Link to="/data/">{lang === 'he' ? 'נתונים' : 'Data'}</Link>
           <Link to="/contact/">{t.nav.contact}</Link>
         </nav>
         <p className="site-footer__emergency">{t.footer.emergency}</p>

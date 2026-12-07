@@ -37,6 +37,7 @@ const POPULAR = [
   ['/rehab/arabic-speaking/', 'גמילה עם טיפול בערבית', 'Rehab in Arabic'],
   ['/guides/lgbtq/', 'גמילה ולהט״ב', 'Rehab and LGBTQ'],
   ['/guides/rehab-costs/', 'כמה עולה גמילה', 'Rehab costs'],
+  ['/guides/screens-gaming/', 'התמכרות למסכים ולמשחקים', 'Screen and gaming addiction'],
   ['/support-groups/', 'קבוצות תמיכה AA, NA ו-GA', 'AA, NA and GA support groups'],
 ] as const
 

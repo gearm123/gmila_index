@@ -10,6 +10,7 @@ const ArticlesPage = lazy(() => import('./pages/ArticlesPage.tsx'))
 const CenterDetailPage = lazy(() => import('./pages/CenterDetailPage.tsx'))
 const CentersPage = lazy(() => import('./pages/CentersPage.tsx'))
 const ContactPage = lazy(() => import('./pages/ContactPage.tsx'))
+const DataPage = lazy(() => import('./pages/DataPage.tsx'))
 const GuidesPage = lazy(() => import('./pages/GuidesPage.tsx'))
 const HomePage = lazy(() => import('./pages/HomePage.tsx'))
 const GonePage = lazy(() => import('./pages/GonePage.tsx'))
@@ -45,6 +46,7 @@ export function AppRoutes() {
         <Route path="therapists" element={<TherapistsPage />} />
         <Route path="therapists/:slug/page/:page" element={<TherapistSlugPage />} />
         <Route path="therapists/:slug" element={<TherapistSlugPage />} />
+        <Route path="data" element={<DataPage />} />
         <Route path="articles" element={<ArticlesPage />} />
         <Route path="guides" element={<GuidesPage />} />
         <Route path="support-groups" element={<TopicPage group="question" slug="support-groups" />} />

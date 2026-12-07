@@ -981,6 +981,7 @@ export function sitemapPaths(): { path: string; kind: SitemapKind }[] {
     { path: '/guides/', kind: 'articles' },
     { path: '/match/', kind: 'articles' },
     { path: '/about/', kind: 'articles' },
+    { path: '/data/', kind: 'articles' },
     { path: '/contact/', kind: 'articles' },
   ]
   for (const path of pagedPaths('/centers/', centers.length)) rows.push({ path, kind: 'listings' })

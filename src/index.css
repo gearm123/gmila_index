@@ -1636,3 +1636,8 @@ html:has(.lead-popup) .whatsapp-float {
 .comparison-table thead th { font-weight: 700; white-space: nowrap; }
 
 .topic-hero { display: block; width: 100%; max-width: 28rem; height: auto; border-radius: 0.5rem; margin: 0 0 1rem; }
+
+.stat-table { width: 100%; border-collapse: collapse; }
+.stat-table th, .stat-table td { padding: 0.35rem 0.5rem; text-align: start; border-bottom: 1px solid rgb(128 128 128 / 0.25); }
+.stat-table__track { width: 40%; }
+.stat-table__bar { display: block; height: 0.6rem; background: currentColor; opacity: 0.55; border-radius: 2px; }

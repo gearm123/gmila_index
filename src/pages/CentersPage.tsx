@@ -274,6 +274,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
         <h1>{mode === 'map' ? (lang === 'he' ? 'מפת המרכזים בישראל' : 'Map of the centers in Israel') : pagedText(copy.h1[lang], paging ? page : 1, t.pager.page)}</h1>
         {mode === 'map' ? <p className="lede">{lang === 'he' ? 'מפת מרכזי הגמילה בישראל.' : 'A map of rehab centers in Israel.'}</p> : null}
         {mode === 'catalog' && page === 1 ? copy.intro.map((paragraph) => <p key={paragraph.he} className="lede">{paragraph[lang]}</p>) : null}
+        {mode === 'catalog' && page === 1 ? <p><Link to="/data/">{lang === 'he' ? 'מרכזי הגמילה בישראל במספרים' : 'Rehab centers in Israel in numbers'}</Link></p> : null}
       </header>
       <CenterFilters
         q={q}

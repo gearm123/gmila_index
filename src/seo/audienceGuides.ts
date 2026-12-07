@@ -75,7 +75,7 @@ export const afterListBySlug: Record<string, AfterList> = {
       L('מי הצוות, ואילו הכשרות יש לו לעבודה עם נוער?', 'Who is the staff, and what training do they have for working with youth?'),
       L('מה העלות, מי מממן, ומה קורה בתום התוכנית?', 'What does it cost, who funds it, and what happens when the program ends?'),
     ],
-    links: [FREE, MATCH],
+    links: [{ to: '/guides/screens-gaming/', he: 'התמכרות למסכים ולמשחקי מחשב – מדריך להורים', en: 'Screen and gaming addiction – a guide for parents' }, FREE, MATCH],
     faqs: [
       qa('מתי כדאי לפנות לעזרה?', 'When is it time to ask for help?', 'כשההורים מודאגים, אפשר לפנות. אין צורך לחכות לאבחון או להוכחה.', 'When parents are worried, they can reach out. There is no need to wait for a diagnosis or proof.'),
       qa('למי פונים קודם?', 'Whom should I contact first?', 'ליחידה לטיפול בהתמכרויות ברשות המקומית, שמטפלת גם בבני משפחה, או לרופא המשפחה.', 'The addiction unit in the local authority, which also serves family members, or the family doctor.'),

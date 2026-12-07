@@ -1,4 +1,5 @@
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
+import Link from '../components/LocaleLink.tsx'
 import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { breadcrumbJsonLd } from '../seo/breadcrumbs.ts'
@@ -35,6 +36,9 @@ export default function AboutPage() {
             ))}
           </section>
         ))}
+        <p>
+          <Link to="/data/">{lang === 'he' ? 'מרכזי הגמילה בישראל במספרים' : 'Rehab centers in Israel in numbers'}</Link>
+        </p>
         <p className="site-footer__emergency">{t.footer.emergency}</p>
       </article>
     </>

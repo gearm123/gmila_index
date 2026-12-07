@@ -262,7 +262,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
       {list}
       {page === 1 && topic.afterList ? (
         <article className="prose">
-          <h2>{topic.afterList.heading[lang]}</h2>
+          <h2 id="after-list">{topic.afterList.heading[lang]}</h2>
           {topic.afterList.paragraphs.map((paragraph) => (
             <p key={paragraph.he}>{paragraph[lang]}</p>
           ))}

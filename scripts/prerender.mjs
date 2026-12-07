@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -83,6 +83,21 @@ for (const path of server.prerenderPaths()) {
     throw new Error(`${path} must stay out of the index`)
   }
   writePage(path, html)
+}
+
+// Written from the same bundle as the data page, so both count the same centers.
+const csv = resolve(dist, server.DATA_CSV_PATH.slice(1))
+mkdirSync(dirname(csv), { recursive: true })
+writeFileSync(csv, server.statsCsv())
+
+// A page that asks not to be indexed must never be listed in a sitemap.
+for (const file of readdirSync(dist).filter((name) => /^sitemap-.*\.xml$/.test(name))) {
+  for (const [, url] of readFileSync(resolve(dist, file), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const page = resolve(dist, `.${decodeURIComponent(new URL(url).pathname)}`, 'index.html')
+    if (/name="robots" content="noindex/.test(readFileSync(page, 'utf8'))) {
+      throw new Error(`${file} lists a noindex page: ${url}`)
+    }
+  }
 }
 
 console.log(`Prerendered ${server.prerenderPaths().length} pages into dist/`)

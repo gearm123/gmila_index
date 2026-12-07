@@ -5,7 +5,6 @@ import react from '@vitejs/plugin-react'
 import { loadEnv, defineConfig, type Plugin } from 'vite'
 import { langFromPath, localePath } from './src/lib/locale.ts'
 import { assertRetirementRule, redirectsFile, retirementFor } from './src/lib/retired.ts'
-import { DATA_CSV_PATH, statsCsv } from './src/lib/stats.ts'
 import { robotsTxt } from './src/seo/robots.ts'
 import { centerContactsPlugin } from './scripts/stripCenterContacts.ts'
 import { sitemapIndexXml, sitemapUrls, urlSetXml } from './scripts/sitemapBuild.ts'
@@ -39,7 +38,6 @@ function sitemapPlugin(origin: string): Plugin {
     },
     generateBundle() {
       if (this.environment.name !== 'client') return
-      this.emitFile({ type: 'asset', fileName: DATA_CSV_PATH.slice(1), source: statsCsv() })
       const urls = sitemapUrls(root)
       const kinds: SitemapKind[] = ['listings', 'locations', 'articles']
       const parts = kinds.map((kind) => {

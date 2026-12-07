@@ -226,7 +226,6 @@ const therapySeeds: { method: TherapyMethod; slug: string; he: string; en: strin
 ]
 
 const specialtySeeds: { slug: string; focus: FocusArea; he: string; en: string; lead: Localized }[] = [
-  { slug: 'drugs', focus: 'drugs', he: "מטפלים בהתמכרות לסמים", en: "Therapists for drug addiction", lead: { he: "בעמוד מופיעים מטפלים ומכונים בישראל שציינו בעמוד שלהם טיפול בשימוש בסמים או בחומרים, כולל קנאביס אצל חלקם.", en: "This page lists therapists and institutes in Israel whose own page names care for drug or substance use, including cannabis for some of them." } },
   { slug: 'alcohol', focus: 'alcohol', he: "מטפלים בהתמכרות לאלכוהול", en: "Therapists for alcohol addiction", lead: { he: "בעמוד מופיעים מטפלים ומכונים בישראל שציינו בעמוד שלהם טיפול בשתייה או בהתמכרות לאלכוהול.", en: "This page lists therapists and institutes in Israel whose own page names care for drinking or alcohol addiction." } },
   { slug: 'family-therapy', focus: 'family', he: "מטפלים בהתמכרויות עם ליווי למשפחה", en: "Addiction therapists who involve the family", lead: { he: "בעמוד מופיעים מטפלים ומכונים בישראל שציינו בעמוד שלהם עבודה עם המשפחה לצד הטיפול בהתמכרות, למשל טיפול משפחתי, הדרכת הורים או ליווי בני זוג.", en: "This page lists therapists and institutes in Israel whose own page names work with the family alongside addiction care, such as family therapy, parent guidance or support for partners." } },
 ]

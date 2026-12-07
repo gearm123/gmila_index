@@ -21,9 +21,11 @@ type CenterCardProps = {
   heading?: 'h2' | 'h3'
   /** True only in a paid placement. */
   promoted?: boolean
+  /** A line specific to the list the card is shown in. */
+  note?: string
 }
 
-export default function CenterCard({ center, selected, onHover, onShowOnMap, heading = 'h2', promoted = false }: CenterCardProps) {
+export default function CenterCard({ center, selected, onHover, onShowOnMap, heading = 'h2', promoted = false, note }: CenterCardProps) {
   const { lang, t } = useLanguage()
   const name = center.name[lang]
   const Title = heading
@@ -70,6 +72,7 @@ export default function CenterCard({ center, selected, onHover, onShowOnMap, hea
             <span>{center.quotes[0].by[lang]}</span>
           </p>
         ) : null}
+        {note ? <p><strong>{note}</strong></p> : null}
         <p className="center-card__summary">{center.summary[lang]}</p>
         <ul className="tags">
           {center.focus.slice(0, 3).map((focus) => (

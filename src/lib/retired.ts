@@ -29,9 +29,14 @@ export function retirementOf(listing: RetiredListing): Retirement {
   return { status: 410 }
 }
 
+/** Removed pages that are not listings, with the page that replaces each. */
+const MOVED: Record<string, string> = { '/therapists/drugs/': '/therapists/' }
+
 export function retirementFor(pathname: string): Retirement | null {
   const lang = langFromPath(pathname) ?? 'he'
   const path = contentPath(pathname)
+  const moved = MOVED[normalizePublicPath(path)]
+  if (moved) return { status: 301, to: localePath(moved, lang) }
   const listing = retiredListings.find((item) => contentPath(normalizePublicPath(item.path)) === path)
   if (!listing) return null
   const result = retirementOf(listing)
@@ -81,6 +86,10 @@ export function redirectsFile(): string {
     const hebrew = result.status === 301 ? localePath(result.to, 'he') : localePath('/410/', 'he')
     add(path.slice(0, -1), hebrew, result.status)
     add(path, hebrew, result.status)
+  }
+  for (const [path, to] of Object.entries(MOVED)) {
+    for (const lang of ['he', 'en'] as const) lines.push(`${localePath(path, lang)} ${localePath(to, lang)} 301!`)
+    add(path, localePath(to, 'he'), 301)
   }
   for (const path of aliasPaths()) {
     const base = path.replace(/page\/1\/$/, '')

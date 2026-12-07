@@ -117,16 +117,24 @@ landingSeeds.push({
   ],
 })
 
-const SOBER_LIVING = new Set(['avivim-hostel', 'ben-yair-hasharon', 'elpatam', 'malkishua', 'ruach-bamidbar', 'victoria', 'beit-or-aviva'])
+/** The hostel or continuation unit each card lists as a service. Operator office cards are left out. */
+export const SOBER_SERVICES: Record<string, Localized> = {
+  'avivim-hostel': { he: 'הוסטל המשך', en: 'An aftercare hostel' },
+  'ben-yair-hasharon': { he: 'הוסטל שיקומי', en: 'A rehabilitation hostel' },
+  'elpatam': { he: 'כולל הוסטל', en: 'Includes a hostel' },
+  'malkishua': { he: 'כולל הוסטלים', en: 'Includes hostels' },
+  'ruach-bamidbar': { he: 'כולל הוסטל בבאר שבע (לפי מידעון 2020)', en: 'Includes a hostel in Beer Sheva (per the 2020 guide)' },
+  'victoria': { he: 'כולל יחידת המשך', en: 'Includes a continuation unit' },
+}
 
 landingSeeds.push({
   slug: 'sober-living',
-  match: (center) => SOBER_LIVING.has(center.slug),
+  match: (center) => center.slug in SOBER_SERVICES,
   h1: { he: "הוסטלים ודירות מעבר לאחר גמילה", en: "Sober living: hostels and continuation units after rehab" },
   title: { he: "הוסטלים ודירות מעבר לאחר גמילה | GMILA", en: "Sober living and hostels after rehab in Israel | GMILA" },
   description: { he: "הוסטלים ויחידות המשך לאחר גמילה בישראל: מסגרות שהכרטיס שלהן מציין הוסטל או יחידת המשך.", en: "Hostels and continuation units after rehab in Israel: programs whose card mentions a hostel or a continuation unit." },
   intro: [
-    { he: "הוסטל או יחידת המשך הם שלב שאחרי הגמילה והטיפול הראשוני, שבו חוזרים בהדרגה לחיים עצמאיים. ברשימה מופיעות מסגרות שהכרטיס שלהן מציין הוסטל או יחידת המשך. בחלקן זו רק אחת מכמה יחידות, וכרטיס אחד הוא של העמותה המפעילה ולא של מקום מגורים. תנאי הקבלה, משך השהות, המימון ומקומות פנויים יש לאשר ישירות.", en: "A hostel or continuation unit is a stage after detox and initial treatment, with a gradual return to independent living. The list shows programs whose card mentions a hostel or a continuation unit. For some it is only one of several units, and one card is the operating association rather than a residence. Confirm admission terms, length of stay, funding and vacancies directly." },
+    { he: "הוסטל או יחידת המשך הם שלב שאחרי הגמילה והטיפול הראשוני, שבו חוזרים בהדרגה לחיים עצמאיים. ברשימה מופיעות מסגרות שהכרטיס שלהן מציין הוסטל או יחידת המשך. בחלקן זו רק אחת מכמה יחידות. תנאי הקבלה, משך השהות, המימון ומקומות פנויים יש לאשר ישירות.", en: "A hostel or continuation unit is a stage after detox and initial treatment, with a gradual return to independent living. The list shows programs whose card mentions a hostel or a continuation unit. For some it is only one of several units. Confirm admission terms, length of stay, funding and vacancies directly." },
   ],
   faqs: [
     { question: { he: "מתי עוברים להוסטל?", en: "When does someone move to a hostel?" }, answer: { he: "בדרך כלל אחרי גמילה וטיפול, לפי תנאי הקבלה של כל מקום.", en: "Usually after detox and treatment, according to each place’s admission terms." } },

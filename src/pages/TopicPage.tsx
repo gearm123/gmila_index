@@ -36,6 +36,7 @@ import {
   topicsInGroup,
   type TopicGroup,
 } from '../seo/topics.ts'
+import { SOBER_SERVICES } from '../seo/landings.ts'
 import ComparisonTable from '../components/ComparisonTable.tsx'
 const MissingPage = lazy(() => import('./MissingPage.tsx'))
 
@@ -151,6 +152,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
             key={center.id}
             heading={shape === 'article' || topic.group === 'city' ? 'h3' : 'h2'}
             center={center}
+            note={topic.slug === 'sober-living' ? SOBER_SERVICES[center.slug]?.[lang] : undefined}
             selected={selectedId === center.id}
             onHover={() => undefined}
             onShowOnMap={setSelectedId}

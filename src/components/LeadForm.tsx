@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent } from 'react'
 import { useLanguage } from '../context/LanguageContext.tsx'
+import { clearQuiz, readQuiz } from '../lib/matchQuiz.ts'
 import { sendLead } from '../lib/leads.ts'
 import { localePath } from '../lib/locale.ts'
 
@@ -12,6 +13,8 @@ export type LeadFormProps = {
   onSent?: () => void
   /** Prefilled text for the message field. */
   defaultMessage?: string
+  /** Attach quiz answers kept in sessionStorage (default true). */
+  attachQuiz?: boolean
 }
 
 const text = {
@@ -40,6 +43,7 @@ const text = {
     consentError: 'נא לאשר שניתן ליצור איתך קשר.',
     sendError: 'השליחה נכשלה. נסו שוב.',
     thanks: 'תודה, הפנייה נשלחה. ניצור איתך קשר.',
+    quizNote: 'התשובות נשלחות אלינו רק יחד עם הפנייה ומשמשות להתאמת ההמלצה.',
     emergency: 'זה אינו קו חירום. בחירום: מד״א 101, ער״ן 1201',
   },
   en: {
@@ -67,11 +71,12 @@ const text = {
     consentError: 'Please agree to be contacted.',
     sendError: 'Sending failed. Please try again.',
     thanks: 'Thank you, your request was sent. We will contact you.',
+    quizNote: 'Your answers are sent to us only together with your inquiry and are used to tailor the recommendation.',
     emergency: 'Not an emergency line. Emergency: MDA 101, ERAN 1201',
   },
 }
 
-export default function LeadForm({ service = 'phone', subject, onSent, defaultMessage }: LeadFormProps) {
+export default function LeadForm({ service = 'phone', subject, onSent, defaultMessage, attachQuiz = true }: LeadFormProps) {
   const { lang } = useLanguage()
   const s = text[lang]
   const errorId = useId()
@@ -94,6 +99,7 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
 
     setError('')
     setStatus('sending')
+    const quiz = attachQuiz ? readQuiz() : null
     const ok = await sendLead(
       {
         service: s.services[value('service') as LeadService],
@@ -101,7 +107,7 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
         phone: value('phone'),
         email: value('email'),
         who: value('who') === 'family' ? s.family : s.myself,
-        message: value('message'),
+        message: quiz ? `${value('message')}\n\n${quiz.text}`.trim() : value('message'),
         centerName: subject?.name ?? '',
         centerId: subject?.id ?? '',
       },
@@ -112,6 +118,7 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
       setError(s.sendError)
       return
     }
+    if (quiz) clearQuiz()
     setStatus('done')
     onSent?.()
   }
@@ -185,6 +192,7 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
           <button className="site-cta site-cta--solid" type="submit" disabled={status === 'sending'}>
             {status === 'sending' ? s.sending : s.submit}
           </button>
+          {attachQuiz && readQuiz() ? <p className="lead-emergency">{s.quizNote}</p> : null}
         </form>
       )}
       <p className="lead-emergency">{s.emergency}</p>

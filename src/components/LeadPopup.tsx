@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import PopupQuiz from './PopupQuiz.tsx'
 import LeadForm from './LeadForm.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
+import { clearQuiz, readQuiz, track, type StoredQuiz } from '../lib/matchQuiz.ts'
 import { contentPath } from '../lib/locale.ts'
 
 const DELAY_MS = 20_000
@@ -29,6 +31,8 @@ export default function LeadPopup() {
   const { pathname } = useLocation()
   const blocked = /^\/(contact|privacy)(\/|$)/.test(contentPath(pathname))
   const [open, setOpen] = useState(false)
+  const [mode, setMode] = useState<'form' | 'quiz'>('form')
+  const [quiz, setQuiz] = useState<StoredQuiz | null>(() => readQuiz())
   const dialogRef = useRef<HTMLDialogElement>(null)
   // Held in memory only, so a reload starts the cycle again.
   const dueRef = useRef(0)
@@ -90,10 +94,55 @@ export default function LeadPopup() {
             ✕
           </button>
         </div>
-        <LeadForm onSent={() => {
-            sentRef.current = true
-            markSent()
-          }} />
+        {mode === 'quiz' ? (
+          <PopupQuiz
+            onExit={() => setMode('form')}
+            onDone={(q) => {
+              setQuiz(q)
+              setMode('form')
+            }}
+          />
+        ) : (
+          <>
+            {quiz ? (
+              <div className="popup-quiz__result" aria-live="polite">
+                <p>
+                  <strong>
+                    {lang === 'he'
+                      ? `מצאנו ${quiz.count} מסגרות שמתאימות לכם – השאירו פרטים ויועץ יחזור אליכם עם ההמלצות`
+                      : `We found ${quiz.count} options that suit you – leave your details and an advisor will get back to you with recommendations`}
+                  </strong>
+                </p>
+                <ul>
+                  {quiz.lines.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="site-cta"
+                onClick={() => {
+                  track('popup_quiz_start')
+                  setMode('quiz')
+                }}
+              >
+                {lang === 'he'
+                  ? '6 שאלות קצרות ונמליץ לכם על מסגרות מתאימות'
+                  : '6 quick questions and we\'ll recommend suitable options'}
+              </button>
+            )}
+            <LeadForm
+              onSent={() => {
+                track('popup_lead_submit')
+                clearQuiz()
+                sentRef.current = true
+                markSent()
+              }}
+            />
+          </>
+        )}
       </div>
     </dialog>
   )

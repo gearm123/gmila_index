@@ -137,7 +137,7 @@ function CenterProfile({ center }: { center: Center }) {
 
       <div className="detail__gallery">
         <button type="button" className="frame detail__photo" onClick={() => setLightbox(true)}>
-          <SafeImage src={center.images[photo]} alt={`${name} ${photo + 1}`} priority />
+          <SafeImage src={center.images[photo]} alt={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`} priority />
         </button>
         <div className="detail__thumbs" aria-label={t.detail.gallery}>
           {center.images.map((image, index) => (
@@ -147,7 +147,7 @@ function CenterProfile({ center }: { center: Center }) {
               className={index === photo ? 'is-selected' : undefined}
               onClick={() => setPhoto(index)}
             >
-              <SafeImage src={image} alt="" />
+              <SafeImage src={image} alt={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`} />
             </button>
           ))}
         </div>
@@ -301,7 +301,7 @@ function CenterProfile({ center }: { center: Center }) {
           <button type="button" className="lightbox__nav lightbox__nav--prev" onClick={() => step(-1)} aria-label="previous">
             ‹
           </button>
-          <SafeImage src={center.images[photo]} alt={`${name} ${photo + 1}`} />
+          <SafeImage src={center.images[photo]} alt={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`} />
           <button type="button" className="lightbox__nav lightbox__nav--next" onClick={() => step(1)} aria-label="next">
             ›
           </button>

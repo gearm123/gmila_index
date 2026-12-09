@@ -1,25 +1,10 @@
-import type { Center, CenterQuote } from '../types/center.ts'
+import type { Center } from '../types/center.ts'
 import Link from './LocaleLink.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 
-function publishedNote(center: Center): CenterQuote {
-  return {
-    quote: center.summary,
-    by: {
-      he: 'תיאור המסגרת',
-      en: 'About the program',
-    },
-    detail: {
-      he: center.description.he,
-      en: center.description.en,
-    },
-    sourceUrl: center.sourceUrl,
-  }
-}
-
 export default function ReviewList({ center }: { center: Center }) {
   const { lang, t } = useLanguage()
-  const items = [...center.quotes, publishedNote(center)]
+  const items = center.quotes
 
   return (
     <>
@@ -39,8 +24,12 @@ export default function ReviewList({ center }: { center: Center }) {
                     <p>{item.quote[lang]}</p>
                     <footer>{item.by[lang]}</footer>
                   </blockquote>
-                  <span className="quote__more quote__more--open">{t.detail.reviewOpen}</span>
-                  <span className="quote__more quote__more--close">{t.detail.reviewClose}</span>
+                  {item.detail ? (
+                    <>
+                      <span className="quote__more quote__more--open">{t.detail.reviewOpen}</span>
+                      <span className="quote__more quote__more--close">{t.detail.reviewClose}</span>
+                    </>
+                  ) : null}
                 </summary>
                 <div className="quote__detail">
                   <p>{detail}</p>

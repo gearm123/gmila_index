@@ -39,7 +39,7 @@ export default function CenterCard({ center, selected, onHover, onShowOnMap, hea
     >
       <Link to={centerPath(center)} className="center-card__media">
         <span className="frame">
-          <SafeImage src={center.images[0]} alt={name} />
+          <SafeImage src={center.images[0]} alt={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`} />
         </span>
         <span className="center-card__badges">
           {center.featured ? <span className="badge">{lang === 'he' ? 'מרכז מומלץ' : 'Featured center'}</span> : null}

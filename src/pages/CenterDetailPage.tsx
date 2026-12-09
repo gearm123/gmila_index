@@ -48,6 +48,7 @@ function CenterProfile({ center }: { center: Center }) {
   const { lang, t } = useLanguage()
   const [photo, setPhoto] = useState(0)
   const [lightbox, setLightbox] = useState(false)
+  const [showAll, setShowAll] = useState(false)
 
   useEffect(() => {
     if (!lightbox) return
@@ -140,7 +141,7 @@ function CenterProfile({ center }: { center: Center }) {
           <SafeImage src={center.images[photo]} alt={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`} priority />
         </button>
         <div className="detail__thumbs" aria-label={t.detail.gallery}>
-          {center.images.map((image, index) => (
+          {center.images.slice(0, showAll ? undefined : 12).map((image, index) => (
             <button
               key={`${image}-${index}`}
               type="button"
@@ -150,6 +151,11 @@ function CenterProfile({ center }: { center: Center }) {
               <SafeImage src={image} alt={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`} />
             </button>
           ))}
+          {center.images.length > 12 && !showAll ? (
+            <button type="button" onClick={() => setShowAll(true)}>
+              {lang === 'he' ? 'הצג עוד תמונות' : 'Show more photos'}
+            </button>
+          ) : null}
         </div>
       </div>
       {center.video ? <OfficialVideo url={center.video} caption={t.detail.video} /> : null}
@@ -217,11 +223,6 @@ function CenterProfile({ center }: { center: Center }) {
             <a className="site-cta" href="#tour">
               {t.card.bookTour}
             </a>
-            {center.email ? (
-              <a className="site-cta" {...referral('email', `mailto:${center.email}`, listing)}>
-                {t.card.email}
-              </a>
-            ) : null}
             {center.website ? (
               <a className="site-cta" {...referral('website', center.website, listing)} target="_blank" rel={isPromoted(center) ? 'sponsored noopener' : 'noreferrer'}>
                 {t.card.website}

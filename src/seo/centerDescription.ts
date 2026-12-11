@@ -4,11 +4,25 @@ import type { Lang } from '../i18n/copy.ts'
 const MAX = 150
 
 export function centerDescription(name: string, city: string, summary: string, lang: Lang): string {
-  const head = lang === 'he' ? `${name} ב${city}: ` : `${name} in ${city}: `
+  const head = lang === 'he' ? `מידע עצמאי על ${name} ב${city}: ` : `Independent info on ${name} in ${city}: `
   const tail = lang === 'he' ? '. כתובת, סוגי טיפול וביקורות גוגל.' : '. Address, treatment types and Google reviews.'
   const text = summary.replace(/\s+/g, ' ').trim()
   const room = Math.max(0, MAX - head.length - tail.length)
   const fits = text.length <= room ? text : text.slice(0, Math.max(0, text.slice(0, room + 1).lastIndexOf(' ')))
   const short = fits.replace(/[\s.,;:–-]+$/u, '').replace(/\s+(and|or|the|a|an|of|for|in|with|to|עם|של|או)$/iu, '')
   return short ? `${head}${short}${tail}` : `${head.replace(/: $/, '')}${tail}`
+}
+
+const TITLE_MAX = 65
+
+/** Rating when the card has one; the long Hebrew tail drops to fit about 65 characters. */
+export function centerTitle(name: string, rating: number | null, lang: Lang): string {
+  const score = rating != null ? rating.toFixed(1) : ''
+  const options =
+    lang === 'he'
+      ? score
+        ? [`${name} – דירוג ${score}, מימון והשוואה | GMILA`]
+        : [`${name} – דירוג, מימון והשוואה למסגרות דומות | GMILA`, `${name} – דירוג, מימון והשוואה | GMILA`]
+      : [`${name} – ${score ? `Rating ${score}` : 'Rating'}, Funding & Comparison | GMILA`]
+  return options.find((title) => title.length <= TITLE_MAX) ?? options[options.length - 1]
 }

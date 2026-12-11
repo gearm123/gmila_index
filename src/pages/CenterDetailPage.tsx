@@ -1,4 +1,4 @@
-import { centerDescription } from '../seo/centerDescription.ts'
+import { centerDescription, centerTitle } from '../seo/centerDescription.ts'
 import CenterProfileSections from '../components/CenterProfileSections.tsx'
 import { referral } from '../lib/referral.ts'
 import { lazy, useEffect, useState } from 'react'
@@ -103,7 +103,7 @@ function CenterProfile({ center }: { center: Center }) {
   return (
     <article className="detail">
       <Seo
-        title={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he} | כתובת, סוגי טיפול וביקורות | GMILA` : `${name} – Rehab Center in ${center.city.en} | Address, Treatments & Reviews | GMILA`}
+        title={centerTitle(name, center.googleRating, lang)}
         description={centerDescription(name, center.city[lang], center.summary[lang], lang)}
         path={path}
         index={centerIsFilled(center)}

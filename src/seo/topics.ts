@@ -459,7 +459,34 @@ const questions: Topic[] = [
         en: 'This directory has no single price, and no range calculated from the cards. Only a sentence the Ministry of Health published appears, or a sentence published on a program’s card.',
       },
     ],
+    faqs: [
+      {
+        question: { he: 'כמה עולה גמילה מאלכוהול?', en: 'How much does alcohol rehab cost?' },
+        answer: {
+          he: 'העלות תלויה בעיקר באם המסגרת ציבורית או פרטית, באשפוז או בטיפול אמבולטורי, באורך השהות ובצורך בגמילה גופנית בפיקוח רפואי. במסגרות ציבוריות הטיפול ממומן על ידי משרד הבריאות, ובמסגרות פרטיות המחיר נקבע על ידי המסגרת.',
+          en: 'The cost depends mainly on whether the setting is public or private, inpatient or outpatient, the length of stay, and whether medically supervised detox is needed. In public settings the Ministry of Health funds treatment, and private settings set their own price.',
+        },
+      },
+    ],
     sections: [
+      {
+        heading: { he: 'כמה עולה גמילה מאלכוהול?', en: 'How much does alcohol rehab cost?' },
+        paragraphs: [
+          {
+            he: 'העלות של גמילה מאלכוהול משתנה מאוד ממסגרת למסגרת, ואין מחיר אחד שמתאים לכולם. במסגרות ציבוריות ובמימון קופת החולים או משרד הבריאות הטיפול יכול להיות ללא עלות, ובמסגרות פרטיות המחיר נקבע על ידי המסגרת.',
+            en: 'The cost of alcohol rehab varies a lot between settings, and no single price fits everyone. In public settings funded through the health fund or the Ministry of Health treatment can be free, and private settings set their own price.',
+          },
+          {
+            he: 'הגורמים שמשפיעים על העלות: מסגרת ציבורית או במימון קופת חולים לעומת מסגרת פרטית; אשפוז לעומת טיפול אמבולטורי; משך השהות; והאם נדרשת גמילה גופנית בפיקוח רפואי.',
+            en: 'What affects the cost: a public or health-fund setting versus a private one; inpatient versus outpatient care; the length of stay; and whether medically supervised detox is needed.',
+          },
+        ],
+        links: [
+          { to: '/rehab/alcohol/', he: 'גמילה מאלכוהול', en: 'Alcohol rehab' },
+          { to: '/rehab/free-alcohol/', he: 'גמילה מאלכוהול בחינם ובמימון ציבורי', en: 'Free and publicly funded alcohol rehab' },
+          { to: '/guides/free-rehab/', he: 'גמילה בחינם: המדריך', en: 'Free rehab: the guide' },
+        ],
+      },
       {
         heading: { he: 'אשפוזית ציבורית ופרטית', en: 'A public ward and a private one' },
         paragraphs: [

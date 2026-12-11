@@ -1,6 +1,6 @@
 import { retiredListings, type RetiredListing } from '../data/retired.ts'
 import type { Lang } from '../i18n/copy.ts'
-import { allTopics, aliasPaths, indexablePaths, topicPath, unfilledPaths } from '../seo/topics.ts'
+import { allTopics, aliasPaths, indexablePaths, pagedListingPaths, topicPath, unfilledPaths } from '../seo/topics.ts'
 import { contentPath, langFromPath, localePath } from './locale.ts'
 import { cityPathSlug } from './paths.ts'
 
@@ -96,7 +96,7 @@ export function redirectsFile(): string {
     add(path, localePath(base, 'he'), 301)
     for (const lang of ['he', 'en'] as const) lines.push(`/${lang}${path} /${lang}${base} 301!`)
   }
-  for (const path of [...indexablePaths(), ...unfilledPaths(), '/map/']) {
+  for (const path of [...indexablePaths(), ...pagedListingPaths(), ...unfilledPaths(), '/map/']) {
     const target = localePath(path, 'he')
     if (path === '/') continue
     add(path.slice(0, -1), target, 301)

@@ -75,7 +75,7 @@ export default function TherapistsPage() {
           t.pager.page,
         )}
         path={path}
-        index={query.length === 0}
+        index={query.length === 0 && (narrowed || page === 1)}
         jsonLd={[
           breadcrumbJsonLd(crumbs, lang),
           narrowed

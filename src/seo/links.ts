@@ -71,8 +71,12 @@ export function hubsForTopic(topic: Topic): Topic[] {
     const programs = topicsInGroup('program').filter((item) => item.kind != null && kinds.has(item.kind))
     const places = new Set(rows.map((center) => cityPathSlug(center.cityId)))
     const cities = topicsInGroup('city').filter((item) => item.cityIds?.some((id) => places.has(cityPathSlug(id))))
-    return [...programs, ...cities]
+    const crossed = topic.focus === 'alcohol' || topic.focus === 'drugs'
+      ? topicsInGroup('landing').filter((item) => item.slug.endsWith(`/${topic.focus}`))
+      : []
+    return [...crossed, ...programs, ...cities]
   }
+  if (topic.group === 'region') return topicsInGroup('landing').filter((item) => item.slug.startsWith(`${topic.region}/`))
   if (topic.group !== 'question') return []
   if (topic.slug === 'inpatient-vs-outpatient' || topic.slug === 'what-detox-involves' || topic.slug === 'rehab-costs') {
     return topicsInGroup('program')

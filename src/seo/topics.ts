@@ -10,7 +10,8 @@ import { detoxHe } from './detoxHe.ts'
 import { categoryCopy, type CategoryCopy } from './categoryCopy.ts'
 import { newGuides } from './newGuides.ts'
 import { afterListBySlug, audienceTopics, type AfterList } from './audienceGuides.ts'
-import { pagedPaths } from '../lib/pagination.ts'
+import { TOPIC_FIRST_PAGE_SIZE, pagedPaths } from '../lib/pagination.ts'
+import { regionSubstanceTopics } from './regionSubstance.ts'
 import { localePath } from '../lib/locale.ts'
 import { centerCountryId } from '../lib/places.ts'
 import { centerPath, therapistPath } from '../lib/paths.ts'
@@ -859,7 +860,7 @@ function publishesAlone(topic: Topic): boolean {
 
 export function allTopics(): Topic[] {
   if (cached) return cached
-  const inventory = [...focusTopics(), ...programTopics().map(withDetoxHebrew), ...regionTopics(), ...landingTopics(), ...audienceTopics().filter((topic) => topic.group === 'landing'), ...cityTopics()].map(withCategoryCopy).map(withAfterList).filter((topic) => {
+  const inventory = [...focusTopics(), ...programTopics().map(withDetoxHebrew), ...regionTopics(), ...landingTopics(), ...regionSubstanceTopics(), ...audienceTopics().filter((topic) => topic.group === 'landing'), ...cityTopics()].map(withCategoryCopy).map(withAfterList).filter((topic) => {
     if (!publishesAlone(topic)) return false
     const count = centersForTopic(topic).length
     if (topic.group === 'program') return count >= 2
@@ -1011,14 +1012,7 @@ export function sitemapPaths(): { path: string; kind: SitemapKind }[] {
     { path: '/data/', kind: 'articles' },
     { path: '/contact/', kind: 'articles' },
   ]
-  for (const path of pagedPaths('/centers/', centers.length)) rows.push({ path, kind: 'listings' })
-  for (const path of pagedPaths('/therapists/', therapists.length)) rows.push({ path, kind: 'listings' })
-  for (const topic of allTopics()) {
-    const kind = sitemapKind(topic)
-    const base = topicPath(topic)
-    rows.push({ path: base, kind })
-    for (const path of pagedPaths(base, centersForTopic(topic).length)) rows.push({ path, kind })
-  }
+  for (const topic of allTopics()) rows.push({ path: topicPath(topic), kind: sitemapKind(topic) })
   for (const center of centers) {
     if (centerIsFilled(center)) rows.push({ path: centerPath(center), kind: 'listings' })
   }
@@ -1031,6 +1025,15 @@ export function sitemapPaths(): { path: string; kind: SitemapKind }[] {
     }
   }
   return rows
+}
+
+/** Page 2 and beyond: reachable and prerendered, noindex,follow, and not in the sitemap. */
+export function pagedListingPaths(): string[] {
+  return [
+    ...pagedPaths('/centers/', centers.length),
+    ...pagedPaths('/therapists/', therapists.length),
+    ...allTopics().flatMap((topic) => pagedPaths(topicPath(topic), centersForTopic(topic).length, TOPIC_FIRST_PAGE_SIZE)),
+  ]
 }
 
 export function indexablePaths(): string[] {
@@ -1057,6 +1060,6 @@ export function aliasPaths(): string[] {
 
 /** The map is a view of the catalog, so it is prerendered and kept out of the sitemap. */
 export function prerenderPaths(): string[] {
-  const content = [...indexablePaths(), ...unfilledPaths(), '/map/', '/404/', '/410/']
+  const content = [...indexablePaths(), ...pagedListingPaths(), ...unfilledPaths(), '/map/', '/404/', '/410/']
   return content.flatMap((path) => [localePath(path, 'he'), localePath(path, 'en')])
 }

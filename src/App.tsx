@@ -4,6 +4,7 @@ import { CompareProvider } from './context/CompareContext.tsx'
 import { LanguageProvider } from './context/LanguageContext.tsx'
 import Layout from './layouts/Layout.tsx'
 import { isLang, localePath } from './lib/locale.ts'
+import { REGION_SUBSTANCE_SLUGS } from './lib/regions.ts'
 
 const AboutPage = lazy(() => import('./pages/AboutPage.tsx'))
 const ArticlesPage = lazy(() => import('./pages/ArticlesPage.tsx'))
@@ -52,6 +53,10 @@ export function AppRoutes() {
         <Route path="support-groups" element={<TopicPage group="question" slug="support-groups" />} />
         <Route path="guides/:slug/page/:page" element={<TopicPage group="question" />} />
         <Route path="guides/:slug" element={<TopicPage group="question" />} />
+        {REGION_SUBSTANCE_SLUGS.flatMap((slug) => [
+          <Route key={slug} path={`rehab/${slug}`} element={<TopicPage group="rehab" slug={slug} />} />,
+          <Route key={`${slug}/page`} path={`rehab/${slug}/page/:page`} element={<TopicPage group="rehab" slug={slug} />} />,
+        ])}
         <Route path="rehab/:slug/page/:page" element={<TopicPage group="rehab" />} />
         <Route path="rehab/:city/:center" element={<CenterDetailPage />} />
         <Route path="rehab/:slug" element={<TopicPage group="rehab" />} />

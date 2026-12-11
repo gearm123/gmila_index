@@ -252,7 +252,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
             : pagedText(copy.description[lang], paging ? page : 1, t.pager.page)
         }
         path={mode === 'map' ? '/map/' : catalogPath}
-        index={mode === 'catalog' && q.trim().length === 0}
+        index={mode === 'catalog' && q.trim().length === 0 && (!paging || page === 1)}
         jsonLd={[
           breadcrumbJsonLd(crumbs, lang),
           mode === 'catalog' && paging
@@ -406,7 +406,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
             <h2 id="centers-topics">{lang === 'he' ? 'לפי נושא' : 'By topic'}</h2>
           </div>
           <div className="area-grid">
-            {[...topicsInGroup('landing'), ...topicsInGroup('focus').filter((topic) => topic.slug === 'gambling'), ...(['english-speaking', 'arabic-speaking'] as const).map((slug) => topicBySlug(slug, 'rehab')), topicBySlug('lgbtq', 'question')].filter((topic, index, all) => topic != null && all.findIndex((other) => other?.slug === topic.slug) === index).map((topic) => topic!).map((topic) => (
+            {[...topicsInGroup('landing').filter((topic) => !topic.slug.includes('/')), ...topicsInGroup('focus').filter((topic) => topic.slug === 'gambling'), ...(['english-speaking', 'arabic-speaking'] as const).map((slug) => topicBySlug(slug, 'rehab')), topicBySlug('lgbtq', 'question')].filter((topic, index, all) => topic != null && all.findIndex((other) => other?.slug === topic.slug) === index).map((topic) => topic!).map((topic) => (
               <Link key={topic.slug} className="area-card" to={topicPath(topic)}>
                 <strong>{topic.h1[lang]}</strong>
               </Link>

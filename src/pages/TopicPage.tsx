@@ -14,7 +14,7 @@ import ListingPages from '../components/ListingPages.tsx'
 import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { hebrewNameOrder } from '../lib/centers.ts'
-import { listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
+import { TOPIC_FIRST_PAGE_SIZE, listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { therapistCompareEntry } from '../lib/compareEntry.ts'
 import { rankCenters } from '../lib/ranking.ts'
 import { centerPath, therapistPath } from '../lib/paths.ts'
@@ -61,9 +61,9 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
   const requested = parseListingPage(pageParam)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const ordered = useMemo(() => rankCenters(hebrewNameOrder(centersForTopic(topic))), [topic])
-  const pages = pageCount(ordered.length)
+  const pages = pageCount(ordered.length, TOPIC_FIRST_PAGE_SIZE)
   const page = requested ?? 1
-  const pageItems = useMemo(() => slicePage(ordered, page), [ordered, page])
+  const pageItems = useMemo(() => slicePage(ordered, page, TOPIC_FIRST_PAGE_SIZE), [ordered, page])
   const matches = useMemo(
     () => rankCenters(pageItems.slice().sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang) || a.id.localeCompare(b.id))),
     [pageItems, lang],
@@ -170,6 +170,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
         title={pagedTitle(topic.title[lang], page, t.pager.page)}
         description={pagedText(topic.description[lang], page, t.pager.page)}
         path={path}
+        index={page === 1}
         jsonLd={structured}
       />
       <article className="prose">

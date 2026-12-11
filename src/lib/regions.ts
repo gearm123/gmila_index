@@ -18,3 +18,6 @@ const LOOKUP = new Map<string, RegionId>(
 export function cityRegion(cityId: string): RegionId | undefined {
   return LOOKUP.get(cityId)
 }
+
+/** Region and substance landing addresses the router knows. A page exists only with enough centers. */
+export const REGION_SUBSTANCE_SLUGS: string[] = (['center', 'north', 'south', 'jerusalem'] as const).flatMap((region) => ['alcohol', 'drugs'].map((focus) => `${region}/${focus}`))

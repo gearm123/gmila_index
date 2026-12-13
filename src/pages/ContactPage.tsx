@@ -1,7 +1,7 @@
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import LeadForm, { type LeadService } from '../components/LeadForm.tsx'
 import Seo from '../components/Seo.tsx'
-import WhatsAppButton from '../components/WhatsAppButton.tsx'
+import WhatsAppText from '../components/WhatsAppText.tsx'
 import { CONTACT_EMAIL, CONTACT_PHONE } from '../config/whatsapp.ts'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { breadcrumbJsonLd } from '../seo/breadcrumbs.ts'
@@ -75,7 +75,9 @@ export default function ContactPage() {
         <p>
           {s.email}: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
-        <WhatsAppButton inline />
+        <p>
+          <WhatsAppText />
+        </p>
         <p className="site-footer__emergency">{t.footer.emergency}</p>
       </section>
     </>

@@ -1,3 +1,4 @@
+import { WHATSAPP_DISPLAY } from '../config/whatsapp.ts'
 import type { Lang } from '../i18n/copy.ts'
 import { copy } from '../i18n/copy.ts'
 import { absoluteUrl, assetUrl } from './site.ts'
@@ -33,6 +34,13 @@ export function siteGraph(lang: Lang): Record<string, unknown>[] {
       height: 512,
     },
     description: copy[lang].footer.blurb,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: WHATSAPP_DISPLAY.en,
+      areaServed: 'IL',
+      availableLanguage: ['he', 'en'],
+    },
   }
   if (organizationProfiles.length > 0) organization.sameAs = [...organizationProfiles]
 

@@ -24,6 +24,10 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
         </div>
         <p className="site-footer__copy">
           © {copyrightYear} GMILA. {t.footer.rights}
+        <br />
+        <a href={lang === 'he' ? 'https://ofek-solutions.com/' : 'https://ofek-solutions.com/en/'}>
+          {lang === 'he' ? 'בנייה וקידום: אופק פתרונות תוכנה' : 'Built by Ofek Solutions'}
+        </a>
         </p>
       </footer>
     )
@@ -57,6 +61,10 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
       </div>
       <p className="site-footer__copy">
         © {copyrightYear} GMILA. {t.footer.rights}
+        <br />
+        <a href={lang === 'he' ? 'https://ofek-solutions.com/' : 'https://ofek-solutions.com/en/'}>
+          {lang === 'he' ? 'בנייה וקידום: אופק פתרונות תוכנה' : 'Built by Ofek Solutions'}
+        </a>
       </p>
     </footer>
   )

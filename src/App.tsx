@@ -21,6 +21,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage.tsx'))
 const StatementPage = lazy(() => import('./pages/StatementPage.tsx'))
 const TherapistSlugPage = lazy(() => import('./pages/TherapistSlugPage.tsx'))
 const TherapistsPage = lazy(() => import('./pages/TherapistsPage.tsx'))
+const TopicsIndexPage = lazy(() => import('./pages/TopicsIndexPage.tsx'))
 const TopicPage = lazy(() => import('./pages/TopicPage.tsx'))
 
 function LocaleGate() {
@@ -60,6 +61,7 @@ export function AppRoutes() {
         <Route path="rehab/:slug/page/:page" element={<TopicPage group="rehab" />} />
         <Route path="rehab/:city/:center" element={<CenterDetailPage />} />
         <Route path="rehab/:slug" element={<TopicPage group="rehab" />} />
+        <Route path="topics" element={<TopicsIndexPage />} />
         <Route path="match" element={<MatchPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="privacy" element={<StatementPage kind="privacy" />} />

@@ -998,6 +998,7 @@ export function sitemapPaths(): { path: string; kind: SitemapKind }[] {
     { path: '/articles/', kind: 'articles' },
     { path: '/guides/', kind: 'articles' },
     { path: '/match/', kind: 'articles' },
+    { path: '/topics/', kind: 'articles' },
     { path: '/about/', kind: 'articles' },
     { path: '/data/', kind: 'articles' },
     { path: '/contact/', kind: 'articles' },

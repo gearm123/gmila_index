@@ -18,7 +18,8 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
           <p className="site-footer__emergency">{t.footer.emergency}</p>
           <nav className="site-footer__legal" aria-label={t.footer.legalLabel}>
             <Link to="/about/#method">{lang === 'he' ? 'איך אנחנו בונים את המדריך' : 'How we build the directory'}</Link>
-          <Link to="/privacy/">{t.footer.privacy}</Link>
+          <Link to="/topics/">{lang === 'he' ? 'כל הנושאים והערים' : 'All topics and cities'}</Link>
+            <Link to="/privacy/">{t.footer.privacy}</Link>
             <Link to="/accessibility/">{t.footer.accessibility}</Link>
           </nav>
         </div>
@@ -55,7 +56,8 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
         <p className="site-footer__emergency">{t.footer.emergency}</p>
         <nav className="site-footer__legal" aria-label={t.footer.legalLabel}>
           <Link to="/about/#method">{lang === 'he' ? 'איך אנחנו בונים את המדריך' : 'How we build the directory'}</Link>
-          <Link to="/privacy/">{t.footer.privacy}</Link>
+          <Link to="/topics/">{lang === 'he' ? 'כל הנושאים והערים' : 'All topics and cities'}</Link>
+            <Link to="/privacy/">{t.footer.privacy}</Link>
           <Link to="/accessibility/">{t.footer.accessibility}</Link>
         </nav>
       </div>

@@ -17,6 +17,8 @@ export type LeadFormProps = {
   defaultMessage?: string
   /** Attach quiz answers kept in sessionStorage (default true). */
   attachQuiz?: boolean
+  /** Adds a checkbox that turns the request into a tour request. */
+  tourOption?: boolean
 }
 
 const text = {
@@ -38,6 +40,7 @@ const text = {
     consent: 'אני מסכים/ה שתיצרו איתי קשר; ראו את',
     privacy: 'מדיניות הפרטיות',
     submit: 'חזרו אליי',
+    tour: 'אשמח לתאם גם סיור במרכז',
     more: 'פרטים נוספים',
     sending: 'שולח...',
     nameError: 'נא למלא שם.',
@@ -66,6 +69,7 @@ const text = {
     consent: 'I agree to be contacted; see the',
     privacy: 'privacy policy',
     submit: 'Call me back',
+    tour: 'I would also like to tour the center',
     more: 'More details',
     sending: 'Sending...',
     nameError: 'Please enter your name.',
@@ -78,7 +82,7 @@ const text = {
   },
 }
 
-export default function LeadForm({ service = 'phone', subject, onSent, defaultMessage, attachQuiz = true }: LeadFormProps) {
+export default function LeadForm({ service = 'phone', subject, onSent, defaultMessage, attachQuiz = true, tourOption = false }: LeadFormProps) {
   const { lang } = useLanguage()
   const s = text[lang]
   const errorId = useId()
@@ -108,7 +112,7 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
     const quiz = attachQuiz ? readQuiz() : null
     const ok = await sendLead(
       {
-        service: s.services[value('service') as LeadService],
+        service: s.services[data.has('tour') ? 'tour' : (value('service') as LeadService)],
         name: value('name'),
         phone: value('phone'),
         email: value('email'),
@@ -149,6 +153,14 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
             <span>{s.phone}</span>
             <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required />
           </label>
+          {tourOption ? (
+            <div className="method-row">
+              <label>
+                <input type="checkbox" name="tour" />
+                <span>{s.tour}</span>
+              </label>
+            </div>
+          ) : null}
           <details>
             <summary>{s.more}</summary>
             <div className="inquiry">

@@ -155,7 +155,6 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
             note={topic.slug === 'sober-living' ? SOBER_SERVICES[center.slug]?.[lang] : undefined}
             selected={selectedId === center.id}
             onHover={() => undefined}
-            onShowOnMap={setSelectedId}
           />
         ))}
       </div>

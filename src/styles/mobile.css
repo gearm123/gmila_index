@@ -379,7 +379,7 @@
   }
 
   html:has(.mobile-actions) body {
-    padding-bottom: calc(12rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(8.8rem + env(safe-area-inset-bottom));
   }
 
   .compare-bar {
@@ -387,7 +387,7 @@
   }
 
   html:has(.mobile-actions) .compare-bar {
-    bottom: calc(12.4rem + env(safe-area-inset-bottom));
+    bottom: calc(8.6rem + env(safe-area-inset-bottom));
   }
 
   .mobile-actions {
@@ -403,10 +403,6 @@
     border-radius: 14px;
     background: var(--white);
     box-shadow: 0 8px 24px rgba(17, 17, 17, 0.12);
-  }
-
-  .mobile-actions__tour {
-    grid-column: 1 / -1;
   }
 
   .mobile-actions .site-cta {

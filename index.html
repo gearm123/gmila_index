@@ -65,6 +65,15 @@
     </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script src="https://bot-system-n13c.onrender.com/widget.js" data-key="wk_rFbuLqz9ybq3xuSPKLblLQU_" async></script>
+    <!-- Chat widget. On phones it opens from a side tab, so it cannot cover the bottom menu or the call bar. -->
+    <script>
+      (function () {
+        var chat = document.createElement('script');
+        chat.src = 'https://bot-system-n13c.onrender.com/widget.js';
+        chat.setAttribute('data-key', 'wk_rFbuLqz9ybq3xuSPKLblLQU_');
+        if (window.matchMedia('(max-width: 820px)').matches) chat.setAttribute('data-mode', 'panel');
+        document.body.appendChild(chat);
+      })();
+    </script>
   </body>
 </html>

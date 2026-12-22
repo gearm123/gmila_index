@@ -7,3 +7,8 @@ export function videoEmbed(url: string): PlayableVideo | null {
   if (/\.(mp4|webm)(?:$|\?)/i.test(url)) return { kind: 'file', src: url }
   return null
 }
+
+/** The drawn stand-ins the data uses when a center has no photo. */
+export function isPlaceholder(src: string | undefined): boolean {
+  return !src || src.startsWith('/images/place-')
+}

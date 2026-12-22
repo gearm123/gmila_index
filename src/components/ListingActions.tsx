@@ -6,7 +6,7 @@ import { trackConversion } from '../lib/conversions.ts'
 type ListingActionsProps = {
   entry: CompareEntry
   /** A path on this site, or a #hash on this page. */
-  contactTo: string
+  contactTo?: string
 }
 
 export default function ListingActions({ entry, contactTo }: ListingActionsProps) {
@@ -19,7 +19,7 @@ export default function ListingActions({ entry, contactTo }: ListingActionsProps
 
   return (
     <>
-      {contactTo.startsWith('/') ? (
+      {contactTo === undefined ? null : contactTo.startsWith('/') ? (
         <Link className={contactClass} to={contactTo} onClick={onContact}>
           {t.card.contactGmila}
         </Link>

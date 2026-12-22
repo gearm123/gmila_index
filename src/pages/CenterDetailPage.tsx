@@ -20,11 +20,15 @@ import SafeImage from '../components/SafeImage.tsx'
 import Seo from '../components/Seo.tsx'
 import { centerCompareEntry } from '../lib/compareEntry.ts'
 import { trackConversion } from '../lib/conversions.ts'
+import { whatsappUrl } from '../config/whatsapp.ts'
+import { pushLeadEvent } from '../lib/leadEvents.ts'
+import { isPlaceholder } from '../lib/media.ts'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import {
   getCenterByPath,
   googleDirectionsUrl,
   googlePlaceUrl,
+  programGroup,
 } from '../lib/centers.ts'
 import { centerCountryId, countryName } from '../lib/places.ts'
 import { cityRegion } from '../lib/regions.ts'
@@ -86,15 +90,30 @@ function CenterProfile({ center }: { center: Center }) {
   const message = `${t.whatsappText} ${name}`
   // The build empties phone-only text, which leaves some branches with nothing to show.
   const branches = center.branches.filter((branch) => branch.name[lang] && !/רכזת|מזכירות|coordinator|^Office$/.test(branch.name[lang]))
-  const facts = [
+  const type = t.program[programGroup(center)].title
+  const hasPhoto = !isPlaceholder(center.images[0])
+  const alt = lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`
+  const keyFacts = [
     [t.detail.address, center.address[lang]],
-    [t.detail.hours, center.hours[lang]],
-    [t.detail.languages, center.languages[lang]],
-    [t.detail.ages, center.ages[lang]],
-    [t.detail.supervision, center.supervision[lang]],
     [t.detail.care, center.care.map((item) => t.care[item]).join(', ')],
     [t.detail.focus, center.focus.map((item) => t.focus[item]).join(', ')],
+    [t.detail.ages, center.ages[lang]],
   ]
+  const facts = [
+    [t.detail.hours, center.hours[lang]],
+    [t.detail.languages, center.languages[lang]],
+    [t.detail.supervision, center.supervision[lang]],
+  ]
+  const factList = (rows: string[][], className: string) => (
+    <dl className={className}>
+      {rows.filter(([, value]) => value).map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
 
   function step(delta: number) {
     setPhoto((current) => (current + delta + center.images.length) % center.images.length)
@@ -107,11 +126,36 @@ function CenterProfile({ center }: { center: Center }) {
         description={centerDescription(name, center.city[lang], center.summary[lang], lang, center.googleRating != null)}
         path={path}
         index={centerIsFilled(center)}
-        image={center.images[0]}
+        image={hasPhoto ? center.images[0] : undefined}
         jsonLd={[centerProviderJsonLd(center, lang, path), breadcrumbJsonLd(crumbs, lang), ...(center.faq?.length ? [centerFaqJsonLd(center.faq, lang)] : [])]}
       />
       <Breadcrumbs items={crumbs} />
-      <header className="page-intro">
+      <div className="detail__top">
+      <div className="detail__gallery">
+        <button type="button" className="frame detail__photo" onClick={() => setLightbox(true)} disabled={!hasPhoto}>
+          <SafeImage src={center.images[photo]} alt={alt} label={type} priority />
+        </button>
+        {center.images.length > 1 ? (
+        <div className="detail__thumbs" aria-label={t.detail.gallery}>
+          {center.images.slice(0, showAll ? undefined : 12).map((image, index) => (
+            <button
+              key={`${image}-${index}`}
+              type="button"
+              className={index === photo ? 'is-selected' : undefined}
+              onClick={() => setPhoto(index)}
+            >
+              <SafeImage src={image} alt={alt} label={type} />
+            </button>
+          ))}
+          {center.images.length > 12 && !showAll ? (
+            <button type="button" onClick={() => setShowAll(true)}>
+              {lang === 'he' ? 'הצג עוד תמונות' : 'Show more photos'}
+            </button>
+          ) : null}
+        </div>
+        ) : null}
+      </div>
+      <header className="detail__summary">
         <p className="kicker">
           {center.city[lang]} · {countryName(centerCountryId(center), lang)} · {center.region[lang]}
         </p>
@@ -132,33 +176,29 @@ function CenterProfile({ center }: { center: Center }) {
           />
         ) : null}
         {center.sample ? <p className="inquiry__note">{t.detail.sampleNote}</p> : null}
+        {factList(keyFacts, 'facts facts--key')}
       </header>
 
-      <div className="detail__gallery">
-        <button type="button" className="frame detail__photo" onClick={() => setLightbox(true)}>
-          <SafeImage src={center.images[photo]} alt={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`} priority />
-        </button>
-        <div className="detail__thumbs" aria-label={t.detail.gallery}>
-          {center.images.slice(0, showAll ? undefined : 12).map((image, index) => (
-            <button
-              key={`${image}-${index}`}
-              type="button"
-              className={index === photo ? 'is-selected' : undefined}
-              onClick={() => setPhoto(index)}
-            >
-              <SafeImage src={image} alt={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`} />
-            </button>
-          ))}
-          {center.images.length > 12 && !showAll ? (
-            <button type="button" onClick={() => setShowAll(true)}>
-              {lang === 'he' ? 'הצג עוד תמונות' : 'Show more photos'}
-            </button>
-          ) : null}
+      <aside className="detail__contact" id="inquiry">
+        <span id="tour" />
+        <section className="inquiry">
+          <h2>{t.form.centerTitle}</h2>
+          <LeadForm tourOption subject={{ id: center.id, name }} defaultMessage={message} onSent={() => trackConversion('contact', listing, 'submit')} />
+        </section>
+        <div className="detail__actions">
+          <ListingActions entry={centerCompareEntry(center)} />
+          <a className="site-cta" {...referral('maps', googlePlaceUrl(center), listing)} target="_blank" rel="noreferrer">
+            {t.detail.google}
+          </a>
+          <a className="site-cta" {...referral('maps', googleDirectionsUrl(center), listing)} target="_blank" rel="noreferrer">
+            {t.detail.directions}
+          </a>
         </div>
+      </aside>
       </div>
       {center.video ? <OfficialVideo url={center.video} caption={t.detail.video} /> : null}
 
-      <div className="detail__grid">
+      <div className="detail__body">
         <div>
           <h2>{t.detail.about}</h2>
           <p className="lede">{center.summary[lang]}</p>
@@ -184,14 +224,7 @@ function CenterProfile({ center }: { center: Center }) {
           ) : null}
           <ReviewList center={center} />
           <ProviderArticleSection kind="center" id={center.id} />
-          <dl className="facts">
-            {facts.filter(([, value]) => value).map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          {factList(facts, 'facts')}
           <p className="source-note">
             {t.detail.source}:{' '}
             {center.source[lang]}
@@ -209,28 +242,6 @@ function CenterProfile({ center }: { center: Center }) {
             </nav>
           ) : null}
         </div>
-        <aside className="detail__contact">
-          <div className="detail__actions">
-            <ListingActions entry={centerCompareEntry(center)} contactTo="#inquiry" />
-            <a className="site-cta" href="#tour">
-              {t.card.bookTour}
-            </a>
-            <a className="site-cta" {...referral('maps', googlePlaceUrl(center), listing)} target="_blank" rel="noreferrer">
-              {t.detail.google}
-            </a>
-            <a className="site-cta" {...referral('maps', googleDirectionsUrl(center), listing)} target="_blank" rel="noreferrer">
-              {t.detail.directions}
-            </a>
-          </div>
-          <section className="inquiry" id="inquiry">
-            <h2>{t.form.centerTitle}</h2>
-            <LeadForm subject={{ id: center.id, name }} defaultMessage={message} onSent={() => trackConversion('contact', listing, 'submit')} />
-          </section>
-          <section className="inquiry" id="tour">
-            <h2>{t.form.tourTitle}</h2>
-            <LeadForm service="tour" subject={{ id: center.id, name }} />
-          </section>
-        </aside>
       </div>
 
       <CentersMap
@@ -263,12 +274,17 @@ function CenterProfile({ center }: { center: Center }) {
       ) : null}
 
       <div className="mobile-actions">
-        <ListingActions entry={centerCompareEntry(center)} contactTo="#inquiry" />
-        <a className="site-cta" href="#tour">
-          {t.card.bookTour}
+        <a className="site-cta site-cta--solid" href="#inquiry">
+          {lang === 'he' ? 'חזרו אליי' : 'Call me back'}
         </a>
-        <a className="site-cta" {...referral('maps', googleDirectionsUrl(center), listing)} target="_blank" rel="noreferrer">
-          {t.detail.directions}
+        <a
+          className="site-cta"
+          href={whatsappUrl(lang, name)}
+          target="_blank"
+          rel="noopener"
+          onClick={() => pushLeadEvent('whatsapp_click', name)}
+        >
+          {lang === 'he' ? 'וואטסאפ' : 'WhatsApp'}
         </a>
       </div>
 
@@ -280,7 +296,7 @@ function CenterProfile({ center }: { center: Center }) {
           <button type="button" className="lightbox__nav lightbox__nav--prev" onClick={() => step(-1)} aria-label="previous">
             ‹
           </button>
-          <SafeImage src={center.images[photo]} alt={lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`} />
+          <SafeImage src={center.images[photo]} alt={alt} />
           <button type="button" className="lightbox__nav lightbox__nav--next" onClick={() => step(1)} aria-label="next">
             ›
           </button>

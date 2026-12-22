@@ -1,4 +1,4 @@
-import { lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { localePath } from '../lib/locale.ts'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
@@ -37,6 +37,7 @@ import { centerPath } from '../lib/paths.ts'
 import { isTopRated, rankCenters } from '../lib/ranking.ts'
 import { directoryPromoted } from '../lib/promotion.ts'
 import { PROGRAM_GROUPS } from '../types/center.ts'
+import { countedCenters } from '../lib/stats.ts'
 import { isAreaId } from '../lib/places.ts'
 import { useViewport } from '../lib/viewport.ts'
 const MissingPage = lazy(() => import('./MissingPage.tsx'))
@@ -57,7 +58,6 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
   const [hoverId, setHoverId] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const isNarrow = useViewport() === 'mobile'
-  const pendingMapScroll = useRef(false)
   const [filters, setFilters] = useState({
     areaId: '',
     countryId: '',
@@ -69,7 +69,7 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
     religious: '',
     minRating: '',
     sort: 'rating',
-    view: (mode === 'map' ? 'map' : 'split') as ViewMode,
+    view: (mode === 'map' ? 'map' : 'list') as ViewMode,
   })
   // The prerendered file has no query, so the address is read only after the first render.
   useEffect(() => {
@@ -153,12 +153,6 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
     return () => window.cancelAnimationFrame(frame)
   }, [view])
 
-  useEffect(() => {
-    if (!pendingMapScroll.current || view === 'list') return
-    pendingMapScroll.current = false
-    document.getElementById('directory-map')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-  }, [selectedId, view])
-
   const areaScope = useMemo(() => centersInScope(areaId, ''), [areaId])
   const scope = useMemo(() => centersInScope(areaId, countryId), [areaId, countryId])
   const narrowed = Boolean(q || areaId || countryId || cityId || care || kind || focus || funded || religious || minRating || sort !== 'rating')
@@ -232,12 +226,6 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
     writeAddress(filters, value)
   }
 
-  function showOnMap(id: string) {
-    setSelectedId(id)
-    pendingMapScroll.current = true
-    if (isNarrow) setFilter('view', 'map')
-  }
-
   return (
     <div className="catalog">
       <Seo
@@ -306,12 +294,20 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
             religious: '',
             minRating: '',
             sort: 'rating',
-            view: (mode === 'map' ? 'map' : 'split') as ViewMode,
+            view: (mode === 'map' ? 'map' : 'list') as ViewMode,
           }
           setFilters(cleared)
           writeAddress(cleared, '')
         }}
       />
+
+      {mode === 'catalog' && !narrowed ? (
+        <p className="source-note">
+          {lang === 'he'
+            ? `${centers.length} כרטיסים במדריך. בעמוד הנתונים נספרים ${countedCenters().length} מהם: מסגרות עם תיאור כתוב, בלי כרטיסי הנהלה.`
+            : `${centers.length} cards in the directory. The data page counts ${countedCenters().length} of them: frameworks with a written description, without management office cards.`}
+        </p>
+      ) : null}
 
       {mapped.length === 0 ? (
         <div className="empty">
@@ -331,7 +327,6 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
               promoted
               selected={selectedId === center.id}
               onHover={setHoverId}
-              onShowOnMap={showOnMap}
             />
           ))}
           {leading.map((center) => (
@@ -341,7 +336,6 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
               center={center}
               selected={selectedId === center.id}
               onHover={setHoverId}
-              onShowOnMap={showOnMap}
             />
           ))}
           {PROGRAM_GROUPS.filter((group) => !kind || group === kind).map((group) => {
@@ -363,7 +357,6 @@ export default function CentersPage({ mode = 'catalog' }: { mode?: 'catalog' | '
                     center={center}
                     selected={selectedId === center.id}
                     onHover={setHoverId}
-                    onShowOnMap={showOnMap}
                   />
                 ))}
               </section>

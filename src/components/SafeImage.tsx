@@ -1,28 +1,39 @@
 import { useEffect, useState } from 'react'
 import { optimizedImages } from '../lib/optimizedImages.ts'
 
-const FALLBACK = '/images/place-a.svg'
+import { isPlaceholder } from '../lib/media.ts'
 
 type SafeImageProps = {
   src: string
   alt: string
   priority?: boolean
+  /** Center type, shown on the branded design that stands in for a missing photo. */
+  label?: string
 }
 
-export default function SafeImage({ src, alt, priority = false }: SafeImageProps) {
-  const [current, setCurrent] = useState(src)
+export default function SafeImage({ src, alt, priority = false, label }: SafeImageProps) {
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    setCurrent(src)
+    setFailed(false)
   }, [src])
 
-  const optimized = current === src ? optimizedImages[src] : undefined
+  if (failed || isPlaceholder(src)) {
+    return (
+      <span className="photo-placeholder" role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}>
+        <span className="photo-placeholder__brand" dir="ltr">
+          Gmi<b>la</b>
+        </span>
+        {label ? <span>{label}</span> : null}
+      </span>
+    )
+  }
+
+  const optimized = optimizedImages[src]
   const loading = priority ? 'eager' : 'lazy'
   const fetchPriority = priority ? 'high' : 'low'
 
-  function onError() {
-    if (current !== FALLBACK) setCurrent(FALLBACK)
-  }
+  const onError = () => setFailed(true)
 
   if (optimized) {
     return (
@@ -45,7 +56,7 @@ export default function SafeImage({ src, alt, priority = false }: SafeImageProps
 
   return (
     <img
-      src={current}
+      src={src}
       alt={alt}
       width={1200}
       height={750}

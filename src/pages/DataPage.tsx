@@ -2,6 +2,7 @@ import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import Link from '../components/LocaleLink.tsx'
 import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
+import { centers } from '../data/centers.ts'
 import { localePath } from '../lib/locale.ts'
 import { DATA_CSV_PATH, countedCenters, statTables, type StatTable } from '../lib/stats.ts'
 import { breadcrumbJsonLd } from '../seo/breadcrumbs.ts'
@@ -70,7 +71,7 @@ export default function DataPage() {
       <article className="prose">
         <Breadcrumbs items={crumbs} />
         <h1>{h1}</h1>
-        <p>{he ? `סך הכול ${total} מסגרות גמילה בישראל במדריך GMILA, נכון לחודש ${month}.` : `${total} rehab frameworks in Israel are listed on GMILA, as of ${month}.`}</p>
+        <p>{he ? `${total} מסגרות גמילה בישראל עם תיאור כתוב נספרות בעמוד הזה, מתוך ${centers.length} כרטיסים במדריך, נכון לחודש ${month}.` : `This page counts ${total} rehab frameworks in Israel that have a written description, out of ${centers.length} cards in the directory, as of ${month}.`}</p>
         <h2>{he ? 'ממצאים מרכזיים' : 'Key findings'}</h2>
         <ul>
           {findings.filter((finding) => isShown(finding.id)).map((finding) => (

@@ -3,6 +3,7 @@ import L from 'leaflet'
 import { useEffect, useRef } from 'react'
 import Link from './LocaleLink.tsx'
 import ListingActions from './ListingActions.tsx'
+import { programGroup } from '../lib/centers.ts'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { centerCompareEntry } from '../lib/compareEntry.ts'
 import { googleAreaUrl, googleMapsApiKey } from '../lib/centers.ts'
@@ -238,7 +239,7 @@ export default function CentersMap({
         )}
         {selected ? (
           <article className="centers-map__card">
-            <SafeImage src={selected.images[0]} alt="" />
+            <SafeImage src={selected.images[0]} alt="" label={t.program[programGroup(selected)].title} />
             <div>
               <p className="kicker">{selected.city[lang]}</p>
               <p className="centers-map__name">

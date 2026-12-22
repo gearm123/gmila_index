@@ -22,7 +22,7 @@ export const categoryCopy: Record<'alcohol' | 'dual' | 'women' | 'religious' | '
     },
     intro: [
       {
-        he: 'העמוד מציג מסגרות בישראל שהכרטיס שלהן מציין אלכוהול. תמצאו כאן מרכז גמילה, מכון גמילה או מוסד גמילה: השמות משתנים, ולכן כדאי לבדוק בכל כרטיס מהו סוג המסגרת בפועל. אשפוזית גמילה מאלכוהול היא מסגרת עם לינה לשלב הגמילה הגופנית, בליווי צוות רפואי, לתקופה של מספר שבועות. אחריה, או במקומה, יש קהילות טיפוליות לשהות ארוכה יותר, מרכזי יום ומרפאות שאליהן מגיעים מהבית. ההתאמה בין אדם למסגרת נקבעת בהערכה מקצועית, ולא לפי רשימה באינטרנט.',
+        he: 'מסגרות בישראל שהכרטיס שלהן מציין אלכוהול. תמצאו כאן מרכז גמילה, מכון גמילה או מוסד גמילה: השמות משתנים, ולכן כדאי לבדוק בכל כרטיס מהו סוג המסגרת בפועל. אשפוזית גמילה מאלכוהול היא מסגרת עם לינה לשלב הגמילה הגופנית, בליווי צוות רפואי, לתקופה של מספר שבועות. אחריה, או במקומה, יש קהילות טיפוליות לשהות ארוכה יותר, מרכזי יום ומרפאות שאליהן מגיעים מהבית. ההתאמה בין אדם למסגרת נקבעת בהערכה מקצועית, ולא לפי רשימה באינטרנט.',
         en: 'This page lists programs in Israel whose card mentions alcohol. Names vary, from rehab center to institute, so check the actual setting on each card. An alcohol detox ward is a residential setting for the physical withdrawal stage, with medical staff, usually for several weeks. After it, or instead of it, there are therapeutic communities for longer stays, day centers, and clinics attended from home. Which setting fits a person is decided in a professional assessment, not from an online list.',
       },
       {
@@ -49,7 +49,7 @@ export const categoryCopy: Record<'alcohol' | 'dual' | 'women' | 'religious' | '
     },
     intro: [
       {
-        he: 'תחלואה כפולה היא מצב שבו יש לאדם התמכרות, למשל לאלכוהול או לסמים, ובמקביל גם קושי או הפרעה בבריאות הנפש, כמו דיכאון, חרדה, פוסט טראומה או הפרעה אחרת. כל אחד מהשניים יכול להשפיע על השני, ולכן יש מסגרות שמתייחסות לשניהם יחד. האבחון נעשה על ידי איש מקצוע מוסמך, ולא על פי תיאור כללי. העמוד מציג מסגרות בישראל שהכרטיס שלהן מציין תחלואה כפולה.',
+        he: 'תחלואה כפולה היא מצב שבו יש לאדם התמכרות, למשל לאלכוהול או לסמים, ובמקביל גם קושי או הפרעה בבריאות הנפש, כמו דיכאון, חרדה, פוסט טראומה או הפרעה אחרת. כל אחד מהשניים יכול להשפיע על השני, ולכן יש מסגרות שמתייחסות לשניהם יחד. האבחון נעשה על ידי איש מקצוע מוסמך, ולא על פי תיאור כללי. מסגרות בישראל שהכרטיס שלהן מציין תחלואה כפולה.',
         en: 'Dual diagnosis means a person has an addiction, for example to alcohol or drugs, together with a mental health condition such as depression, anxiety, post-trauma or another disorder. Each can affect the other, so some settings address both together. Diagnosis is made by a qualified professional, not from a general description. This page lists programs in Israel whose card mentions dual diagnosis.',
       },
       {
@@ -72,7 +72,7 @@ export const categoryCopy: Record<'alcohol' | 'dual' | 'women' | 'religious' | '
     },
     intro: [
       {
-        he: 'העמוד מציג מסגרות בישראל שהכרטיס שלהן מציין נשים. חלקן מיועדות לנשים בלבד וחלקן מעורבות עם מחלקה, קבוצה או מסלול לנשים, ולכן כדאי לברר זאת מראש. קהילה טיפולית לנשים היא מסגרת עם לינה לתקופה של מספר חודשים, שבה החיים המשותפים, הקבוצות והשיחות הם חלק מהתוכנית. לצדה יש אשפוזית לשלב הגמילה הגופנית, מרכזי יום, מרפאות והוסטלים. לגבי נערות, גיל הקבלה משתנה בין המקומות ויש לאשר אותו ישירות, ולעיתים נדרשת הסכמת הורים או הפניה של גורם רווחה.',
+        he: 'מסגרות בישראל שהכרטיס שלהן מציין נשים. חלקן מיועדות לנשים בלבד וחלקן מעורבות עם מחלקה, קבוצה או מסלול לנשים, ולכן כדאי לברר זאת מראש. קהילה טיפולית לנשים היא מסגרת עם לינה לתקופה של מספר חודשים, שבה החיים המשותפים, הקבוצות והשיחות הם חלק מהתוכנית. לצדה יש אשפוזית לשלב הגמילה הגופנית, מרכזי יום, מרפאות והוסטלים. לגבי נערות, גיל הקבלה משתנה בין המקומות ויש לאשר אותו ישירות, ולעיתים נדרשת הסכמת הורים או הפניה של גורם רווחה.',
         en: 'This page lists programs in Israel whose card mentions women. Some are for women only and some are mixed with a women’s unit, group or track, so check in advance. A women’s therapeutic community is a residential setting lasting several months, where shared living, groups and conversations are part of the program. There are also detox wards for the physical withdrawal stage, day centers, clinics and hostels. For girls, the admission age differs between places and should be confirmed directly; parental consent or a welfare referral may be needed.',
       },
       {
@@ -95,7 +95,7 @@ export const categoryCopy: Record<'alcohol' | 'dual' | 'women' | 'religious' | '
     },
     intro: [
       {
-        he: 'העמוד מציג מסגרות בישראל שהכרטיס שלהן מציין ציבור דתי או חרדי. ההתאמה הדתית שונה ממקום למקום: כשרות, שמירת שבת, זמני תפילה ולימוד, הפרדה בין גברים לנשים, צוות שמכיר את אורח החיים, ולעיתים ליווי רבני. מסגרת אחת יכולה להיות כולה לציבור דתי, ואחרת להציע רק מסלול או קבוצה. לכן כדאי לשאול בדיוק מה כלול. תהליך ההחלמה, או ההבראה כפי שיש המכנים אותו, יכול לכלול אשפוזית, קהילה טיפולית, מרכז יום, מרפאה או הוסטל.',
+        he: 'מסגרות בישראל שהכרטיס שלהן מציין ציבור דתי או חרדי. ההתאמה הדתית שונה ממקום למקום: כשרות, שמירת שבת, זמני תפילה ולימוד, הפרדה בין גברים לנשים, צוות שמכיר את אורח החיים, ולעיתים ליווי רבני. מסגרת אחת יכולה להיות כולה לציבור דתי, ואחרת להציע רק מסלול או קבוצה. לכן כדאי לשאול בדיוק מה כלול. תהליך ההחלמה, או ההבראה כפי שיש המכנים אותו, יכול לכלול אשפוזית, קהילה טיפולית, מרכז יום, מרפאה או הוסטל.',
         en: 'This page lists programs in Israel whose card mentions a religious or Haredi setting. Religious adaptation differs between places: kashrut, Shabbat observance, times for prayer and study, separation of men and women, staff who know the way of life, and sometimes rabbinic guidance. One program may be entirely for a religious public while another offers only a track or group, so ask exactly what is included. Recovery can involve a detox ward, a therapeutic community, a day center, a clinic or a hostel.',
       },
       {
@@ -118,7 +118,7 @@ export const categoryCopy: Record<'alcohol' | 'dual' | 'women' | 'religious' | '
     },
     intro: [
       {
-        he: 'העמוד מציג מסגרות בישראל שיש בהן שהות במקום ושהכרטיס שלהן אינו מסומן במימון ציבורי. בין המסגרות אפשר למצוא אשפוזית פרטית לשלב הגמילה הגופנית, בתי איזון וקהילות לשהות ארוכה יותר. כל מרכז גמילה, מכון גמילה או מוסד גמילה מתאר את עצמו אחרת, ולכן כדאי להשוות פרטים ולא כינויים.',
+        he: 'מסגרות בישראל שיש בהן שהות במקום ושהכרטיס שלהן אינו מסומן במימון ציבורי. בין המסגרות אפשר למצוא אשפוזית פרטית לשלב הגמילה הגופנית, בתי איזון וקהילות לשהות ארוכה יותר. כל מרכז גמילה, מכון גמילה או מוסד גמילה מתאר את עצמו אחרת, ולכן כדאי להשוות פרטים ולא כינויים.',
         en: 'This page lists programs in Israel with a residential stay whose card is not marked as publicly funded. Among them are private detox settings for the physical withdrawal stage and homes or communities for longer stays. Each rehab center or institute describes itself differently, so compare details rather than labels.',
       },
       {

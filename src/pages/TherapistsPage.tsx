@@ -8,7 +8,6 @@ import { breadcrumbJsonLd, pagedCrumbs } from '../seo/breadcrumbs.ts'
 import { providerItemList, providerPageUrl } from '../seo/provider.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
 import { localePath } from '../lib/locale.ts'
-import ListingActions from '../components/ListingActions.tsx'
 import SafeImage from '../components/SafeImage.tsx'
 import InitialsAvatar from '../components/InitialsAvatar.tsx'
 import ListingPages from '../components/ListingPages.tsx'
@@ -16,7 +15,6 @@ import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { therapists } from '../data/therapists.ts'
 import { topicPath, topicsInGroup } from '../seo/topics.ts'
-import { therapistCompareEntry } from '../lib/compareEntry.ts'
 import { listingPagePath, pageCount, pagedText, pagedTitle, parseListingPage, slicePage } from '../lib/pagination.ts'
 import { therapistPath } from '../lib/paths.ts'
 const MissingPage = lazy(() => import('./MissingPage.tsx'))
@@ -107,37 +105,29 @@ export default function TherapistsPage() {
         prev={t.pager.prev}
         next={t.pager.next}
       />
-      <div className="feature-list">
+      <div className="feature-list therapist-grid">
         {visible.map((person) => (
-          <article key={person.id} className="center-card">
-            {person.image ? (
-              <Link to={therapistPath(person.slug)} className="center-card__media">
-                <span className="frame">
-                  <SafeImage src={person.image} alt={person.name[lang]} />
-                </span>
-              </Link>
-            ) : null}
-            <div className="center-card__body">
-              {!person.image && person.initialsAvatar ? <InitialsAvatar name={person.name[lang]} /> : null}
-              {isPromoted(person) ? <PromotedLabel /> : null}
-              <p className="kicker">{person.city[lang]}</p>
-              <h2>
-                <Link to={therapistPath(person.slug)}>{person.name[lang]}</Link>
-              </h2>
-              <p className="center-card__summary">{person.credential[lang]}</p>
-              {person.summary[lang] ? <p>{person.summary[lang]}</p> : null}
-              {person.pricing?.[lang] ? <p className="center-card__quote">{person.pricing[lang]}</p> : null}
-              {person.focus[lang] ? <p className="center-card__rating-note">{person.focus[lang]}</p> : null}
-              <div className="center-card__actions">
-                <ListingActions
-                  entry={therapistCompareEntry(person)}
-                  contactTo={`${therapistPath(person.slug)}#inquiry`}
-                />
-                <Link className="site-cta" to={therapistPath(person.slug)}>
-                  {t.card.details}
-                </Link>
+          <article key={person.id} className="center-card card-compact">
+            <Link to={therapistPath(person.slug)} className="card-compact__link">
+              <span className="center-card__media">
+                {person.image ? (
+                  <span className="frame">
+                    <SafeImage src={person.image} alt={person.name[lang]} />
+                  </span>
+                ) : (
+                  <span className="frame therapist-grid__initials">
+                    <InitialsAvatar name={person.name[lang]} />
+                  </span>
+                )}
+              </span>
+              <div className="card-compact__body">
+                {isPromoted(person) ? <PromotedLabel /> : null}
+                <p className="kicker">{person.city[lang]}</p>
+                <h2>{person.name[lang]}</h2>
+                <p className="card-compact__summary">{person.summary[lang] || person.credential[lang]}</p>
+                <span className="site-cta site-cta--solid">{lang === 'he' ? 'לפרטים ותיאום' : 'Details and booking'}</span>
               </div>
-            </div>
+            </Link>
           </article>
         ))}
       </div>

@@ -344,8 +344,8 @@ const questions: Topic[] = [
         heading: { he: 'אשפוזית', en: 'A detox ward' },
         paragraphs: [
           {
-            he: 'אשפוזית גמילה רפואית במאגר משרד הבריאות מוצגת כאן כגמילה קצרה. עמוד התחלואה הכפולה של המשרד מתאר גמילה גופנית של עשרה ימים עד שלושה שבועות במחלקות שמופיעות אצלו. עמוד האשפוזיות של המשרד כותב עד שלושה שבועות למבוגרים ועד שלושה חודשים לנוער.',
-            en: 'A medical detox ward from the Health Ministry register is shown here as short detox. The ministry’s dual-diagnosis page describes physical detox of ten days to three weeks in the wards it lists. The ministry’s detox-ward page says up to three weeks for adults and up to three months for youth.',
+            he: 'אשפוזית גמילה רפואית במאגר משרד הבריאות מוצגת כאן כגמילה קצרה. לפי משרד הבריאות, גמילה גופנית במחלקות לתחלואה כפולה נמשכת עשרה ימים עד שלושה שבועות. באשפוזיות היא נמשכת עד שלושה שבועות למבוגרים ועד שלושה חודשים לנוער.',
+            en: 'A medical detox ward from the Health Ministry register is shown here as short detox. According to the Ministry of Health, physical detox in dual-diagnosis wards lasts ten days to three weeks. In detox wards it lasts up to three weeks for adults and up to three months for youth.',
           },
         ],
         sources: [DUAL_PAGE, WARD_PAGE],
@@ -354,8 +354,8 @@ const questions: Topic[] = [
         heading: { he: 'קהילה של כמה חודשים', en: 'A community of several months' },
         paragraphs: [
           {
-            he: 'קהילה או פנימייה של כמה חודשים היא מסלול אחר. משך מדויק נכתב בכרטיס רק אם פורסם. עמוד השיקום של המשרד מתאר קהילה טיפולית כמגורים עם סדר יום, למספר חודשים ועד שנה ויותר.',
-            en: 'A community or residential program of several months is a different path. An exact length is written on the card only when it was published. The ministry’s after-detox page describes a therapeutic community as a residential stay with a set daily routine, from several months to a year or more.',
+            he: 'קהילה או פנימייה של כמה חודשים היא מסלול אחר. משך מדויק נכתב בכרטיס רק אם פורסם. לפי משרד הבריאות, קהילה טיפולית היא מגורים עם סדר יום, למספר חודשים ועד שנה ויותר.',
+            en: 'A community or residential program of several months is a different path. An exact length is written on the card only when it was published. According to the Ministry of Health, a therapeutic community is a residential stay with a set daily routine, from several months to a year or more.',
           },
         ],
         sources: [AFTER_PAGE],
@@ -390,8 +390,8 @@ const questions: Topic[] = [
     },
     intro: [
       {
-        he: 'גמילה גופנית היא השלב הראשון שעמוד משרד הבריאות מתאר, לא שהייה של כמה חודשים. כרטיס נכנס לרשימת הגמילה הקצרה רק כשהכרטיס עצמו הוא אשפוזית או קליטת חירום.',
-        en: 'Physical detox is the first stage the Ministry of Health page describes, not a stay of several months. A card joins the short-detox list only when that card itself is a detox ward or an emergency admission.',
+        he: 'לפי משרד הבריאות, גמילה גופנית היא השלב הראשון, לא שהייה של כמה חודשים. כרטיס נכנס לרשימת הגמילה הקצרה רק כשהכרטיס עצמו הוא אשפוזית או קליטת חירום.',
+        en: 'According to the Ministry of Health, physical detox is the first stage, not a stay of several months. A card joins the short-detox list only when that card itself is a detox ward or an emergency admission.',
       },
     ],
     sections: [
@@ -399,8 +399,8 @@ const questions: Topic[] = [
         heading: { he: 'מה קורה באשפוזית', en: 'What happens on a ward' },
         paragraphs: [
           {
-            he: 'עמוד האשפוזיות מתאר יחידה עם לינה לגמילה גופנית מסמים או מחומרים פסיכו־אקטיביים אחרים, תחת פיקוח רפואי. הוא מונה רופא נרקולוג, צוות אחיות, מדריכים נקיים, עובדים סוציאליים ומטפלים משלימים. הניסוח הזה הוא של העמוד, לא תיאור של כל כרטיס במדריך.',
-            en: 'The detox-ward page describes an overnight unit for physical detox from drugs or other psychoactive substances, under medical supervision. It names a narcologist, a nursing team, guides in recovery, social workers, and complementary therapists. That wording is the page’s, not a description of every card in this directory.',
+            he: 'אשפוזית היא יחידה עם לינה לגמילה גופנית מסמים או מחומרים פסיכו־אקטיביים אחרים, תחת פיקוח רפואי. הוא מונה רופא נרקולוג, צוות אחיות, מדריכים נקיים, עובדים סוציאליים ומטפלים משלימים. הניסוח הזה הוא של העמוד, לא תיאור של כל כרטיס במדריך.',
+            en: 'A detox ward is an overnight unit for physical detox from drugs or other psychoactive substances, under medical supervision. It names a narcologist, a nursing team, guides in recovery, social workers, and complementary therapists. That wording is the page’s, not a description of every card in this directory.',
           },
         ],
         sources: [WARD_PAGE],
@@ -409,8 +409,8 @@ const questions: Topic[] = [
         heading: { he: 'כמה זמן זה נמשך', en: 'How long it lasts' },
         paragraphs: [
           {
-            he: 'אותו עמוד כותב שהמשך משתנה לפי הגיל: עד שלושה שבועות למבוגרים, ועד שלושה חודשים לנוער ולצעירים. משך של מסגרת מסוימת נכתב בכרטיס רק אם המקור שלה פרסם אותו.',
-            en: 'The same page says the length changes by age: up to three weeks for adults, and up to three months for youth and young people. A specific program’s length is written on the card only when its source published one.',
+            he: 'המשך משתנה לפי הגיל: עד שלושה שבועות למבוגרים, ועד שלושה חודשים לנוער ולצעירים. משך של מסגרת מסוימת נכתב בכרטיס רק אם המקור שלה פרסם אותו.',
+            en: 'The length changes by age: up to three weeks for adults, and up to three months for youth and young people. A specific program’s length is written on the card only when its source published one.',
           },
         ],
         sources: [WARD_PAGE],
@@ -419,8 +419,8 @@ const questions: Topic[] = [
         heading: { he: 'מתי מטפלים במרפאה', en: 'When care is in a clinic' },
         paragraphs: [
           {
-            he: 'עמוד הגמילה של המשרד כותב שאפשר לקיים גמילה גם במרפאה, במקרים קלים עד בינוניים, כשיש שיתוף פעולה של האדם. התמכרויות התנהגותיות, כמו הימורים, מתוארות שם כטיפול בעיקר במרפאה.',
-            en: 'The ministry’s rehab page says detox can also happen in a clinic, in mild to moderate cases, when the person cooperates. Behavioral addictions, such as gambling, are described there as care that is mainly in a clinic.',
+            he: 'אפשר לקיים גמילה גם במרפאה, במקרים קלים עד בינוניים, כשיש שיתוף פעולה של האדם. התמכרויות התנהגותיות, כמו הימורים, מתוארות שם כטיפול בעיקר במרפאה.',
+            en: 'Detox can also happen in a clinic, in mild to moderate cases, when the person cooperates. Behavioral addictions, such as gambling, are described there as care that is mainly in a clinic.',
           },
         ],
         sources: [REHAB_PAGE],
@@ -429,8 +429,8 @@ const questions: Topic[] = [
         heading: { he: 'מה אחרי השחרור', en: 'What follows discharge' },
         paragraphs: [
           {
-            he: 'עמוד האשפוזיות כותב שגמילה גופנית בלי המשך טיפול אינה מספיקה, ומפנה להמשך בקהילה מיד אחרי השחרור. הרשימות של קהילה, מרכז יום ומרפאה נמצאות בעמודים שלהן.',
-            en: 'The detox-ward page says physical detox without continued care is not enough, and it points to community care straight after discharge. The community, day-program, and clinic lists are on their own pages.',
+            he: 'גמילה גופנית בלי המשך טיפול אינה מספיקה, ולכן יש להמשיך בקהילה מיד אחרי השחרור. הרשימות של קהילה, מרכז יום ומרפאה נמצאות בעמודים שלהן.',
+            en: 'Physical detox without continued care is not enough, so community care should start straight after discharge. The community, day-program, and clinic lists are on their own pages.',
           },
         ],
         sources: [WARD_PAGE],
@@ -491,8 +491,8 @@ const questions: Topic[] = [
         heading: { he: 'אשפוזית ציבורית ופרטית', en: 'A public ward and a private one' },
         paragraphs: [
           {
-            he: 'עמוד האשפוזיות כותב שהטיפול במסגרות הציבוריות ממומן על ידי משרד הבריאות, ללא עלות וללא השתתפות עצמית, וכלול בסל הבריאות. אותו עמוד כותב שהעלות במסגרות פרטיות מגיעה לעשרות אלפי שקלים בחודש. זה משפט של המשרד על מסגרות פרטיות באופן כללי, לא מחיר של מרכז מסוים במדריך.',
-            en: 'The detox-ward page says treatment in the public settings is funded by the Ministry of Health, with no charge and no copay, and is included in the health basket. The same page says the cost in private settings reaches tens of thousands of shekels a month. That is the ministry’s sentence about private settings in general, not the price of a named center in this directory.',
+            he: 'הטיפול במסגרות הציבוריות ממומן על ידי משרד הבריאות, ללא עלות וללא השתתפות עצמית, וכלול בסל הבריאות. העלות במסגרות פרטיות מגיעה לעשרות אלפי שקלים בחודש. זה משפט של המשרד על מסגרות פרטיות באופן כללי, לא מחיר של מרכז מסוים במדריך.',
+            en: 'Treatment in the public settings is funded by the Ministry of Health, with no charge and no copay, and is included in the health basket. The cost in private settings reaches tens of thousands of shekels a month. That is the ministry’s sentence about private settings in general, not the price of a named center in this directory.',
           },
         ],
         sources: [WARD_PAGE],
@@ -501,8 +501,8 @@ const questions: Topic[] = [
         heading: { he: 'קהילה, הוסטל ומרכז יום', en: 'A community, a hostel, and a day center' },
         paragraphs: [
           {
-            he: 'עמוד השיקום כותב שהשתתפות עצמית בקהילה טיפולית נקבעת באופן פרטני על ידי משרד הרווחה, בלי סכום אחד. הוא מציין, נכון לשנת 2025, 50 ש״ח לחודש ביחידה להתמכרויות של הרווחה (עד שנתיים), 50 ש״ח לחודש בהוסטל שאחרי קהילה, ו־50 ש״ח לחודש במרכז יום למבוגרים מעל גיל 18. לבני נוער במרכז יום העמוד כותב שאין השתתפות עצמית.',
-            en: 'The after-detox page says the copay in a therapeutic community is set individually by the Welfare Ministry, with no single amount. As of 2025 it states 50 NIS a month in a welfare addiction unit (up to two years), 50 NIS a month in a hostel after a community, and 50 NIS a month in a day center for adults over 18. For youth in a day center, the page says there is no copay.',
+            he: 'השתתפות עצמית בקהילה טיפולית נקבעת באופן פרטני על ידי משרד הרווחה, בלי סכום אחד. הוא מציין, נכון לשנת 2025, 50 ש״ח לחודש ביחידה להתמכרויות של הרווחה (עד שנתיים), 50 ש״ח לחודש בהוסטל שאחרי קהילה, ו־50 ש״ח לחודש במרכז יום למבוגרים מעל גיל 18. לבני נוער במרכז יום אין השתתפות עצמית.',
+            en: 'The copay in a therapeutic community is set individually by the Welfare Ministry, with no single amount. As of 2025 it states 50 NIS a month in a welfare addiction unit (up to two years), 50 NIS a month in a hostel after a community, and 50 NIS a month in a day center for adults over 18. For youth in a day center there is no copay.',
           },
         ],
         sources: [AFTER_PAGE],
@@ -522,13 +522,13 @@ const questions: Topic[] = [
         'איך לעזור לבן משפחה בהתמכרות בישראל: פנייה לרווחה או לרופא, לפי משרד הבריאות. רשימת המשפחה בעמוד נפרד.',
       ),
       en: metaDescription(
-        'How to help a family member with addiction in Israel: contact welfare or a doctor, as the ministry page says.',
+        'How to help a family member with addiction in Israel: contact welfare or a doctor.',
       ),
     },
     intro: [
       {
-        he: 'העמוד מתאר פנייה ראשונה, לפי מה שמשרד הבריאות מפרסם.',
-        en: 'This page describes a first contact, from what the Ministry of Health publishes.',
+        he: 'כך נראית פנייה ראשונה, לפי משרד הבריאות.',
+        en: 'A first contact, according to the Ministry of Health.',
       },
     ],
     sections: [
@@ -536,8 +536,8 @@ const questions: Topic[] = [
         heading: { he: 'פנייה לרווחה או לרופא', en: 'Contact welfare or a doctor' },
         paragraphs: [
           {
-            he: 'עמוד האשפוזיות כותב שבן משפחה יכול לפנות ליחידה להתמכרויות במחלקת הרווחה המקומית. העובד הסוציאלי מכוון לבדיקות, עוזר במסמכים ומפנה למסגרת. אותו עמוד כותב שאפשר גם לקבל הפניה מרופא בקופת החולים.',
-            en: 'The detox-ward page says a family member can contact the addiction unit in the local welfare department. The social worker directs the tests, helps with the papers, and refers to a program. The same page says a referral can also come from a doctor at the health fund.',
+            he: 'בן משפחה יכול לפנות ליחידה להתמכרויות במחלקת הרווחה המקומית. העובד הסוציאלי מכוון לבדיקות, עוזר במסמכים ומפנה למסגרת. אפשר גם לקבל הפניה מרופא בקופת החולים.',
+            en: 'A family member can contact the addiction unit in the local welfare department. The social worker directs the tests, helps with the papers, and refers to a program. A referral can also come from a doctor at the health fund.',
           },
         ],
         sources: [WARD_PAGE],
@@ -546,8 +546,8 @@ const questions: Topic[] = [
         heading: { he: 'מתי המשפחה נכנסת לתוכנית', en: 'When family joins the plan' },
         paragraphs: [
           {
-            he: 'עמוד הגמילה של המשרד כותב שאם יש משפחה תומכת, רצוי לשלב אותה בתוכנית. זה תיאור של העמוד, לא הוראה לטיפול בבית.',
-            en: 'The ministry’s rehab page says that when there is a supportive family, it is worth including them in the plan. That is the page’s description, not an instruction to treat someone at home.',
+            he: 'אם יש משפחה תומכת, רצוי לשלב אותה בתוכנית. זה תיאור של העמוד, לא הוראה לטיפול בבית.',
+            en: 'When there is a supportive family, it is worth including them in the plan. That is the page’s description, not an instruction to treat someone at home.',
           },
         ],
         sources: [REHAB_PAGE],
@@ -587,11 +587,11 @@ const questions: Topic[] = [
     ],
     sections: [
       {
-        heading: { he: 'מה עמוד המשרד מונה', en: 'What the ministry page names' },
+        heading: { he: 'מה כולל הטיפול במרפאה', en: 'What clinic care includes' },
         paragraphs: [
           {
-            he: 'עמוד הגמילה של המשרד כותב שטיפול במרפאה כולל פסיכותרפיה, ומונה טיפול מוטיבציוני, טיפול קוגניטיבי־התנהגותי וטיפול בטראומה, וגם תרופות שמפחיתות כמיהה. זו הרשימה של העמוד. היא אינה דירוג, והיא אינה זהה לרשימת העמודים במדריך.',
-            en: 'The ministry’s rehab page says clinic care includes psychotherapy, and it names motivational treatment, cognitive-behavioral therapy, and trauma treatment, plus medication that reduces craving. That is the page’s list. It is not a ranking, and it is not the same as the list of pages in this directory.',
+            he: 'טיפול במרפאה כולל פסיכותרפיה: טיפול מוטיבציוני, טיפול קוגניטיבי־התנהגותי וטיפול בטראומה, וגם תרופות שמפחיתות כמיהה. זו הרשימה של העמוד. היא אינה דירוג, והיא אינה זהה לרשימת העמודים במדריך.',
+            en: 'Clinic care includes psychotherapy: motivational treatment, cognitive-behavioral therapy, and trauma treatment, plus medication that reduces craving. That is the page’s list. It is not a ranking, and it is not the same as the list of pages in this directory.',
           },
         ],
         sources: [REHAB_PAGE],

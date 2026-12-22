@@ -24,7 +24,7 @@ export const landingSeeds: (LandingSeed & { match: (center: Center) => boolean }
     },
     intro: [
       {
-        he: 'העמוד מציג מסגרות גמילה בישראל שיש בהן שהות במקום ושהכרטיס שלהן אינו מסומן במימון ציבורי. הופעה ברשימה פירושה רק שמדובר במסגרת עם לינה שלא סומנה כממומנת על ידי המדינה.',
+        he: 'מסגרות גמילה בישראל שיש בהן שהות במקום ושהכרטיס שלהן אינו מסומן במימון ציבורי. הופעה ברשימה פירושה רק שמדובר במסגרת עם לינה שלא סומנה כממומנת על ידי המדינה.',
         en: 'This page shows rehab programs in Israel that offer a residential stay and whose card is not marked as publicly funded. Appearing on the list only means the program has overnight stays and was not marked as state funded.',
       },
       {
@@ -62,7 +62,7 @@ export const landingSeeds: (LandingSeed & { match: (center: Center) => boolean }
     },
     intro: [
       {
-        he: 'העמוד מציג מסגרות בישראל שהכרטיס שלהן מציין אלכוהול וגם מסומן במימון ציבורי. חלק מהמסגרות להתמכרויות ממומנות, במלואן או בחלקן, על ידי משרד הבריאות או קופות החולים, וחלק מהשירותים פועלים דרך משרד הרווחה והרשויות המקומיות.',
+        he: 'מסגרות בישראל שהכרטיס שלהן מציין אלכוהול וגם מסומן במימון ציבורי. חלק מהמסגרות להתמכרויות ממומנות, במלואן או בחלקן, על ידי משרד הבריאות או קופות החולים, וחלק מהשירותים פועלים דרך משרד הרווחה והרשויות המקומיות.',
         en: 'This page shows programs in Israel whose card mentions alcohol and is also marked as publicly funded. Some addiction programs are funded, fully or partly, by the Ministry of Health or the health funds (kupot holim), and some services run through the Welfare Ministry and local authorities.',
       },
       {
@@ -104,7 +104,7 @@ landingSeeds.push({
   },
   intro: [
     {
-      he: 'העמוד מציג מסגרות בישראל שהכרטיס שלהן מציין סמים וגם מסומן במימון ציבורי. ברשימה יכולים להופיע אשפוזיות לגמילה גופנית, קהילות טיפוליות, מרכזי יום ומרפאות. כל מרכז גמילה מפרסם פרטים אחרים, ולכן כדאי לבדוק בכרטיס את סוג המסגרת, הכתובת והטלפון.',
+      he: 'מסגרות בישראל שהכרטיס שלהן מציין סמים וגם מסומן במימון ציבורי. ברשימה יכולים להופיע אשפוזיות לגמילה גופנית, קהילות טיפוליות, מרכזי יום ומרפאות. כל מרכז גמילה מפרסם פרטים אחרים, ולכן כדאי לבדוק בכרטיס את סוג המסגרת, הכתובת והטלפון.',
       en: 'This page shows programs in Israel whose card mentions drugs and is also marked as publicly funded. The list can include detox wards, therapeutic communities, day centers and clinics. Each center publishes different details, so check the setting, address and phone on the card.',
     },
     freeAlcohol.intro[1],
@@ -153,7 +153,7 @@ export const gamblingLanding: LandingSeed = {
   },
   intro: [
     {
-      he: 'העמוד מציג מרכזים שהכרטיס שלהם מציין הימורים, ולצדם מטפלים שאתר שלהם מפרסם טיפול בנושא. הכוונה להימורים מכל סוג שהמסגרת עצמה ציינה, ובדרך כלל הפרטים המדויקים, כמו הימורים מקוונים או הימורי ספורט, מופיעים רק אם פורסמו.',
+      he: 'מרכזים שהכרטיס שלהם מציין הימורים, ולצדם מטפלים שמפרסמים טיפול בנושא. הכוונה להימורים מכל סוג שהמסגרת עצמה ציינה, ובדרך כלל הפרטים המדויקים, כמו הימורים מקוונים או הימורי ספורט, מופיעים רק אם פורסמו.',
       en: 'This page shows centers whose card mentions gambling, along with therapists whose own site publishes care for it. It covers whatever kinds of gambling the program itself named; specifics such as online or sports betting appear only when published.',
     },
     {

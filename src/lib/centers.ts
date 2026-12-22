@@ -220,7 +220,7 @@ export function googlePlaceUrl(center: Center): string {
 export function googleDirectionsUrl(center: Center): string {
   const destination = Number.isFinite(center.lat)
     ? `${center.lat},${center.lng}`
-    : encodeURIComponent(`${center.address.he}, ${center.city.he}`)
+    : encodeURIComponent(center.address.he.includes(center.city.he) ? center.address.he : `${center.address.he}, ${center.city.he}`)
   return `https://www.google.com/maps/dir/?api=1&destination=${destination}`
 }
 

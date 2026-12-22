@@ -65,13 +65,12 @@
     </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Chat widget. On phones it opens from a side tab, so it cannot cover the bottom menu or the call bar. -->
+    <!-- Chat widget. Its button is placed by src/index.css, clear of the bottom menu, the call bar and WhatsApp. -->
     <script>
       (function () {
         var chat = document.createElement('script');
         chat.src = 'https://bot-system-n13c.onrender.com/widget.js';
         chat.setAttribute('data-key', 'wk_rFbuLqz9ybq3xuSPKLblLQU_');
-        if (window.matchMedia('(max-width: 820px)').matches) chat.setAttribute('data-mode', 'panel');
         document.body.appendChild(chat);
       })();
     </script>

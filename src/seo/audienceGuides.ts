@@ -143,7 +143,7 @@ export function audienceTopics(): Topic[] {
     ),
     intro: [
       L(
-        'אם אתם עולים, תיירים או משפחה דוברת אנגלית, כדאי לברר מראש באיזו שפה מתנהל הטיפול עצמו, ולא רק איך משוחחים בפנייה הראשונה. העמוד מציג רק מסגרות שהכרטיס שלהן מציין אנגלית.',
+        'אם אתם עולים, תיירים או משפחה דוברת אנגלית, כדאי לברר מראש באיזו שפה מתנהל הטיפול עצמו, ולא רק איך משוחחים בפנייה הראשונה. כאן מופיעות רק מסגרות שהכרטיס שלהן מציין אנגלית.',
         'If you are an oleh, a visitor or an English-speaking family, ask in advance in which language the treatment itself is held, not only the first phone call. This page lists only programs whose card states English.',
       ),
     ],

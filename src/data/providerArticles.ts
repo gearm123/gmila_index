@@ -45,8 +45,8 @@ export const providerArticles: ProviderArticle[] = [
     published: '2023-01-24',
     modified: '2023-07-16',
     note: {
-      he: 'מאמר באתר של ד״ר רן ספיר. העמוד מציין פרסום ב־24 בינואר 2023 ועדכון ב־16 ביולי 2023.',
-      en: 'An article on Dr. Ran Sapir’s site. The page says it was published on 24 January 2023 and updated on 16 July 2023.',
+      he: 'מאמר באתר של ד״ר רן ספיר. פורסם ב־24 בינואר 2023 ועודכן ב־16 ביולי 2023.',
+      en: 'An article on Dr. Ran Sapir’s site. Published on 24 January 2023 and updated on 16 July 2023.',
     },
   },
   {
@@ -56,7 +56,7 @@ export const providerArticles: ProviderArticle[] = [
     url: 'https://www.ilanzomer.co.il/post/%D7%90%D7%99%D7%9A-%D7%9E%D7%92%D7%93%D7%99%D7%A8%D7%99%D7%9D-%D7%9E%D7%9B%D7%95%D7%A8-%D7%9C%D7%92%D7%A8%D7%90%D7%A1',
     published: '2020-02-23',
     note: {
-      he: 'מאמר באתר של אילן זומר. העמוד מציין 23 בפברואר 2020.',
+      he: 'מאמר באתר של אילן זומר. 23 בפברואר 2020.',
       en: 'An article on Ilan Zomer’s site. The page is dated 23 February 2020.',
     },
   },

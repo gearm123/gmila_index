@@ -162,7 +162,7 @@ function CenterProfile({ center }: { center: Center }) {
         </p>
         {isPromoted(center) ? <PromotedLabel /> : null}
         <h1 data-wa-subject>{name}</h1>
-        {center.altNames?.length ? (
+        {center.altNames?.length && lang === 'he' ? (
           <p className="source-note">
             {lang === 'he' ? 'ידוע גם בשם' : 'Also known as'}: {center.altNames.join(', ')}
           </p>
@@ -248,13 +248,15 @@ function CenterProfile({ center }: { center: Center }) {
         </div>
       </div>
 
-      <CentersMap
-        centers={[center]}
-        highlightedId={center.id}
-        selectedId={null}
-        onSelect={() => undefined}
-        onClear={() => undefined}
-      />
+      {Number.isFinite(center.lat) ? (
+        <CentersMap
+          centers={[center]}
+          highlightedId={center.id}
+          selectedId={null}
+          onSelect={() => undefined}
+          onClear={() => undefined}
+        />
+      ) : null}
 
       {related.length > 0 || city?.place ? (
         <section className="band">

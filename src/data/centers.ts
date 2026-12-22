@@ -1,6 +1,8 @@
 import type { Center } from '../types/center.ts'
 import { ministryCenters } from './ministryCenters.ts'
 import { addedCenters, centerUpdates } from './research.ts'
+import { englishNames } from './englishNames.ts'
+import { olderFacts } from './olderFacts.ts'
 import { allSample, anySample } from './sampleState.ts'
 
 const none = { quotes: [], branches: [], pricing: null as Center['pricing'] }
@@ -44,8 +46,8 @@ const listed: Center[] = [
       en: 'A Givat Shemesh addiction center with residential, day, and outpatient care, adapted for religious and Haredi communities.',
     },
     description: {
-      he: 'האתר מתאר קהילה טיפולית לגברים ולנשים, אשפוזית לגברים, אשפוזית לנשים ולנערות, קהילה לצעירים, טיפול אמבולטורי, טיפול יום, מניעה וטיפול בטראומה. הטלפון הנוסף שפורסם הוא 053-3773070.',
-      en: 'The site describes a therapeutic community for men and women, residential care for men, residential care for women and girls, a youth community, outpatient care, day treatment, prevention, and trauma care. A second published phone is 053-3773070.',
+      he: 'יש קהילה טיפולית לגברים ולנשים, אשפוזית לגברים, אשפוזית לנשים ולנערות, קהילה לצעירים, טיפול אמבולטורי, טיפול יום, מניעה וטיפול בטראומה. הטלפון הנוסף שפורסם הוא 053-3773070.',
+      en: 'There is a therapeutic community for men and women, residential care for men, residential care for women and girls, a youth community, outpatient care, day treatment, prevention, and trauma care. A second published phone is 053-3773070.',
     },
     pricing: null,
     social: [
@@ -118,19 +120,19 @@ const listed: Center[] = [
     focus: ['drugs', 'alcohol', 'men', 'religious'],
     languages: { he: '', en: '' },
     hours: { he: '', en: '' },
-    ages: { he: 'מגיל 17. העמוד מציג את המסגרת כאשפוזית לגברים, מותאמת לציבור דתי וחרדי', en: 'From age 17. The page presents the unit as inpatient care for men, adapted for religious and Haredi communities' },
-    supervision: { he: 'רישיון משרד הבריאות, והעמוד כותב שהטיפול במימון המשרד', en: 'A Ministry of Health license. The page says the ministry funds the treatment' },
+    ages: { he: 'מגיל 17. המסגרת היא אשפוזית לגברים, מותאמת לציבור דתי וחרדי', en: 'From age 17. The unit is inpatient care for men, adapted for religious and Haredi communities' },
+    supervision: { he: 'רישיון משרד הבריאות, והטיפול במימון המשרד', en: 'A Ministry of Health license. The ministry funds the treatment' },
     summary: {
       he: 'אשפוזית גמילה לגברים בקמפוס רטורנו, לארבעה שבועות, ללא עלות למטופל.',
       en: 'A four-week men’s detox unit on the Retorno campus, at no cost to the patient.',
     },
     description: {
-      he: 'העמוד מתאר גמילה פיזית מחומרים פסיכואקטיביים עם רופאים, פסיכיאטרים, אחים, עובדים סוציאליים ומדריכים. אחרי ארבעה שבועות מכוונים להמשך בקהילת הצעירים או הבוגרים של רטורנו, או במסגרת אחרת. מדריך מרפאות רושם את אותה כתובת תחת השם אשפוזית אלון.',
-      en: 'The page describes physical detox from psychoactive substances with doctors, psychiatrists, nurses, social workers, and guides. After four weeks it points people on to Retorno’s youth or adult community, or to another program. A clinic directory lists the same address under the name Alon inpatient unit.',
+      he: 'הגמילה הפיזית מחומרים פסיכואקטיביים נעשית עם רופאים, פסיכיאטרים, אחים, עובדים סוציאליים ומדריכים. אחרי ארבעה שבועות מכוונים להמשך בקהילת הצעירים או הבוגרים של רטורנו, או במסגרת אחרת. מדריך מרפאות רושם את אותה כתובת תחת השם אשפוזית אלון.',
+      en: 'Physical detox from psychoactive substances is carried out with doctors, psychiatrists, nurses, social workers, and guides. After four weeks it points people on to Retorno’s youth or adult community, or to another program. A clinic directory lists the same address under the name Alon inpatient unit.',
     },
     pricing: {
-      he: 'העמוד כותב שהטיפול מסובסד לחלוטין, ללא עלות למטופל, במימון משרד הבריאות.',
-      en: 'The page says treatment is fully subsidized, at no cost to the patient, and funded by the Ministry of Health.',
+      he: 'הטיפול מסובסד לחלוטין, ללא עלות למטופל, במימון משרד הבריאות.',
+      en: 'Treatment is fully subsidized, at no cost to the patient, and funded by the Ministry of Health.',
     },
     social: [
       { network: 'facebook', url: 'https://www.facebook.com/RetornoIL' },
@@ -145,8 +147,8 @@ const listed: Center[] = [
         },
         by: { he: 'שלומי, 23, פורסם בעמוד האשפוזית באתר רטורנו', en: 'Shlomi, 23, published on the inpatient page of the Retorno site' },
         detail: {
-          he: 'העמוד של האשפוזית מפרסם את שלומי, בן 23, שכותב שאחרי גמילה ברטורנו הוא יותר משלוש שנים נקי ובריא, עם מקצוע, עתיד ואמונה בעצמו.',
-          en: 'The inpatient page publishes Shlomi, age 23, who writes that after detox at Retorno he has been clean and healthy for more than three years, with a profession, a future, and faith in himself.',
+          he: 'שלומי, בן 23, כותב שאחרי גמילה ברטורנו הוא יותר משלוש שנים נקי ובריא, עם מקצוע, עתיד ואמונה בעצמו.',
+          en: 'Shlomi, age 23, writes that after detox at Retorno he has been clean and healthy for more than three years, with a profession, a future, and faith in himself.',
         },
       },
     ],
@@ -188,12 +190,12 @@ const listed: Center[] = [
       en: 'A detox unit for women and girls on the Retorno campus, about three months, funded by the Ministry of Health.',
     },
     description: {
-      he: 'העמוד מתאר גמילה מסמים, אלכוהול ומין, עם רופאים, פסיכיאטרים, אחיות, עובדות סוציאליות, מדריכות ומורות, וגם רכיבה, יוגה, אומנות וספורט. ההפניה יכולה להיות אישית, מההורים, מרופא, ממורה, מגורם סוציאלי או מצו בית משפט. בסוף ממליצים על המשך בקהילת הנערות או הבוגרות. פקס שפורסם: 073-2150462.',
-      en: 'The page describes detox from drugs, alcohol, and sex, with doctors, psychiatrists, nurses, social workers, guides, and teachers, plus riding, yoga, art, and sport. Referral can be personal, from parents, a doctor, a teacher, a social worker, or a court order. At the end it recommends continuing in the girls’ or adult women’s community. A published fax is 073-2150462.',
+      he: 'הגמילה מסמים, אלכוהול ומין כוללת רופאים, פסיכיאטרים, אחיות, עובדות סוציאליות, מדריכות ומורות, וגם רכיבה, יוגה, אומנות וספורט. ההפניה יכולה להיות אישית, מההורים, מרופא, ממורה, מגורם סוציאלי או מצו בית משפט. בסוף ממליצים על המשך בקהילת הנערות או הבוגרות. פקס שפורסם: 073-2150462.',
+      en: 'Detox from drugs, alcohol, and sex involves doctors, psychiatrists, nurses, social workers, guides, and teachers, plus riding, yoga, art, and sport. Referral can be personal, from parents, a doctor, a teacher, a social worker, or a court order. At the end it recommends continuing in the girls’ or adult women’s community. A published fax is 073-2150462.',
     },
     pricing: {
-      he: 'העמוד כותב שהטיפול ללא תשלום ובמימון משרד הבריאות.',
-      en: 'The page says treatment is free and funded by the Ministry of Health.',
+      he: 'הטיפול ללא תשלום ובמימון משרד הבריאות.',
+      en: 'Treatment is free and funded by the Ministry of Health.',
     },
     social: [
       { network: 'facebook', url: 'https://www.facebook.com/RetornoIL' },
@@ -320,7 +322,7 @@ const listed: Center[] = [
     supervision: { he: 'מידעון 2020 מונה את האשפוזית ברשימת המסגרות הציבוריות', en: 'The 2020 guide lists the detox unit among public programs' },
     summary: {
       he: 'מכון גמילה בצפון עם אשפוז לגמילה פיזית, קהילה טיפולית, וליווי רגשי ומשפחתי. באתר כתוב שהגמילה הפיזית נמשכת לרוב כשלושה שבועות.',
-      en: 'A northern detox institute with inpatient physical detox, a therapeutic community, and emotional and family support. The site says physical detox usually lasts about three weeks.',
+      en: 'A northern detox institute with inpatient physical detox, a therapeutic community, and emotional and family support. Physical detox usually lasts about three weeks.',
     },
     description: {
       he: 'העמותה כותבת שהיא פועלת יותר משלושה עשורים, ומטפלת בסמים, אלכוהול, הימורים, מין והתנהגויות ממכרות אחרות, בגישת 12 הצעדים. הצוות המתואר כולל עובדים סוציאליים, פסיכולוגים, מדריכים ומטפלי הבעה ויצירה.',
@@ -387,8 +389,8 @@ const listed: Center[] = [
       en: 'A Haderech center in Haifa for women across the addiction spectrum, with an inpatient unit and a therapeutic community.',
     },
     description: {
-      he: 'עמוד התוכנית מתאר גמילה פיזית לפי החומר, טיפול רפואי ופסיכיאטרי, בדיקות רפואת נשים, וטיפול פרטני וקבוצתי בגישת 12 הצעדים. אתר העמותה מפרסם גם טלפון לקהילת הנשים: 054-3463868.',
-      en: 'The program page describes physical detox by substance, medical and psychiatric care, women’s health checks, and individual and group work using the 12 steps. The association site also publishes a phone for the women’s community: 054-3463868.',
+      he: 'התוכנית כוללת גמילה פיזית לפי החומר, טיפול רפואי ופסיכיאטרי, בדיקות רפואת נשים, וטיפול פרטני וקבוצתי בגישת 12 הצעדים. אתר העמותה מפרסם גם טלפון לקהילת הנשים: 054-3463868.',
+      en: 'The program includes physical detox by substance, medical and psychiatric care, women’s health checks, and individual and group work using the 12 steps. The association site also publishes a phone for the women’s community: 054-3463868.',
     },
     pricing: null,
     social: [],
@@ -476,8 +478,8 @@ const listed: Center[] = [
       en: 'A therapeutic community founded in 1989 beside Ilanot Park, set up for up to about 100 residents. Operated by the Beit Or Aviva association.',
     },
     description: {
-      he: 'האתר מתאר קהילה טיפולית עם צוות מקצועי ומדריכים נקיים, ודגש על אחריות הדיירים לחיי היום-יום. רכזת קבלה: 050-2164698.',
-      en: 'The site describes a therapeutic community with professional staff and guides in recovery, and an emphasis on residents taking responsibility for daily life. Admissions coordinator: 050-2164698.',
+      he: 'זו קהילה טיפולית עם צוות מקצועי ומדריכים נקיים, ודגש על אחריות הדיירים לחיי היום-יום. רכזת קבלה: 050-2164698.',
+      en: 'This is a therapeutic community with professional staff and guides in recovery, and an emphasis on residents taking responsibility for daily life. Admissions coordinator: 050-2164698.',
     },
     pricing: null,
     social: [
@@ -515,14 +517,14 @@ const listed: Center[] = [
     languages: { he: '', en: '' },
     hours: { he: '', en: '' },
     ages: { he: 'גברים, לפי מידעון 2020', en: 'Men, according to the 2020 guide' },
-    supervision: { he: 'עמותת בית אור אביבה. האתר מתאר אותה כקהילה הטיפולית הראשונה בישראל, 1987', en: 'Beit Or Aviva association. The site describes it as the first therapeutic community in Israel, 1987' },
+    supervision: { he: 'עמותת בית אור אביבה. הקהילה הטיפולית הראשונה בישראל, 1987', en: 'Beit Or Aviva association. The first therapeutic community in Israel, 1987' },
     summary: {
       he: 'קהילה טיפולית ליד יער בית שמש, עם דגש על קשר משפחתי וחזרה לתעסוקה ולחיים עצמאיים.',
       en: 'A therapeutic community near the Beit Shemesh forest, with an emphasis on family ties and a return to work and independent living.',
     },
     description: {
-      he: 'האתר כותב שהקהילה הוקמה ב-1987 עבור מכורים לסמים ולאלכוהול. רכזת קבלה: 050-8220435. הכתובת היא ממידעון 2020.',
-      en: 'The site says the community was founded in 1987 for people addicted to drugs and alcohol. Admissions coordinator: 050-8220435. The street address is from the 2020 guide.',
+      he: 'הקהילה הוקמה ב-1987 עבור מכורים לסמים ולאלכוהול. רכזת קבלה: 050-8220435. הכתובת היא ממידעון 2020.',
+      en: 'The community was founded in 1987 for people addicted to drugs and alcohol. Admissions coordinator: 050-8220435. The street address is from the 2020 guide.',
     },
     pricing: null,
     social: [
@@ -660,8 +662,8 @@ const listed: Center[] = [
       en: 'A one-year aftercare hostel near Beit Shemesh, preparing people for independent living. It also takes people from other programs, including people who were homeless, after six months of treatment.',
     },
     description: {
-      he: 'האתר מתאר שלב מעבר אחרי טיפול בהתמכרות לסמים או לאלכוהול. מזכירות: 02-3731028. מידעון 2020 מציין את הכתובת התעשייה 2.',
-      en: 'The site describes a transition stage after treatment for drug or alcohol addiction. Office: 02-3731028. The 2020 guide lists the address as 2 HaTaasiya.',
+      he: 'זהו שלב מעבר אחרי טיפול בהתמכרות לסמים או לאלכוהול. מזכירות: 02-3731028. מידעון 2020 מציין את הכתובת התעשייה 2.',
+      en: 'This is a transition stage after treatment for drug or alcohol addiction. Office: 02-3731028. The 2020 guide lists the address as 2 HaTaasiya.',
     },
     pricing: null,
     social: [
@@ -705,8 +707,8 @@ const listed: Center[] = [
       en: 'A detox and assessment unit for psychoactive substances and gambling, with medical, social, and therapy staff.',
     },
     description: {
-      he: 'האתר מונה רופאה נרקולוגית, אחים ואחיות, עובדים סוציאליים, מטפלים באמנות ובבעלי חיים ומדריכים נקיים. רכזת היחידה: 09-7735589.',
-      en: 'The site lists a narcology physician, nurses, social workers, art and animal therapists, and guides in recovery. Unit coordinator: 09-7735589.',
+      he: 'בצוות רופאה נרקולוגית, אחים ואחיות, עובדים סוציאליים, מטפלים באמנות ובבעלי חיים ומדריכים נקיים. רכזת היחידה: 09-7735589.',
+      en: 'The team includes a narcology physician, nurses, social workers, art and animal therapists, and guides in recovery. Unit coordinator: 09-7735589.',
     },
     pricing: null,
     social: [
@@ -750,7 +752,7 @@ const listed: Center[] = [
       en: 'The association runs a unit for people harmed by alcohol and gambling. Its office is in Ramat Gan.',
     },
     description: {
-      he: 'העמוד הראשי מציג גם מרכזי הגנה לילדים ולנוער. הכרטיס הזה עוסק ביחידת ההתמכרויות. פקס: 03-5026033.',
+      he: 'העמותה מפעילה גם מרכזי הגנה לילדים ולנוער. הכרטיס הזה עוסק ביחידת ההתמכרויות. פקס: 03-5026033.',
       en: 'The homepage also presents child and youth protection centers. This card is about the addiction unit. Fax: 03-5026033.',
     },
     ...none,
@@ -788,8 +790,8 @@ const listed: Center[] = [
       en: 'The Israeli center for gambling and gaming treatment, with branches in Tel Aviv, Haifa, and Beer Sheva.',
     },
     description: {
-      he: 'האתר מתאר אבחון, טיפול למהמר ולבני המשפחה, קו חם, ייעוץ פיננסי ומשפטי וליווי תעסוקתי. בתשובה באתר נכתב ש-50% מהמכורים להימורים בישראל שמגיעים לטיפול ומתמידים בו מצליחים להשתקם. זה נתון שהמרכז מפרסם, לא דירוג גוגל.',
-      en: 'The site describes assessment, care for the gambler and the family, a hotline, financial and legal advice, and employment support. An answer on the site says 50% of people in Israel who are addicted to gambling, who enter treatment and stay with it, recover. That figure is published by the center, not a Google rating.',
+      he: 'יש אבחון, טיפול למהמר ולבני המשפחה, קו חם, ייעוץ פיננסי ומשפטי וליווי תעסוקתי. בתשובה באתר נכתב ש-50% מהמכורים להימורים בישראל שמגיעים לטיפול ומתמידים בו מצליחים להשתקם. זה נתון שהמרכז מפרסם, לא דירוג גוגל.',
+      en: 'There is assessment, care for the gambler and the family, a hotline, financial and legal advice, and employment support. The center says 50% of people in Israel who are addicted to gambling, who enter treatment and stay with it, recover. That figure is published by the center, not a Google rating.',
     },
     pricing: null,
     social: [],
@@ -801,8 +803,8 @@ const listed: Center[] = [
         },
         by: { he: 'תשובה בעמוד השאלות באתר מיל״ה', en: 'An answer on the MILA questions page' },
         detail: {
-          he: 'עמוד השאלות של מיל״ה כותב ש־50% מהמכורים להימורים בישראל שמגיעים לטיפול ומתמידים בו מצליחים להשתקם. זו טענה של הארגון על תוצאה, לא ביקורת של מטופל.',
-          en: 'The MILA questions page says that 50% of people in Israel who are addicted to gambling, who come to treatment and persist, manage to recover. This is the organization’s statement about an outcome, not a patient review.',
+          he: 'לפי מיל״ה, 50% מהמכורים להימורים בישראל שמגיעים לטיפול ומתמידים בו מצליחים להשתקם. זו טענה של הארגון על תוצאה, לא ביקורת של מטופל.',
+          en: 'According to MILA, 50% of people in Israel who are addicted to gambling, who come to treatment and persist, manage to recover. This is the organization’s statement about an outcome, not a patient review.',
         },
       },
     ],
@@ -847,8 +849,8 @@ const listed: Center[] = [
       en: 'A residential therapeutic community in Ramat Negev for drug and alcohol recovery, using the 12 steps.',
     },
     description: {
-      he: 'העמוד בעמותת יחדיו מתאר טיפול קבוצתי ופרטני, שיקום תעסוקתי, ספורט ופנאי, במתחם של יותר מ-40 דונם. הצוות מתואר כמיומן גם בפוסט-טראומה. מידעון 2020 מציין גם הוסטל של רוח מדבר בבאר שבע, ברחוב גיבור דניס 13.',
-      en: 'The Yachdav page describes group and individual care, employment rehabilitation, sport, and leisure, on a site of more than 40 dunams. The staff is also described as trained in post-trauma. The 2020 guide also lists a Ruach Midbar hostel in Beer Sheva, at 13 Gibor Denis.',
+      he: 'יש טיפול קבוצתי ופרטני, שיקום תעסוקתי, ספורט ופנאי, במתחם של יותר מ-40 דונם. הצוות מתואר כמיומן גם בפוסט-טראומה. מידעון 2020 מציין גם הוסטל של רוח מדבר בבאר שבע, ברחוב גיבור דניס 13.',
+      en: 'There is group and individual care, employment rehabilitation, sport, and leisure, on a site of more than 40 dunams. The staff is also described as trained in post-trauma. The 2020 guide also lists a Ruach Midbar hostel in Beer Sheva, at 13 Gibor Denis.',
     },
     ...none,
     social: [],
@@ -1004,8 +1006,8 @@ const listed: Center[] = [
       en: 'An Ashdod detox unit for about 20 people, for drugs, prescription medicines, and alcohol, for 28 days.',
     },
     description: {
-      he: 'העמוד של מהות אשדוד מתאר טיפול תרופתי, קבוצות 12 הצעדים, טיפול פרטני וליווי משפחות, ואחר כך הפניה לקהילה טיפולית, למרכז יום או להוסטל. לקבלה נדרשים צילום חזה, סיכום רפואי, אק״ג ובדיקות דם. טלפון נוסף שפורסם: 08-6229647. פקס: 08-6229650.',
-      en: 'The Mahut Ashdod page describes medication, 12-step groups, individual care, and family support, then referral to a therapeutic community, a day center, or a hostel. Admission requires a chest X-ray, a medical summary, an ECG, and blood tests. A second published phone is 08-6229647. Fax: 08-6229650.',
+      he: 'הטיפול כולל טיפול תרופתי, קבוצות 12 הצעדים, טיפול פרטני וליווי משפחות, ואחר כך הפניה לקהילה טיפולית, למרכז יום או להוסטל. לקבלה נדרשים צילום חזה, סיכום רפואי, אק״ג ובדיקות דם. טלפון נוסף שפורסם: 08-6229647. פקס: 08-6229650.',
+      en: 'Care includes medication, 12-step groups, individual care, and family support, then referral to a therapeutic community, a day center, or a hostel. Admission requires a chest X-ray, a medical summary, an ECG, and blood tests. A second published phone is 08-6229647. Fax: 08-6229650.',
     },
     pricing: null,
     social: [],
@@ -1084,8 +1086,8 @@ const listed: Center[] = [
       en: 'An Ichilov clinic for opioid addiction, including street drugs and painkillers, with medical and psychosocial care.',
     },
     description: {
-      he: 'העמוד באיכילוב כותב שאין צורך בטופס 17, ושכיום מטופלים במרפאה כ-350 אנשים. הצוות כולל רופאים, אחים, עובדים סוציאליים וקרימינולוג קליני. פקס: 03-6973822. חשבונות הרשת בעמוד הם של בית החולים איכילוב.',
-      en: 'The Ichilov page says Form 17 is not required, and that about 350 people are in care at the clinic. Staff include physicians, nurses, social workers, and a clinical criminologist. Fax: 03-6973822. The social accounts on the page belong to Ichilov hospital.',
+      he: 'אין צורך בטופס 17, וכיום מטופלים במרפאה כ-350 אנשים. הצוות כולל רופאים, אחים, עובדים סוציאליים וקרימינולוג קליני. פקס: 03-6973822. חשבונות הרשת בעמוד הם של בית החולים איכילוב.',
+      en: 'Form 17 is not required, and about 350 people are in care at the clinic. Staff include physicians, nurses, social workers, and a clinical criminologist. Fax: 03-6973822. The social accounts on the page belong to Ichilov hospital.',
     },
     pricing: {
       he: 'הטיפול ניתן בחלקו הגדול בסבסוד משרד הבריאות.',
@@ -1131,8 +1133,8 @@ const listed: Center[] = [
       en: 'Nationwide clinics for medication and psychosocial care of opioid addiction, with care for alcohol, gambling, and painkillers as well.',
     },
     description: {
-      he: 'האתר מתאר תשעה מרכזים, ניידת ושלוחות בצפון. הטיפול כולל מתדון, סובוקסון או סובלוקייד, מעקב רפואי וטיפול פרטני וקבוצתי. אפשר לפנות לבד או דרך רווחה, רופא או בית חולים. וואטסאפ פורסם רק לסניף אשדוד: 052-2496767.',
-      en: 'The site describes nine centers, a mobile unit, and branches in the north. Care includes methadone, Suboxone, or Sublocade, medical follow-up, and individual and group therapy. People can refer themselves or come through welfare, a physician, or a hospital. A WhatsApp number is published only for the Ashdod branch: 052-2496767.',
+      he: 'יש תשעה מרכזים, ניידת ושלוחות בצפון. הטיפול כולל מתדון, סובוקסון או סובלוקייד, מעקב רפואי וטיפול פרטני וקבוצתי. אפשר לפנות לבד או דרך רווחה, רופא או בית חולים. וואטסאפ פורסם רק לסניף אשדוד: 052-2496767.',
+      en: 'There are nine centers, a mobile unit, and branches in the north. Care includes methadone, Suboxone, or Sublocade, medical follow-up, and individual and group therapy. People can refer themselves or come through welfare, a physician, or a hospital. A WhatsApp number is published only for the Ashdod branch: 052-2496767.',
     },
     pricing: {
       he: 'לתכנית משככי הכאבים במרכזי דרור פורסמה השתתפות עצמית של 203 ש״ח בחודש, לפי תעריף משרד הבריאות. זה אינו מחיר כל השירותים במרפאה.',
@@ -1187,12 +1189,12 @@ const listed: Center[] = [
     ages: { he: '', en: '' },
     supervision: { he: 'החברה רשומה כהולינה ישראל בע״מ', en: 'The company is registered as Holina Israel Ltd' },
     summary: {
-      he: 'מרכז הוליסטי לטראומה ולהתמכרויות. האתר כותב על פתיחה מחודשת, ועל מחזור ראשון בתאילנד ובקפריסין.',
-      en: 'A holistic center for trauma and addictions. The site describes a reopening, and a first cohort in Thailand and Cyprus.',
+      he: 'מרכז הוליסטי לטראומה ולהתמכרויות. המקום נפתח מחדש, עם מחזור ראשון בתאילנד ובקפריסין.',
+      en: 'A holistic center for trauma and addictions. It reopened, with a first cohort in Thailand and Cyprus.',
     },
     description: {
-      he: 'העמוד מתאר תוכנית על בסיס 12 הצעדים, עם CBT, דרמה ופסיכודרמה, אומנות, תנועה, יוגה ועבודה רוחנית, מהבוקר עד הערב. בין הנושאים: אלכוהול, סמים ותרופות, הימורים, מין, אוכל, מסכים, תלות משולבת, חרדה, דיכאון ופוסט־טראומה כולל אחרי שירות צבאי.',
-      en: 'The page describes a 12-step program with CBT, drama and psychodrama, art, movement, yoga, and spiritual work, from morning to evening. Topics include alcohol, drugs and medication, gambling, sex, food, screens, codependency, anxiety, depression, and post-trauma including after military service.',
+      he: 'התוכנית מבוססת על 12 הצעדים, עם CBT, דרמה ופסיכודרמה, אומנות, תנועה, יוגה ועבודה רוחנית, מהבוקר עד הערב. בין הנושאים: אלכוהול, סמים ותרופות, הימורים, מין, אוכל, מסכים, תלות משולבת, חרדה, דיכאון ופוסט־טראומה כולל אחרי שירות צבאי.',
+      en: 'The program is based on the 12 steps, with CBT, drama and psychodrama, art, movement, yoga, and spiritual work, from morning to evening. Topics include alcohol, drugs and medication, gambling, sex, food, screens, codependency, anxiety, depression, and post-trauma including after military service.',
     },
     pricing: null,
     social: [{ network: 'instagram', url: 'https://www.instagram.com/holina_israel/' }],
@@ -1237,16 +1239,16 @@ const listed: Center[] = [
     hours: { he: '', en: '' },
     ages: { he: 'המרכז כותב שהוא מיועד ל-12 מטופלים', en: 'The center says it is set up for 12 patients' },
     supervision: {
-      he: 'האתר כותב שזה מקום פרטי תחת רישיון משרד הבריאות ומשרד הרווחה',
-      en: 'The site says this is a private place operating under a Ministry of Health and Ministry of Welfare license',
+      he: 'זה מקום פרטי תחת רישיון משרד הבריאות ומשרד הרווחה',
+      en: 'This is a private place operating under a Ministry of Health and Ministry of Welfare license',
     },
     summary: {
       he: 'מרכז גמילה פרטי ביהוד, עד 12 מטופלים, לסמים, אלכוהול, תרופות והימורים.',
       en: 'A private rehab center in Yehud, for up to 12 patients, covering drugs, alcohol, medication, and gambling.',
     },
     description: {
-      he: 'עמוד האודות כותב שהמרכז נוסד ב-2020, בחורש, לטיפול ארוך אחרי גמילה. בעמוד הבית מופיעים גם הטלפון 079-580-2001 והמייל wetaler2016@gmail.com. הוואטסאפ שפורסם הוא 050-693-7999.',
-      en: 'The about page says the center was founded in 2020, in a grove, for long-term care after detox. The homepage also lists 079-580-2001 and wetaler2016@gmail.com. The published WhatsApp number is 050-693-7999.',
+      he: 'המרכז נוסד ב-2020, בחורש, לטיפול ארוך אחרי גמילה. בעמוד הבית מופיעים גם הטלפון 079-580-2001 והמייל wetaler2016@gmail.com. הוואטסאפ שפורסם הוא 050-693-7999.',
+      en: 'The center was founded in 2020, in a grove, for long-term care after detox. The homepage also lists 079-580-2001 and wetaler2016@gmail.com. The published WhatsApp number is 050-693-7999.',
     },
     pricing: null,
     social: [],
@@ -1297,16 +1299,16 @@ const listed: Center[] = [
     hours: { he: '', en: '' },
     ages: { he: 'מעל גיל 18', en: 'Over 18' },
     supervision: {
-      he: 'האתר כותב על שיתוף פעולה עם אגף השיקום במשרד הביטחון. מדיניות הפרטיות רושמת את א.ח קארו בע״מ, מספר 515928513',
-      en: 'The site says it works with the Defense Ministry rehabilitation division. The privacy policy names A.H. Karo Ltd, number 515928513',
+      he: 'יש שיתוף פעולה עם אגף השיקום במשרד הביטחון. מדיניות הפרטיות רושמת את א.ח קארו בע״מ, מספר 515928513',
+      en: 'It works with the Defense Ministry rehabilitation division. The privacy policy names A.H. Karo Ltd, number 515928513',
     },
     summary: {
       he: 'בית מאזן בווילה פרטית, שהייה מלאה, לתחלואה כפולה ולהתמכרויות, מגיל 18.',
       en: 'A balancing house in a private villa, full stay, for dual diagnosis and addictions, from age 18.',
     },
     description: {
-      he: 'האתר מתאר טיפול פרטני וקבוצתי באלכוהול, סמים, אינטרנט, הימורים והפרעות אכילה, וכותב שהמקום נפתח ב-2009. עמוד יצירת הקשר נותן את דרך האביב 16 בכפר שמריהו. קטע אחר באתר כותב שהווילה בהרצליה. כרטיס כל-שירות רושם את היסמין 8 בהרצליה ואת הטלפון 050-592-3086.',
-      en: 'The site describes individual and group care for alcohol, drugs, internet, gambling, and eating disorders, and says the place opened in 2009. The contact page gives 16 Derech HaAviv in Kfar Shmaryahu. Another section says the villa is in Herzliya. A Kol Sherut card lists 8 Yasmin in Herzliya and the phone 050-592-3086.',
+      he: 'יש טיפול פרטני וקבוצתי באלכוהול, סמים, אינטרנט, הימורים והפרעות אכילה, והמקום נפתח ב-2009. הכתובת היא דרך האביב 16 בכפר שמריהו. הווילה נמצאת בהרצליה. כרטיס כל-שירות רושם את היסמין 8 בהרצליה ואת הטלפון 050-592-3086.',
+      en: 'There is individual and group care for alcohol, drugs, internet, gambling, and eating disorders, and the place opened in 2009. The address is 16 Derech HaAviv in Kfar Shmaryahu. Another section says the villa is in Herzliya. A Kol Sherut card lists 8 Yasmin in Herzliya and the phone 050-592-3086.',
     },
     pricing: {
       he: 'כרטיס כל-שירות כותב שהשירות חינם למשרד הביטחון, ושאין עדיין הסכם עם קופות החולים.',
@@ -1343,7 +1345,7 @@ const listed: Center[] = [
     care: ['outpatient'],
     focus: ['drugs', 'religious'],
     languages: { he: '', en: '' },
-    hours: { he: 'הטופס באתר מציג 00:00', en: 'The site form shows 00:00' },
+    hours: { he: '', en: '' },
     ages: { he: '', en: '' },
     supervision: { he: '', en: '' },
     summary: {
@@ -1351,8 +1353,8 @@ const listed: Center[] = [
       en: 'A counseling center in Harish for emotional care, post-trauma, and addictions, in one-to-one sessions.',
     },
     description: {
-      he: 'האתר מתאר שיטה של מלכה לוי על בסיס כתבי הבעל שם טוב, וכותב שההתמכרות מטופלת כביטוי לכאב ולא כמחלה. בין הנושאים: סמים, תרופות הרגעה, אכילה כפייתית, דיכאון ומשברים. בתי הספר כנפי רוח בחריש הם מקום אחר.',
-      en: 'The site describes a method by Malka Levi based on the writings of the Baal Shem Tov, and says addiction is treated as an expression of pain rather than as a disease. Topics include drugs, sedatives, compulsive eating, depression, and crises. The Kanfei Ruach schools in Harish are a different place.',
+      he: 'זו שיטה של מלכה לוי על בסיס כתבי הבעל שם טוב, וההתמכרות מטופלת כביטוי לכאב ולא כמחלה. בין הנושאים: סמים, תרופות הרגעה, אכילה כפייתית, דיכאון ומשברים. בתי הספר כנפי רוח בחריש הם מקום אחר.',
+      en: 'The method is by Malka Levi, based on the writings of the Baal Shem Tov, and addiction is treated as an expression of pain rather than as a disease. Topics include drugs, sedatives, compulsive eating, depression, and crises. The Kanfei Ruach schools in Harish are a different place.',
     },
     pricing: null,
     social: [],
@@ -1395,8 +1397,8 @@ const listed: Center[] = [
       en: 'A clinic for gambling, shopping, and screen addictions, with a first phone consultation at no charge.',
     },
     description: {
-      he: 'האתר של אורית אופיר אלדר מתאר טיפול קוגניטיבי־התנהגותי, רגשי, קבוצתי ודמיון מודרך, וגם גמילה פיזית בבית המטופל כשיש צורך. הייעוץ הטלפוני הראשון ללא עלות. האתר מפנה גם ל-compulsivegambling.co.il. הכתובת אדני פז 48 מופיעה בכרטיס גוגל ובדפי זהב.',
-      en: 'Orit Ophir Eldar’s site describes cognitive-behavioral, emotional, and group care, plus guided imagery, and physical detox at the patient’s home when needed. The first phone consultation is free. The site also points to compulsivegambling.co.il. The address 48 Adnei Paz appears on the Google listing and in the Yellow Pages.',
+      he: 'אורית אופיר אלדר מציעה טיפול קוגניטיבי־התנהגותי, רגשי, קבוצתי ודמיון מודרך, וגם גמילה פיזית בבית המטופל כשיש צורך. הייעוץ הטלפוני הראשון ללא עלות. האתר מפנה גם ל-compulsivegambling.co.il. הכתובת אדני פז 48 מופיעה בכרטיס גוגל ובדפי זהב.',
+      en: 'Orit Ophir Eldar offers cognitive-behavioral, emotional, and group care, plus guided imagery, and physical detox at the patient’s home when needed. The first phone consultation is free. The site also points to compulsivegambling.co.il. The address 48 Adnei Paz appears on the Google listing and in the Yellow Pages.',
     },
     pricing: {
       he: 'ייעוץ טלפוני ראשוני ללא עלות.',
@@ -1414,8 +1416,8 @@ const listed: Center[] = [
         },
         by: { he: 'פורסם באתר המרכז', en: 'Published on the center site' },
         detail: {
-          he: 'האתר מפרסם תודה על הקשבה, על התהליך, ועל יד תומכת. כרטיס גוגל של המרכז עומד על 5.0 מתוך 17, והשורה הזו היא מאתר המרכז ולא מגוגל.',
-          en: 'The site publishes thanks for listening, for the process, and for a supporting hand. The center’s Google listing is 5.0 from 17 reviews, and this line is from the center’s site, not from Google.',
+          he: 'מטופלים מודים על ההקשבה, על התהליך, ועל היד התומכת. כרטיס גוגל של המרכז עומד על 5.0 מתוך 17, והשורה הזו היא מאתר המרכז ולא מגוגל.',
+          en: 'Clients give thanks for the listening, for the process, and for a supporting hand. The center’s Google listing is 5.0 from 17 reviews, and this line is from the center’s site, not from Google.',
         },
       },
       {
@@ -1425,8 +1427,8 @@ const listed: Center[] = [
         },
         by: { he: 'פורסם באתר המרכז', en: 'Published on the center site' },
         detail: {
-          he: 'האתר מפרסם משפחה, בלי שם, שכותבת שהבן חזר ושהמרכז הוא היחיד שהביא אותו למצבו הנוכחי.',
-          en: 'The site publishes a family, without a name, writing that their son came back and that the center is the only one that brought him to where he is.',
+          he: 'משפחה, בלי שם, כותבת שהבן חזר ושהמרכז הוא היחיד שהביא אותו למצבו הנוכחי.',
+          en: 'A family, without a name, writes that their son came back and that the center is the only one that brought him to where he is.',
         },
       },
     ],
@@ -1470,8 +1472,8 @@ const listed: Center[] = [
       en: 'An international drug program without substitute drugs, using a sauna, exercise, and nutrition.',
     },
     description: {
-      he: 'העמוד בעברית מתאר גמילה לא רפואית בלי תחליפי סם, ואחר כך סילוק רעלים בשילוב פעילות גופנית, הזעה בסאונה יבשה ותזונה. הטלפון בעמוד הוא הקו הבינלאומי 1-800-737-5250, והכתובת שם היא בלוס אנג׳לס. דפי זהב וספריית עסקים רושמים סניף בהדקלים 110 בפרדס חנה, בטלפון 077-5448575.',
-      en: 'The Hebrew page describes a non-medical withdrawal without substitute drugs, then a detox that combines exercise, sweating in a dry sauna, and nutrition. The phone on that page is the international line 1-800-737-5250, and the address there is in Los Angeles. The Yellow Pages and a business directory list a branch at 110 HaDekalim in Pardes Hanna, phone 077-5448575.',
+      he: 'הגמילה אינה רפואית ובלי תחליפי סם, ואחריה סילוק רעלים בשילוב פעילות גופנית, הזעה בסאונה יבשה ותזונה. הטלפון בעמוד הוא הקו הבינלאומי 1-800-737-5250, והכתובת שם היא בלוס אנג׳לס. דפי זהב וספריית עסקים רושמים סניף בהדקלים 110 בפרדס חנה, בטלפון 077-5448575.',
+      en: 'The withdrawal is non-medical, without substitute drugs, followed by a detox that combines exercise, sweating in a dry sauna, and nutrition. The phone on that page is the international line 1-800-737-5250, and the address there is in Los Angeles. The Yellow Pages and a business directory list a branch at 110 HaDekalim in Pardes Hanna, phone 077-5448575.',
     },
     pricing: null,
     social: [
@@ -1513,8 +1515,8 @@ const listed: Center[] = [
     focus: ['drugs', 'alcohol', 'gambling', 'youth'],
     languages: { he: '', en: '' },
     hours: {
-      he: 'בכותרת האתר: כל יום 09:30–14:30, ובערב 16:30–21:30. עמוד האודות כותב חמישה ימים, 09:00–14:00',
-      en: 'The site footer says every day 09:30–14:30, and evenings 16:30–21:30. The about page says five days, 09:00–14:00',
+      he: 'בכותרת האתר: כל יום 09:30–14:30, ובערב 16:30–21:30. חמישה ימים, 09:00–14:00',
+      en: 'The site footer says every day 09:30–14:30, and evenings 16:30–21:30. Five days, 09:00–14:00',
     },
     ages: { he: 'מבוגרים, צעירים ובני נוער, לפי עמוד הבית', en: 'Adults, young adults, and youth, according to the homepage' },
     supervision: { he: 'המרכז נוסד על ידי פז אידן וכפיר שיין', en: 'The center was founded by Paz Idan and Kfir Shein' },
@@ -1523,12 +1525,12 @@ const listed: Center[] = [
       en: 'A day center in Ramat Hasharon, without an overnight stay, in groups of up to 12, for people who are functioning and dealing with addiction.',
     },
     description: {
-      he: 'האתר מתאר טיפול בסמים, אלכוהול, הימורים, מסכים, תרופות ופורנוגרפיה, עם פסיכיאטר, נרקולוג, עובדים סוציאליים ו־12 הצעדים. פסקת הקשר בעמוד יצירת הקשר מציינת גם 052-9270878. עמוד אחר מציין 073-802-0075 וכתובת גלעד 3.',
-      en: 'The site describes care for drugs, alcohol, gambling, screens, medication, and pornography, with a psychiatrist, an addiction doctor, social workers, and the 12 steps. The contact-page introduction also lists 052-9270878. Another page lists 073-802-0075 and the address 3 Gilad.',
+      he: 'יש טיפול בסמים, אלכוהול, הימורים, מסכים, תרופות ופורנוגרפיה, עם פסיכיאטר, נרקולוג, עובדים סוציאליים ו־12 הצעדים. פסקת הקשר בעמוד יצירת הקשר מציינת גם 052-9270878. עמוד אחר מציין 073-802-0075 וכתובת גלעד 3.',
+      en: 'There is care for drugs, alcohol, gambling, screens, medication, and pornography, with a psychiatrist, an addiction doctor, social workers, and the 12 steps. The contact-page introduction also lists 052-9270878. Another page lists 073-802-0075 and the address 3 Gilad.',
     },
     pricing: {
       he: 'בעמוד גמילה מתרופות: מסלול בוקר 14,999 ש״ח לחודש, מסלול ערב 7,999 ש״ח לחודש. באותו עמוד הכתובת היא גלעד 3.',
-      en: 'On the medication-detox page: a morning track at 14,999 NIS a month, and an evening track at 7,999 NIS a month. That page gives the address as 3 Gilad.',
+      en: 'On the medication-detox page: a morning track at 14,999 NIS a month, and an evening track at 7,999 NIS a month. The address is 3 Gilad.',
     },
     social: [],
     quotes: [
@@ -1539,8 +1541,8 @@ const listed: Center[] = [
         },
         by: { he: 'אסף פרופר, בעמוד חוות הדעת באתר', en: 'Asaf Proper, on the site’s testimonials page' },
         detail: {
-          he: 'עמוד חוות הדעת מפרסם את אסף פרופר, שמודה לפז אידן ומתאר אותו כאיש חשוב בתחום ההחלמה.',
-          en: 'The testimonials page publishes Asaf Proper, who thanks Paz Idan and describes him as an important person in recovery.',
+          he: 'אסף פרופר מודה לפז אידן ומתאר אותו כאיש חשוב בתחום ההחלמה.',
+          en: 'Asaf Proper thanks Paz Idan and describes him as an important person in recovery.',
         },
       },
       {
@@ -1550,8 +1552,8 @@ const listed: Center[] = [
         },
         by: { he: 'סאן משולם, בעמוד חוות הדעת באתר', en: 'San Meshulam, on the site’s testimonials page' },
         detail: {
-          he: 'עמוד חוות הדעת מפרסם את סאן משולם, שכותב על מקצועיות, סבלנות והקשבה.',
-          en: 'The testimonials page publishes San Meshulam, who writes about professionalism, patience, and listening.',
+          he: 'סאן משולם כותב על מקצועיות, סבלנות והקשבה.',
+          en: 'San Meshulam writes about professionalism, patience, and listening.',
         },
       },
     ],
@@ -1569,7 +1571,7 @@ const listed: Center[] = [
     featured: true,
     featuredOrder: 3,
     officialSite: "https://sanity-il.com/",
-    longDescription: {"he": "רוח בכפר שאטו הוא מרכז גמילה מקבוצת רוח בכפר, בווילה בקיסריה. לפי האתר יש בו חדרים פרטיים עם שירותים צמודים, בריכה, חדר כושר וסאונה.\n\nהתהליך מבוסס על אבחון אישי של מומחה להתמכרויות וכולל גמילה פיזית ונפשית, טיפול פרטני, קבוצתי ומשפחתי. השהות מלאה, לטווח קצר או ארוך, והצוות נמצא במקום סביב השעון.", "en": "Ruach Bakfar Château is a rehab center of the Ruach Bakfar group, in a villa in Caesarea. The site lists private rooms with en-suite bathrooms, a pool, a gym, and a sauna.\n\nTreatment starts from a personal assessment by an addiction specialist and covers physical and psychological withdrawal with individual, group, and family work. Stays are full time, short or long, with staff on site around the clock."},
+    longDescription: {"he": "רוח בכפר שאטו הוא מרכז גמילה מקבוצת רוח בכפר, בווילה בקיסריה. לפי האתר יש בו חדרים פרטיים עם שירותים צמודים, בריכה, חדר כושר וסאונה.\n\nהתהליך מבוסס על אבחון אישי של מומחה להתמכרויות וכולל גמילה פיזית ונפשית, טיפול פרטני, קבוצתי ומשפחתי. השהות מלאה, לטווח קצר או ארוך, והצוות נמצא במקום סביב השעון.", "en": "Ruach Bakfar Château is a rehab center of the Ruach Bakfar group, in a villa in Caesarea. There are private rooms with en-suite bathrooms, a pool, a gym, and a sauna.\n\nTreatment starts from a personal assessment by an addiction specialist and covers physical and psychological withdrawal with individual, group, and family work. Stays are full time, short or long, with staff on site around the clock."},
     programs: [{"name": {"he": "טיפול בשהות מלאה", "en": "Residential treatment"}, "description": {"he": "טיפול פרטני, קבוצתי ומשפחתי, פסיכותרפיה, גוף ונפש ו-12 הצעדים.", "en": "Individual, group, and family therapy, psychotherapy, mind-body work, and the 12 steps."}}],
     treats: ["drugs", "alcohol", "gambling", "dual"],
     staff: [{"name": "אבי לידג'י", "role": {"he": "מייסד ובעלים", "en": "Founder and owner"}}, {"name": "ארנון גולוב", "role": {"he": "בעלים, פסיכותרפיסט", "en": "Owner, psychotherapist"}}, {"name": "ד\"ר מחמוד טקאלה", "role": {"he": "נרקולוג, מנהל תחום הגמילה הפיזית", "en": "Addiction doctor, head of physical detox"}}, {"name": "ד\"ר חורחה גלסר", "role": {"he": "פסיכיאטר", "en": "Psychiatrist"}}, {"name": "מאדי גבארה", "role": {"he": "אח מוסמך", "en": "Registered nurse"}}, {"name": "רייצ'ל דרעי", "role": {"he": "עובדת סוציאלית ומטפלת", "en": "Social worker and therapist"}}, {"name": "דורון פאר", "role": {"he": "פסיכותרפיסט", "en": "Psychotherapist"}}, {"name": "שרון אלגרבלי", "role": {"he": "פסיכותרפיסט ומנחה קבוצות 12 צעדים", "en": "Psychotherapist and 12-step group facilitator"}}, {"name": "יעל קוינטנר", "role": {"he": "מטפלת הוליסטית", "en": "Holistic therapist"}}, {"name": "יעל קינן", "role": {"he": "ליווי בני משפחה", "en": "Family support"}}],
@@ -1582,8 +1584,8 @@ const listed: Center[] = [
     city: { he: 'קיסריה', en: 'Caesarea' },
     region: { he: 'חוף הכרמל', en: 'Hof HaCarmel' },
     address: {
-      he: 'האביב 1, קיסריה. עמוד הקשר כותב שהכתובת למשלוח דואר',
-      en: '1 HaAviv, Caesarea. The contact page says the address is for mail',
+      he: 'האביב 1, קיסריה. הכתובת למשלוח דואר',
+      en: '1 HaAviv, Caesarea. The address for mail',
     },
     lat: 32.5115,
     lng: 34.9075,
@@ -1601,7 +1603,7 @@ const listed: Center[] = [
     care: ['residential'],
     focus: ['drugs', 'alcohol', 'gambling', 'dual'],
     languages: { he: '', en: '' },
-    hours: { he: 'מענה אנושי 24/7. הצוות במקום 24/7 לפי עמוד האודות', en: 'A person answers 24/7. The about page says staff are on site 24/7' },
+    hours: { he: 'מענה אנושי 24/7. הצוות במקום 24/7 לפי עמוד האודות', en: 'A person answers 24/7. Staff are on site 24/7' },
     ages: { he: 'מגיל 18', en: 'From age 18' },
     supervision: {
       he: 'מדיניות הפרטיות רושמת את י.א שאטו בע״מ, מספר 516827425.',
@@ -1612,8 +1614,8 @@ const listed: Center[] = [
       en: 'A detox center in a Caesarea villa, full stay, for drugs, alcohol, medication, opioids, and gambling.',
     },
     description: {
-      he: 'עמוד האודות מתאר טיפול פרטני, קבוצתי ומשפחתי, 12 הצעדים, וחדרים פרטיים עם בריכה, חדר כושר וסאונה. בכותרת הטלפון הוא 052-695-0900, ובתחתית העמוד מופיע גם 050-6950900. עמוד הבית מתאר גם בית מאזן כחלופה לאשפוז פסיכיאטרי.',
-      en: 'The about page describes individual, group, and family care, the 12 steps, and private rooms with a pool, gym, and sauna. The header phone is 052-695-0900, and the footer also lists 050-6950900. The homepage also describes a balancing house as an alternative to psychiatric hospitalization.',
+      he: 'יש טיפול פרטני, קבוצתי ומשפחתי, 12 הצעדים, וחדרים פרטיים עם בריכה, חדר כושר וסאונה. בכותרת הטלפון הוא 052-695-0900, ובתחתית העמוד מופיע גם 050-6950900. יש גם בית מאזן כחלופה לאשפוז פסיכיאטרי.',
+      en: 'There is individual, group, and family care, the 12 steps, and private rooms with a pool, gym, and sauna. The header phone is 052-695-0900, and the footer also lists 050-6950900. The homepage also describes a balancing house as an alternative to psychiatric hospitalization.',
     },
     pricing: null,
     social: [{ network: 'facebook', url: 'https://www.facebook.com/ruahyam/' }],
@@ -1635,7 +1637,7 @@ const listed: Center[] = [
     longDescription: {"he": "מרכז הגמילה של E-ZONE בקיסריה מציע שהות מלאה בווילה, למבוגרים מגיל 18. לפי אתר הרשת, התוכנית משלבת שיטות מקובלות לטיפול בהתמכרויות עם שיטות משלימות, וטיפול פרטני בתוך מסגרת קבוצתית.\n\nבקבלה נעשית הערכה פסיכו-סוציאלית ולפיה נבנית תוכנית, שמתעדכנת בהמשך.", "en": "The E-ZONE rehab center in Caesarea offers a full stay in a villa for adults from age 18. According to the group site, the program combines established addiction treatment with complementary methods, with individual work inside a group setting.\n\nA psychosocial assessment at intake shapes a plan that is reviewed as treatment progresses."},
     programs: [{"name": {"he": "גמילה פיזית", "en": "Physical detox"}, "description": {"he": "השלב הראשון, הפסקת השימוש בחומר.", "en": "The first stage: stopping use of the substance."}, "duration": {"he": "2 עד 4 שבועות", "en": "2 to 4 weeks"}}, {"name": {"he": "גמילה נפשית", "en": "Psychological stage"}, "description": {"he": "עבודה על דפוסי התנהגות והתמודדות, בגישות פסיכודינמיות וקוגניטיביות-התנהגותיות, בקבוצה ובפרטני.", "en": "Work on behavior patterns and coping, using psychodynamic and cognitive-behavioral approaches in group and individual sessions."}, "duration": {"he": "נקבע אישית על ידי הרופאים", "en": "Set individually by the doctors"}}],
     treats: ["drugs", "alcohol", "dual"],
-    faq: [{"q": {"he": "כמה זמן נמשכים תסמיני גמילה מכדורי הרגעה?", "en": "How long do sedative withdrawal symptoms last?"}, "a": {"he": "לפי האתר השלב החריף נמשך בדרך כלל שבועיים עד חודש, וגלי חרדה עשויים להימשך כמה חודשים. ההפחתה נעשית בהדרגה ובליווי רפואי.", "en": "The site says the acute phase usually lasts two weeks to a month, and waves of anxiety may continue for several months. Doses are reduced gradually under medical supervision."}}, {"q": {"he": "כמה עולה טיפול בהתמכרויות?", "en": "What does addiction treatment cost?"}, "a": {"he": "באופן כללי, לפי האתר, טיפול ציבורי ממומן ברובו או במלואו אך כרוך בהמתנה, ובמרכזים פרטיים העלות היא לרוב 35,000 עד 40,000 ש״ח לחודש. זה אינו מחירון של E-ZONE.", "en": "In general, the site says, public treatment is mostly or fully funded but involves waiting, while private centers usually cost NIS 35,000 to 40,000 a month. This is not an E-ZONE price list."}}],
+    faq: [{"q": {"he": "כמה זמן נמשכים תסמיני גמילה מכדורי הרגעה?", "en": "How long do sedative withdrawal symptoms last?"}, "a": {"he": "לפי האתר השלב החריף נמשך בדרך כלל שבועיים עד חודש, וגלי חרדה עשויים להימשך כמה חודשים. ההפחתה נעשית בהדרגה ובליווי רפואי.", "en": "The acute phase usually lasts two weeks to a month, and waves of anxiety may continue for several months. Doses are reduced gradually under medical supervision."}}, {"q": {"he": "כמה עולה טיפול בהתמכרויות?", "en": "What does addiction treatment cost?"}, "a": {"he": "באופן כללי, לפי האתר, טיפול ציבורי ממומן ברובו או במלואו אך כרוך בהמתנה, ובמרכזים פרטיים העלות היא לרוב 35,000 עד 40,000 ש״ח לחודש. זה אינו מחירון של E-ZONE.", "en": "In general, public treatment is mostly or fully funded but involves waiting, while private centers usually cost NIS 35,000 to 40,000 a month. This is not an E-ZONE price list."}}],
     videos: [{"provider": "youtube", "id": "7A2kjGFTdbs", "title": {"he": "סרטון 1 מאתר E-ZONE", "en": "Video 1 from the E-ZONE site"}}],
     staff: [{"name": "רנטה בינו", "role": {"he": "מנהלת המרכז, עובדת סוציאלית קלינית", "en": "Center director, clinical social worker"}}, {"name": "יעקב בן עטיה", "role": {"he": "רכז המרכז", "en": "Center coordinator"}}, {"name": "ד״ר ילנה זבניאצקובסקי", "role": {"he": "רופאה בנרקולוגיה ופסיכותרפיה", "en": "Doctor, addiction medicine and psychotherapy"}}, {"name": "דנה דרוקר", "role": {"he": "עובדת סוציאלית קלינית", "en": "Clinical social worker"}}, {"name": "רמי רומנובסקי", "role": {"he": "פסיכותרפיסט", "en": "Psychotherapist"}}, {"name": "יפעת רומנו", "role": {"he": "פסיכודרמה ו-CBT, מנחת קבוצות", "en": "Psychodrama and CBT, group facilitator"}}, {"name": "סנדרה שנקר בריאר", "role": {"he": "מנכ״לית קבוצת E-ZONE", "en": "CEO of the E-ZONE group"}}, {"name": "ד״ר יצחק דנגור", "role": {"he": "הפסיכיאטר הראשי של הקבוצה", "en": "Chief psychiatrist of the group"}}, {"name": "רון מנחם", "role": {"he": "ממייסדות הקבוצה, ניהול והדרכה", "en": "Co-founder, management and training"}}],
     gallery: ["/images/centers/ezone-caesarea/01.jpg", "/images/centers/ezone-caesarea/02.jpg", "/images/centers/ezone-caesarea/03.jpg", "/images/centers/ezone-caesarea/04.jpg", "/images/centers/ezone-caesarea/05.jpg", "/images/centers/ezone-caesarea/06.jpg", "/images/centers/ezone-caesarea/07.jpg", "/images/centers/ezone-caesarea/08.jpg", "/images/centers/ezone-caesarea/09.jpg", "/images/centers/ezone-caesarea/10.jpg"],
@@ -1666,16 +1668,16 @@ const listed: Center[] = [
     hours: { he: 'הצוות במקום 24/7. ייעוץ טלפוני מתואר כזמין 24/7', en: 'Staff are on site 24/7. Phone advice is described as available 24/7' },
     ages: { he: 'מגיל 18', en: 'From age 18' },
     supervision: {
-      he: 'האתר כותב שהמרכז פועל ברישוי משולב לגמילה, טיפול ושיקום',
-      en: 'The site says the center operates under a combined license for detox, treatment, and rehabilitation',
+      he: 'המרכז פועל ברישוי משולב לגמילה, טיפול ושיקום',
+      en: 'The center operates under a combined license for detox, treatment, and rehabilitation',
     },
     summary: {
       he: 'מכון גמילה פרטי של רשת איזון בקיסריה, שהייה מלאה מגיל 18, קרוב לים.',
       en: 'A private E-ZONE detox center in Caesarea, full stay from age 18, near the sea.',
     },
     description: {
-      he: 'עמוד הסניף נותן את ענבר 50 ואת הטלפון 072-3341881. באתר מופיע גם 050-5225529. הטיפול כולל נרקולוגים, פסיכיאטרים, פסיכולוגים, עובדים סוציאליים, יוגה, פילאטיס והידרותרפיה, בווילה עם בריכה, חדר כושר וסאונה. האתר כותב על יותר מ־15 שנות ניסיון. מדריך מרפאות רושם כתובת אחרת, עפרוני 1.',
-      en: 'The branch page gives 50 Inbar and the phone 072-3341881. The site also lists 050-5225529. Care includes addiction doctors, psychiatrists, psychologists, social workers, yoga, Pilates, and hydrotherapy, in a villa with a pool, gym, and sauna. The site says it has more than 15 years of experience. A clinic directory lists a different address, 1 Ofroni.',
+      he: 'עמוד הסניף נותן את ענבר 50 ואת הטלפון 072-3341881. באתר מופיע גם 050-5225529. הטיפול כולל נרקולוגים, פסיכיאטרים, פסיכולוגים, עובדים סוציאליים, יוגה, פילאטיס והידרותרפיה, בווילה עם בריכה, חדר כושר וסאונה. יש ניסיון של יותר מ־15 שנים. מדריך מרפאות רושם כתובת אחרת, עפרוני 1.',
+      en: 'The branch page gives 50 Inbar and the phone 072-3341881. The site also lists 050-5225529. Care includes addiction doctors, psychiatrists, psychologists, social workers, yoga, Pilates, and hydrotherapy, in a villa with a pool, gym, and sauna. It has more than 15 years of experience. A clinic directory lists a different address, 1 Ofroni.',
     },
     pricing: null,
     social: [],
@@ -1713,19 +1715,19 @@ const listed: Center[] = [
     ages: { he: 'בני נוער, צעירים ובני משפחותיהם.', en: 'Youth, young adults, and their families.' },
     supervision: {
       he: 'עמותה רשומה, ע״ר 580008878, שנוסדה ב־1974 על ידי עדה מכנס. המנכ״ל בעמוד צור הקשר: אסף כנען. זו אינה אשפוזית גמילה',
-      en: 'A registered association, number 580008878, founded in 1974 by Ada Machnes. The contact page names Asaf Knaan as CEO. This is not a detox ward',
+      en: 'A registered association, number 580008878, founded in 1974 by Ada Machnes. Asaf Knaan is the CEO. This is not a detox ward',
     },
     summary: {
       he: 'עמותה ארצית לייעוץ וטיפול אישי לבני נוער, צעירים ומשפחות סביב סמים ואלכוהול, מרמת ישי.',
       en: 'A national association for individual counseling of youth, young adults, and families around drugs and alcohol, based in Ramat Yishai.',
     },
     description: {
-      he: 'עמוד הבית מתאר ייעוץ, תמיכה וטיפול אישי לבני נוער, צעירים ומשפחות בהתמודדות עם סמים, אלכוהול וחומרים ממכרים, עם הדרכת הורים כשאפשר. הוא כותב שהעמותה נוסדה כדי לצמצם שימוש בסמים, אלכוהול, הימורים ופורנוגרפיה, ושהמטפלים הם עובדים סוציאליים ותרפיסטים. במקרה הצורך העמותה מסבסדת את עלות הטיפול. העמוד גם מתאר הרצאות ומניעה בקהילה. הסיכה היא רחוב האלון ברמת ישי, לא מספר הבניין.',
-      en: 'The homepage describes counseling, support, and individual care for youth, young adults, and families dealing with drugs, alcohol, and addictive substances, with parent guidance when possible. It says the association was founded to reduce use of drugs, alcohol, gambling, and pornography, and that the practitioners are social workers and therapists. When needed the association subsidizes the cost. The page also describes community lectures and prevention. The pin is HaAlon street in Ramat Yishai, not the building number.',
+      he: 'יש ייעוץ, תמיכה וטיפול אישי לבני נוער, צעירים ומשפחות בהתמודדות עם סמים, אלכוהול וחומרים ממכרים, עם הדרכת הורים כשאפשר. הוא כותב שהעמותה נוסדה כדי לצמצם שימוש בסמים, אלכוהול, הימורים ופורנוגרפיה, ושהמטפלים הם עובדים סוציאליים ותרפיסטים. במקרה הצורך העמותה מסבסדת את עלות הטיפול. יש גם הרצאות ומניעה בקהילה. הסיכה היא רחוב האלון ברמת ישי, לא מספר הבניין.',
+      en: 'The homepage describes counseling, support, and individual care for youth, young adults, and families dealing with drugs, alcohol, and addictive substances, with parent guidance when possible. It says the association was founded to reduce use of drugs, alcohol, gambling, and pornography, and that the practitioners are social workers and therapists. When needed the association subsidizes the cost. There are also community lectures and prevention. The pin is HaAlon street in Ramat Yishai, not the building number.',
     },
     pricing: {
-      he: 'העמוד כותב שבמקרה הצורך עלות הטיפול מסובסדת על ידי העמותה.',
-      en: 'The page says that when needed the association subsidizes the cost.',
+      he: 'במקרה הצורך העמותה מסבסדת את עלות הטיפול.',
+      en: 'When needed the association subsidizes the cost.',
     },
     social: [],
     quotes: [],
@@ -1764,8 +1766,8 @@ const listed: Center[] = [
     hours: { he: 'הוא כותב שמשך הטיפול הוא בין עשרה ימים לשלושה שבועות', en: 'It says the stay runs from ten days to three weeks' },
     ages: { he: 'מבוגרים מעל גיל 18', en: 'Adults over 18' },
     supervision: {
-      he: 'עמוד משרד הבריאות כותב שהמרכז מופעל ומפוקח על ידי המשרד. זו המסגרת הארצית למי שמצבו הנפשי מאוזן ורוצה גמילה גופנית',
-      en: 'The Health Ministry page says the center is operated and supervised by the ministry. This is the national ward for someone whose mental state is stable and who wants physical detox',
+      he: 'המרכז מופעל ומפוקח על ידי משרד הבריאות. זו המסגרת הארצית למי שמצבו הנפשי מאוזן ורוצה גמילה גופנית',
+      en: 'The center is operated and supervised by the Ministry of Health. This is the national ward for someone whose mental state is stable and who wants physical detox',
     },
     summary: {
       he: 'מחלקה ממשלתית לתחלואה כפולה בבאר שבע, לגמילה גופנית כשהמצב הנפשי מאוזן.',
@@ -1773,11 +1775,11 @@ const listed: Center[] = [
     },
     description: {
       he: 'עמוד התחלואה הכפולה של משרד הבריאות נותן את הצדיק מירושלים 2, את הטלפון 08-6401716 ואת הפקס 08-6401507. הוא כותב שהגמילה הגופנית נעשית בפיקוח רפואי, עם טיפול תרופתי קצר, ואחריה המשך טיפול ושיקום. המימון ברובו ממשרד הבריאות, עם השתתפות עצמית. הסיכה היא רחוב הצדיק מירושלים, לא מספר הבניין.',
-      en: 'The Health Ministry dual-diagnosis page gives 2 HaTzadik MiYerushalayim, the phone 08-6401716, and the fax 08-6401507. It says physical detox is medically supervised, with short-term medication, and is followed by further treatment and rehabilitation. Funding is mostly from the Health Ministry, with a copay. The pin is HaTzadik MiYerushalayim street, not the building number.',
+      en: 'The address is 2 HaTzadik MiYerushalayim. It says physical detox is medically supervised, with short-term medication, and is followed by further treatment and rehabilitation. Funding is mostly from the Health Ministry, with a copay. The pin is HaTzadik MiYerushalayim street, not the building number.',
     },
     pricing: {
-      he: 'העמוד כותב שהטיפול ממומן ברובו על ידי משרד הבריאות, עם השתתפות עצמית.',
-      en: 'The page says care is mostly funded by the Health Ministry, with a copay.',
+      he: 'הטיפול ממומן ברובו על ידי משרד הבריאות, עם השתתפות עצמית.',
+      en: 'Care is mostly funded by the Health Ministry, with a copay.',
     },
     social: [],
     quotes: [],
@@ -1818,12 +1820,12 @@ const listed: Center[] = [
       en: 'A closed men’s ward at Abarbanel, for physical detox and psychiatric stabilization.',
     },
     description: {
-      he: 'עמוד התחלואה הכפולה נותן את קק״ל 15 בבת ים, את הטלפון 03-8422909 ואת הפקס 03-6583503. הוא כותב שהטיפול ממומן כמו אשפוז פסיכיאטרי רגיל. הסיכה היא מתחם בית החולים אברבנאל במפת הרחובות, ברחוב דון יוסף הנשיא, והעמוד עצמו נותן את קק״ל 15.',
+      he: 'עמוד התחלואה הכפולה נותן את קק״ל 15 בבת ים, את הטלפון 03-8422909 ואת הפקס 03-6583503. הוא כותב שהטיפול ממומן כמו אשפוז פסיכיאטרי רגיל. הסיכה היא מתחם בית החולים אברבנאל במפת הרחובות, ברחוב דון יוסף הנשיא, והכתובת הרשמית היא קק״ל 15.',
       en: 'The dual-diagnosis page gives 15 KKL in Bat Yam, the phone 03-8422909, and the fax 03-6583503. It says care is funded the same way as ordinary psychiatric hospitalization. The pin is the Abarbanel hospital campus on the street map, on Don Yosef HaNasi, while the page itself gives 15 KKL.',
     },
     pricing: {
-      he: 'העמוד כותב שהטיפול ממומן על ידי משרד הבריאות כמו אשפוז פסיכיאטרי רגיל.',
-      en: 'The page says care is funded by the Health Ministry the same way as ordinary psychiatric hospitalization.',
+      he: 'הטיפול ממומן על ידי משרד הבריאות כמו אשפוז פסיכיאטרי רגיל.',
+      en: 'Care is funded by the Health Ministry the same way as ordinary psychiatric hospitalization.',
     },
     social: [],
     quotes: [],
@@ -1868,8 +1870,8 @@ const listed: Center[] = [
       en: 'The dual-diagnosis page places department H in Pardesiya and gives the phones 09-8981210, 09-8981211, and 09-8981111. Care is funded the same way as ordinary psychiatric hospitalization.',
     },
     pricing: {
-      he: 'העמוד כותב שהטיפול ממומן על ידי משרד הבריאות כמו אשפוז פסיכיאטרי רגיל.',
-      en: 'The page says care is funded by the Health Ministry the same way as ordinary psychiatric hospitalization.',
+      he: 'הטיפול ממומן על ידי משרד הבריאות כמו אשפוז פסיכיאטרי רגיל.',
+      en: 'Care is funded by the Health Ministry the same way as ordinary psychiatric hospitalization.',
     },
     social: [],
     quotes: [],
@@ -1920,8 +1922,8 @@ const listed: Center[] = [
       en: 'The dual-diagnosis page places department A4 in Hadera and gives the phone 04-6278742. The pin is Sderot Gaudi in the Menashe regional council, the street the map shows near the hospital, and not a verified ward entrance. Care is funded the same way as ordinary psychiatric hospitalization.',
     },
     pricing: {
-      he: 'העמוד כותב שהטיפול ממומן על ידי משרד הבריאות כמו אשפוז פסיכיאטרי רגיל.',
-      en: 'The page says care is funded by the Health Ministry the same way as ordinary psychiatric hospitalization.',
+      he: 'הטיפול ממומן על ידי משרד הבריאות כמו אשפוז פסיכיאטרי רגיל.',
+      en: 'Care is funded by the Health Ministry the same way as ordinary psychiatric hospitalization.',
     },
     social: [],
     quotes: [],
@@ -1966,8 +1968,8 @@ const listed: Center[] = [
       en: 'The dual-diagnosis page places closed department A in Givat Shaul B and gives the phone 02-6551550. The pin is the Kfar Shaul hospital campus on the street map, on Kanfei Nesharim. Care is funded the same way as ordinary psychiatric hospitalization.',
     },
     pricing: {
-      he: 'העמוד כותב שהטיפול ממומן על ידי משרד הבריאות כמו אשפוז פסיכיאטרי רגיל.',
-      en: 'The page says care is funded by the Health Ministry the same way as ordinary psychiatric hospitalization.',
+      he: 'הטיפול ממומן על ידי משרד הבריאות כמו אשפוז פסיכיאטרי רגיל.',
+      en: 'Care is funded by the Health Ministry the same way as ordinary psychiatric hospitalization.',
     },
     social: [],
     quotes: [],
@@ -1985,7 +1987,7 @@ const listed: Center[] = [
     longDescription: {"he": "הבית של E-ZONE ברעננה נמצא בווילה פרטית ומיועד למבוגרים שמתמודדים עם התמכרות לצד חרדה, דיכאון, טראומה או משבר נפשי.\n\nלפי עמוד הסניף, התוכנית נבנית אחרי הערכה מקצועית וכוללת טיפול פרטני וקבוצתי, ליווי פסיכיאטרי ונרקולוגי, עבודה על טריגרים ודחפים, עבודה עם המשפחה ותכנון ההמשך.", "en": "The E-ZONE house in Ra’anana is in a private villa and serves adults dealing with addiction alongside anxiety, depression, trauma, or a mental health crisis.\n\nAccording to the branch page, the plan follows a professional assessment and includes individual and group therapy, psychiatric and addiction-medicine follow-up, work on triggers and urges, family work, and planning for what comes next."},
     programs: [{"name": {"he": "בית מאזן לתחלואה כפולה", "en": "Dual-diagnosis house"}, "description": {"he": "שגרה יומית מובנית עם טיפול פרטני וקבוצתי ופעילויות טיפוליות.", "en": "A structured daily routine with individual and group therapy and therapeutic activities."}}],
     treats: ["drugs", "alcohol", "dual"],
-    faq: [{"q": {"he": "כמה זמן נמשכים תסמיני גמילה מכדורי הרגעה?", "en": "How long do sedative withdrawal symptoms last?"}, "a": {"he": "לפי האתר השלב החריף נמשך בדרך כלל שבועיים עד חודש, וגלי חרדה עשויים להימשך כמה חודשים. ההפחתה נעשית בהדרגה ובליווי רפואי.", "en": "The site says the acute phase usually lasts two weeks to a month, and waves of anxiety may continue for several months. Doses are reduced gradually under medical supervision."}}, {"q": {"he": "כמה עולה טיפול בהתמכרויות?", "en": "What does addiction treatment cost?"}, "a": {"he": "באופן כללי, לפי האתר, טיפול ציבורי ממומן ברובו או במלואו אך כרוך בהמתנה, ובמרכזים פרטיים העלות היא לרוב 35,000 עד 40,000 ש״ח לחודש. זה אינו מחירון של E-ZONE.", "en": "In general, the site says, public treatment is mostly or fully funded but involves waiting, while private centers usually cost NIS 35,000 to 40,000 a month. This is not an E-ZONE price list."}}],
+    faq: [{"q": {"he": "כמה זמן נמשכים תסמיני גמילה מכדורי הרגעה?", "en": "How long do sedative withdrawal symptoms last?"}, "a": {"he": "לפי האתר השלב החריף נמשך בדרך כלל שבועיים עד חודש, וגלי חרדה עשויים להימשך כמה חודשים. ההפחתה נעשית בהדרגה ובליווי רפואי.", "en": "The acute phase usually lasts two weeks to a month, and waves of anxiety may continue for several months. Doses are reduced gradually under medical supervision."}}, {"q": {"he": "כמה עולה טיפול בהתמכרויות?", "en": "What does addiction treatment cost?"}, "a": {"he": "באופן כללי, לפי האתר, טיפול ציבורי ממומן ברובו או במלואו אך כרוך בהמתנה, ובמרכזים פרטיים העלות היא לרוב 35,000 עד 40,000 ש״ח לחודש. זה אינו מחירון של E-ZONE.", "en": "In general, public treatment is mostly or fully funded but involves waiting, while private centers usually cost NIS 35,000 to 40,000 a month. This is not an E-ZONE price list."}}],
     staff: [{"name": "חן יפרח", "role": {"he": "מנהלת הבית, קרימינולוגית קלינית ומטפלת זוגית ומשפחתית", "en": "House director, clinical criminologist, couple and family therapist"}}, {"name": "עידו נחום", "role": {"he": "רכז הבית", "en": "House coordinator"}}, {"name": "ניצן בר נתן", "role": {"he": "עובדת סוציאלית קלינית", "en": "Clinical social worker"}}, {"name": "חדיג׳ה גרה", "role": {"he": "אחות מוסמכת", "en": "Registered nurse"}}, {"name": "סנדרה שנקר בריאר", "role": {"he": "מנכ״לית קבוצת E-ZONE", "en": "CEO of the E-ZONE group"}}, {"name": "ד״ר יצחק דנגור", "role": {"he": "הפסיכיאטר הראשי של הקבוצה", "en": "Chief psychiatrist of the group"}}, {"name": "רון מנחם", "role": {"he": "ממייסדות הקבוצה, ניהול והדרכה", "en": "Co-founder, management and training"}}],
     gallery: ["/images/centers/ezone-raanana/01.jpg", "/images/centers/ezone-raanana/02.jpg", "/images/centers/ezone-raanana/03.webp", "/images/centers/ezone-raanana/04.webp", "/images/centers/ezone-raanana/05.webp", "/images/centers/ezone-raanana/06.webp", "/images/centers/ezone-raanana/07.webp"],
     galleryApproved: false,
@@ -2029,7 +2031,7 @@ const listed: Center[] = [
     officialSite: "https://ezone-rehab.co.il/Branch/%D7%91%D7%99%D7%AA-%D7%9E%D7%90%D7%96%D7%9F-e-zone-%D7%A7%D7%99%D7%A1%D7%A8%D7%99%D7%94-%D7%9C%D7%AA%D7%97%D7%9C%D7%95%D7%90%D7%94-%D7%9B%D7%A4%D7%95%D7%9C%D7%94/",
     longDescription: {"he": "בית המאזן של E-ZONE בקיסריה מיועד לתחלואה כפולה: התמכרות לצד קושי נפשי כמו דיכאון, חרדה, פוסט טראומה או הפרעת אישיות. לפי עמוד הסניף, שני הצדדים מטופלים במקביל.", "en": "The E-ZONE stabilization house in Caesarea is for dual diagnosis: addiction alongside conditions such as depression, anxiety, post-traumatic stress, or a personality disorder. According to the branch page, both are treated in parallel."},
     treats: ["drugs", "alcohol", "gambling", "dual"],
-    faq: [{"q": {"he": "כמה זמן נמשכים תסמיני גמילה מכדורי הרגעה?", "en": "How long do sedative withdrawal symptoms last?"}, "a": {"he": "לפי האתר השלב החריף נמשך בדרך כלל שבועיים עד חודש, וגלי חרדה עשויים להימשך כמה חודשים. ההפחתה נעשית בהדרגה ובליווי רפואי.", "en": "The site says the acute phase usually lasts two weeks to a month, and waves of anxiety may continue for several months. Doses are reduced gradually under medical supervision."}}, {"q": {"he": "כמה עולה טיפול בהתמכרויות?", "en": "What does addiction treatment cost?"}, "a": {"he": "באופן כללי, לפי האתר, טיפול ציבורי ממומן ברובו או במלואו אך כרוך בהמתנה, ובמרכזים פרטיים העלות היא לרוב 35,000 עד 40,000 ש״ח לחודש. זה אינו מחירון של E-ZONE.", "en": "In general, the site says, public treatment is mostly or fully funded but involves waiting, while private centers usually cost NIS 35,000 to 40,000 a month. This is not an E-ZONE price list."}}],
+    faq: [{"q": {"he": "כמה זמן נמשכים תסמיני גמילה מכדורי הרגעה?", "en": "How long do sedative withdrawal symptoms last?"}, "a": {"he": "לפי האתר השלב החריף נמשך בדרך כלל שבועיים עד חודש, וגלי חרדה עשויים להימשך כמה חודשים. ההפחתה נעשית בהדרגה ובליווי רפואי.", "en": "The acute phase usually lasts two weeks to a month, and waves of anxiety may continue for several months. Doses are reduced gradually under medical supervision."}}, {"q": {"he": "כמה עולה טיפול בהתמכרויות?", "en": "What does addiction treatment cost?"}, "a": {"he": "באופן כללי, לפי האתר, טיפול ציבורי ממומן ברובו או במלואו אך כרוך בהמתנה, ובמרכזים פרטיים העלות היא לרוב 35,000 עד 40,000 ש״ח לחודש. זה אינו מחירון של E-ZONE.", "en": "In general, public treatment is mostly or fully funded but involves waiting, while private centers usually cost NIS 35,000 to 40,000 a month. This is not an E-ZONE price list."}}],
     videos: [{"provider": "youtube", "id": "7A2kjGFTdbs", "title": {"he": "סרטון 1 מאתר E-ZONE", "en": "Video 1 from the E-ZONE site"}}],
     staff: [{"name": "חנן וייל", "role": {"he": "מנהל הבית, עובד סוציאלי קליני", "en": "House director, clinical social worker"}}, {"name": "ד״ר נטליה סדוגין", "role": {"he": "פסיכיאטרית ונרקולוגית", "en": "Psychiatrist and addiction specialist"}}, {"name": "תמר גנץ", "role": {"he": "עובדת סוציאלית קלינית", "en": "Clinical social worker"}}, {"name": "איה מסארווה", "role": {"he": "אחות מוסמכת", "en": "Registered nurse"}}, {"name": "שירה אסולין", "role": {"he": "רכזת הבית", "en": "House coordinator"}}, {"name": "סנדרה שנקר בריאר", "role": {"he": "מנכ״לית קבוצת E-ZONE", "en": "CEO of the E-ZONE group"}}, {"name": "ד״ר יצחק דנגור", "role": {"he": "הפסיכיאטר הראשי של הקבוצה", "en": "Chief psychiatrist of the group"}}, {"name": "רון מנחם", "role": {"he": "ממייסדות הקבוצה, ניהול והדרכה", "en": "Co-founder, management and training"}}],
     gallery: ["/images/centers/ezone-caesarea-dual/01.jpg", "/images/centers/ezone-caesarea-dual/02.jpg", "/images/centers/ezone-caesarea-dual/03.jpg", "/images/centers/ezone-caesarea-dual/04.jpg", "/images/centers/ezone-caesarea-dual/05.jpg", "/images/centers/ezone-caesarea-dual/06.jpg", "/images/centers/ezone-caesarea-dual/07.jpg", "/images/centers/ezone-caesarea-dual/08.jpg", "/images/centers/ezone-caesarea-dual/09.jpg", "/images/centers/ezone-caesarea-dual/10.jpg", "/images/centers/ezone-caesarea-dual/11.jpg", "/images/centers/ezone-caesarea-dual/12.jpg"],
@@ -2069,7 +2071,26 @@ const listed: Center[] = [
   ...ministryCenters,
 ]
 
-export const centers: Center[] = [...listed.map((center) => ({ ...center, ...centerUpdates[center.id] })), ...addedCenters]
+/** An updated card shows the new description only; facts the old text alone held are listed as rows. */
+function withUpdate(center: Center): Center {
+  const update = centerUpdates[center.id]
+  if (!update) return center
+  const description = update.description ?? center.description
+  // Moved since the register entry: no map point, directions go by address.
+  const moved = center.id === 'moh-37619' ? { lat: NaN, lng: NaN } : {}
+  return {
+    ...center,
+    ...update,
+    ...moved,
+    summary: description,
+    extraFacts: [...(update.extraFacts ?? []), ...(olderFacts[center.id] ?? [])],
+  }
+}
+
+export const centers: Center[] = [...listed.map(withUpdate), ...addedCenters].map((center) => {
+  const english = englishNames[center.id]
+  return english ? { ...center, name: { he: center.name.he, en: english } } : center
+})
 
 if (centers.some((center) => center.sample) !== anySample || centers.every((center) => center.sample) !== allSample) {
   throw new Error('src/data/sampleState.ts does not match the catalog')

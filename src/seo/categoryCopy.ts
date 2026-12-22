@@ -113,17 +113,17 @@ export const categoryCopy: Record<'alcohol' | 'dual' | 'women' | 'religious' | '
     h1: { he: 'מרכזי גמילה פרטיים ויוקרתיים', en: 'Private and luxury rehab centers' },
     title: { he: 'מרכזי גמילה פרטיים ויוקרתיים – אשפוזית פרטית | GMILA', en: 'Private and luxury rehab centers – private detox | GMILA' },
     description: {
-      he: 'מרכזי גמילה פרטיים עם שהות במקום, שאינם מסומנים במימון ציבורי. אין כאן דירוג יוקרה; פרטים ומחיר כפי שפורסמו.',
-      en: 'Private residential rehab centers in Israel not marked as publicly funded. Not a luxury rating; details as published.',
+      he: 'מרכזי גמילה פרטיים עם שהות במקום, שאינם מסומנים במימון ציבורי.',
+      en: 'Private residential rehab centers in Israel not marked as publicly funded.',
     },
     intro: [
       {
-        he: 'העמוד מציג מסגרות בישראל שיש בהן שהות במקום ושהכרטיס שלהן אינו מסומן במימון ציבורי. זה אינו דירוג יוקרה: למדריך אין מדד ליוקרה, והמילה אינה הערכה שלנו לגבי איכות. בין המסגרות אפשר למצוא אשפוזית פרטית לשלב הגמילה הגופנית, בתי איזון וקהילות לשהות ארוכה יותר. כל מרכז גמילה, מכון גמילה או מוסד גמילה מתאר את עצמו אחרת, ולכן כדאי להשוות פרטים ולא כינויים.',
-        en: 'This page lists programs in Israel with a residential stay whose card is not marked as publicly funded. It is not a luxury rating: the directory has no luxury measure, and the word is not our assessment of quality. Among them are private detox settings for the physical withdrawal stage and homes or communities for longer stays. Each rehab center or institute describes itself differently, so compare details rather than labels.',
+        he: 'העמוד מציג מסגרות בישראל שיש בהן שהות במקום ושהכרטיס שלהן אינו מסומן במימון ציבורי. בין המסגרות אפשר למצוא אשפוזית פרטית לשלב הגמילה הגופנית, בתי איזון וקהילות לשהות ארוכה יותר. כל מרכז גמילה, מכון גמילה או מוסד גמילה מתאר את עצמו אחרת, ולכן כדאי להשוות פרטים ולא כינויים.',
+        en: 'This page lists programs in Israel with a residential stay whose card is not marked as publicly funded. Among them are private detox settings for the physical withdrawal stage and homes or communities for longer stays. Each rehab center or institute describes itself differently, so compare details rather than labels.',
       },
       {
-        he: 'ההבדל בין פרטי לציבורי הוא קודם כל במימון ובדרך הקבלה. במסגרת פרטית המשלם הוא בדרך כלל האדם או המשפחה, והמחיר, שיכול להגיע לעשרות אלפי שקלים בחודש, נקבע על ידי המקום. במסגרות ציבוריות המימון הוא של המדינה, והקבלה כרוכה בהפניה ולעיתים בהמתנה. לפני תשלום כדאי לבדוק רישוי, הרכב צוות, ליווי רפואי, תנאי לינה, משך השהות, טיפול המשך, מה כלול במחיר ותנאי הביטול. בקשו את הדברים בכתב. כל פרט בכרטיס מופיע רק כפי שפורסם, ושדה ריק נשאר ריק. אפשר לבקש ביקור או שיחת היכרות לפני החלטה ולהשוות בין כמה מקומות שונים.',
-        en: 'Private and public differ first in funding and admission. In a private program the person or family usually pays, and the price, which can reach tens of thousands of shekels a month, is set by the place. Public settings are state funded, and admission involves a referral and sometimes waiting. Before paying, check licensing, staff, medical follow-up, accommodation, length of stay, aftercare, what the price includes and cancellation terms. Ask for it in writing. Card details appear only as published, and an empty field stays empty.',
+        he: 'ההבדל בין פרטי לציבורי הוא קודם כל במימון ובדרך הקבלה. במסגרת פרטית המשלם הוא בדרך כלל האדם או המשפחה, והמחיר, שיכול להגיע לעשרות אלפי שקלים בחודש, נקבע על ידי המקום. במסגרות ציבוריות המימון הוא של המדינה, והקבלה כרוכה בהפניה ולעיתים בהמתנה. לפני תשלום כדאי לבדוק רישוי, הרכב צוות, ליווי רפואי, תנאי לינה, משך השהות, טיפול המשך, מה כלול במחיר ותנאי הביטול. בקשו את הדברים בכתב. אפשר לבקש ביקור או שיחת היכרות לפני החלטה ולהשוות בין כמה מקומות שונים.',
+        en: 'Private and public differ first in funding and admission. In a private program the person or family usually pays, and the price, which can reach tens of thousands of shekels a month, is set by the place. Public settings are state funded, and admission involves a referral and sometimes waiting. Before paying, check licensing, staff, medical follow-up, accommodation, length of stay, aftercare, what the price includes and cancellation terms. Ask for it in writing.',
       },
     ],
     faqs: [

@@ -42,7 +42,7 @@ function states(he: string, en: string) {
   const english = new RegExp(`\\b${en}\\b`, 'i')
   return (center: Center) => {
     const text = center.languages.he
-    if (/לא (מפרט|פורסמ)|אינו מפרט|אינם מפרטים|מיועדת ל/.test(text)) return false
+    if (/מיועדת ל/.test(text)) return false
     return text.includes(he) || english.test(center.languages.en)
   }
 }
@@ -138,7 +138,7 @@ export function statsCsv(): string {
   const cell = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`
   const rows = [
     ['table', 'category_he', 'category_en', 'count', 'total_centers'],
-    ...statTables().flatMap((table) => table.rows.map((row) => [table.id, row.label.he, row.label.en, row.count, total])),
+    ...statTables().flatMap((table) => table.rows.slice(0, -1).map((row) => [table.id, row.label.he, row.label.en, row.count, total])),
   ]
   return `\uFEFF${rows.map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`
 }

@@ -49,7 +49,6 @@ export default function GuidesPage() {
           {' — '}
           {articleCopy[lang].lede}
         </p>
-        <p className="site-footer__emergency">{t.footer.emergency}</p>
       </article>
       {guideGroups.map((group) => {
         const topics = topicsInGroup(group.id).filter((topic) => topic.slug !== 'what-we-cover')

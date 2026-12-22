@@ -38,7 +38,6 @@ export default function ArticlesPage() {
         <p className="kicker">{copy.kicker}</p>
         <h1>{copy.title}</h1>
         <p className="lede">{copy.lede}</p>
-        <p className="site-footer__emergency">{t.footer.emergency}</p>
       </article>
       <section className="band">
         <div className="feature-list">

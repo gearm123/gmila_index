@@ -85,8 +85,6 @@ export type Copy = {
     phone: string
     price: string
     funding: string
-    notMarked: string
-    unpublished: string
   }
   detail: {
     back: string
@@ -114,7 +112,6 @@ export type Copy = {
     reviewNote: string
     reviewPolicy: string
     branches: string
-    noRating: string
     source: string
     related: string
     relatedNote: string
@@ -200,7 +197,6 @@ export type Copy = {
     title: string
     lede: string
     search: string
-    noPrice: string
     focus: string
     back: string
     countOne: string
@@ -262,7 +258,7 @@ export const copy: Record<Lang, Copy> = {
     ],
     footer: {
       blurb: 'מדריך למרכזי גמילה, מרפאות ומטפלים בהתמכרויות בישראל.',
-      emergency: 'האתר אינו קו חירום ואינו ייעוץ רפואי. בישראל: מד״א 101, ער״ן 1201.',
+      emergency: 'בחירום: מד״א 101 · ער״ן 1201',
       rights: 'כל הזכויות שמורות.',
       legalLabel: 'מסמכים',
       privacy: 'מדיניות פרטיות',
@@ -279,6 +275,7 @@ export const copy: Record<Lang, Copy> = {
             heading: 'מי מבקש את הפרטים',
             paragraphs: [
               'את המדריך מפרסמת GMILA. זה אינו משרד הבריאות, אינו מרכז מהרשימה, ואינו מטפל מהרשימה.',
+              'האתר אינו ייעוץ רפואי.',
             ],
           },
           {
@@ -326,7 +323,7 @@ export const copy: Record<Lang, Copy> = {
         kicker: 'נגישות',
         title: 'הצהרת נגישות',
         script: 'פורסמה ב־23 בנובמבר 2026. היעד הוא ת״י 5568 חלק 1 ברמה AA.',
-        summary: 'האתר נבנה לפי ת״י 5568 חלק 1 ברמה AA. לא פורסם טלפון לפנייה על נגישות.',
+        summary: 'האתר נבנה לפי ת״י 5568 חלק 1 ברמה AA.',
         standardLabel: 'ת״י 5568 חלק 1, ספטמבר 2023, באתר הנציבות',
         standardHref:
           'https://www.gov.il/BlobFolder/legalinfo/israeli_accessibility_standards_pdf/he/sitedocs_si-5568-1-september-2023.pdf',
@@ -353,8 +350,7 @@ export const copy: Record<Lang, Copy> = {
             paragraphs: [
               'המפה היא מפה של צד שלישי. שימוש במקלדת בסיכה אינו זהה לרשימה.',
               'Google Tag Manager מוסיף מסגרת מוסתרת. גופנים נטענים מגוגל.',
-              'לא פורסמו טלפון או דוא״ל לפנייה על נגישות. הטופס בעמוד צור קשר שומר את ההודעה בדפדפן הזה, והיא אינה מגיעה אל אדם. פנייה על מחסום אינה מגיעה אל GMILA עד שיפורסם בעמוד הזה אמצעי קשר ישיר.',
-              'חובת מינוי רכז נגישות חלה על מעסיק של 25 עובדים לפחות. במדריך לא פורסם צוות בגודל הזה, ולא פורסם שם של רכז.',
+              'חובת מינוי רכז נגישות חלה על מעסיק של 25 עובדים לפחות.',
             ],
           },
         ],
@@ -460,8 +456,6 @@ export const copy: Record<Lang, Copy> = {
       phone: 'טלפון',
       price: 'מחיר',
       funding: 'מימון ציבורי',
-      notMarked: 'לא סומן',
-      unpublished: 'לא פורסם',
     },
     detail: {
       back: 'חזרה למרכזים',
@@ -490,7 +484,6 @@ export const copy: Record<Lang, Copy> = {
         'ביקורת היא חוויה אישית. כדאי לשאול את המסגרת איך נראה הטיפול אצלה.',
       reviewPolicy: 'על הביקורות',
       branches: 'סניפים',
-      noRating: 'אין דירוג גוגל.',
       source: 'מקור',
       related: 'מרכזים דומים בסביבה',
       relatedNote: 'אפשרויות נוספות באותה עיר ובסביבה.',
@@ -595,9 +588,8 @@ export const copy: Record<Lang, Copy> = {
     therapists: {
       kicker: 'טיפול פרטי',
       title: 'מטפלים בהתמכרויות',
-      lede: 'אנשי טיפול שאתר שלהם מפרסם טיפול בהתמכרויות, עם מחיר כשהוא פורסם. זו אינה רשימה של כל המטפלים בארץ, ואינה רשימת המרכזים.',
+      lede: 'אנשי טיפול שאתר שלהם מפרסם טיפול בהתמכרויות, עם מחיר כשהוא פורסם.',
       search: 'חיפוש לפי שם או עיר',
-      noPrice: 'לא פורסם מחיר.',
       focus: 'תחומי טיפול',
       back: 'חזרה למטפלים',
       countOne: 'מטפל אחד',
@@ -656,7 +648,7 @@ export const copy: Record<Lang, Copy> = {
     ],
     footer: {
       blurb: 'A directory of Israeli rehab centers, clinics, and addiction therapists.',
-      emergency: 'This site is not an emergency service and not medical advice. In Israel, call Magen David Adom at 101 or ERAN at 1201.',
+      emergency: 'Emergency: MDA 101 · ERAN 1201',
       rights: 'All rights reserved.',
       legalLabel: 'Documents',
       privacy: 'Privacy policy',
@@ -673,6 +665,7 @@ export const copy: Record<Lang, Copy> = {
             heading: 'Who asks for the details',
             paragraphs: [
               'GMILA publishes this directory. It is not the Health Ministry, not a center on the list, and not a therapist on the list.',
+              'This site is not medical advice.',
             ],
           },
           {
@@ -720,7 +713,7 @@ export const copy: Record<Lang, Copy> = {
         kicker: 'Access',
         title: 'Accessibility statement',
         script: 'Published 23 November 2026. The target is Israeli Standard 5568 part 1, level AA.',
-        summary: 'The site is built to Israeli Standard 5568 part 1, level AA. No phone is published for an accessibility request.',
+        summary: 'The site is built to Israeli Standard 5568 part 1, level AA.',
         standardLabel: 'Israeli Standard 5568 part 1, September 2023, on the commission site',
         standardHref:
           'https://www.gov.il/BlobFolder/legalinfo/israeli_accessibility_standards_pdf/he/sitedocs_si-5568-1-september-2023.pdf',
@@ -747,8 +740,7 @@ export const copy: Record<Lang, Copy> = {
             paragraphs: [
               'The map is a third-party map. Using a pin from the keyboard is not the same as using the list.',
               'Google Tag Manager adds a hidden frame. Fonts are loaded from Google.',
-              'No phone number and no email have been published for an accessibility request. The form on the contact page stores the message in this browser, and it does not reach a person. A request about a barrier does not reach GMILA until a direct contact is published on this page.',
-              'The duty to appoint an accessibility coordinator applies to an employer of at least 25 employees. This directory has not published a staff of that size, and no coordinator name is published.',
+              'The duty to appoint an accessibility coordinator applies to an employer of at least 25 employees.',
             ],
           },
         ],
@@ -854,8 +846,6 @@ export const copy: Record<Lang, Copy> = {
       phone: 'Phone',
       price: 'Price',
       funding: 'Public funding',
-      notMarked: 'Not marked',
-      unpublished: 'Not published',
     },
     detail: {
       back: 'Back to centers',
@@ -884,7 +874,6 @@ export const copy: Record<Lang, Copy> = {
         'A review is one personal experience. Ask the program what treatment there looks like.',
       reviewPolicy: 'About reviews',
       branches: 'Branches',
-      noRating: 'No Google rating.',
       source: 'Source',
       related: 'Similar centers nearby',
       relatedNote: 'More options in the same city and nearby.',
@@ -990,9 +979,8 @@ export const copy: Record<Lang, Copy> = {
     therapists: {
       kicker: 'Private care',
       title: 'Addiction therapists',
-      lede: 'Clinicians whose own site publishes addiction treatment, with a price when one is published. This is not a list of every therapist in the country, and it is not the list of centers.',
+      lede: 'Clinicians whose own site publishes addiction treatment, with a price when one is published.',
       search: 'Search by name or city',
-      noPrice: 'No price was published.',
       focus: 'What they treat',
       back: 'Back to therapists',
       countOne: 'One therapist',

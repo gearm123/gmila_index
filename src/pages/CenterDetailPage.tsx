@@ -104,7 +104,7 @@ function CenterProfile({ center }: { center: Center }) {
     <article className="detail">
       <Seo
         title={centerTitle(name, center.googleRating, lang)}
-        description={centerDescription(name, center.city[lang], center.summary[lang], lang)}
+        description={centerDescription(name, center.city[lang], center.summary[lang], lang, center.googleRating != null)}
         path={path}
         index={centerIsFilled(center)}
         image={center.images[0]}
@@ -130,9 +130,7 @@ function CenterProfile({ center }: { center: Center }) {
             label={t.detail.rating}
             reviewsLabel={t.detail.reviews}
           />
-        ) : (
-          <p className="source-note">{t.detail.noRating}</p>
-        )}
+        ) : null}
         {center.sample ? <p className="inquiry__note">{t.detail.sampleNote}</p> : null}
       </header>
 
@@ -164,7 +162,7 @@ function CenterProfile({ center }: { center: Center }) {
         <div>
           <h2>{t.detail.about}</h2>
           <p className="lede">{center.summary[lang]}</p>
-          <p>{center.description[lang]}</p>
+          {center.description[lang] ? <p>{center.description[lang]}</p> : null}
           {center.pricing ? (
             <>
               <h2>{t.detail.pricing}</h2>

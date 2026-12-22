@@ -80,16 +80,16 @@ export function regionSubstanceTopics(): Topic[] {
         },
         intro: [
           {
-            he: `בעמוד ${count} מסגרות גמילה מ${substance.he} ${area.he}, לפי מה שפורסם בכרטיס של כל מסגרת. לפי סוג המסגרת: ${kindsHe}. מתוכן ${publicCount} מסומנות במימון ציבורי ו־${privateCount} אינן מסומנות כך, ואת הזכאות, ההשתתפות העצמית וזמני ההמתנה יש לאשר מול המסגרת. הערים שמכוסות: ${citiesHe}. הרשימה אינה מפקד של כל המסגרות באזור ואינה המלצה רפואית. בטבלה אפשר להשוות בין המסגרות, ובכל כרטיס הפרטים מופיעים רק כפי שפורסמו.`,
-            en: `This page lists ${count} ${substance.en} rehab programs ${area.en}, as published on each program's card. By setting type: ${kindsEn}. Of these, ${publicCount} are marked as publicly funded and ${privateCount} are not; confirm eligibility, any copay and waiting times with the program. Cities covered: ${citiesEn}. The list is not a census of every program in the region and is not a medical recommendation. The table lets you compare the programs, and each card shows details only as published.`,
+            he: `בעמוד ${count} מסגרות גמילה מ${substance.he} ${area.he}, לפי מה שפורסם בכרטיס של כל מסגרת. לפי סוג המסגרת: ${kindsHe}. מתוכן ${publicCount} מסומנות במימון ציבורי ו־${privateCount} אינן מסומנות כך, ואת הזכאות, ההשתתפות העצמית וזמני ההמתנה יש לאשר מול המסגרת. הערים שמכוסות: ${citiesHe}. בטבלה אפשר להשוות בין המסגרות, ובכל כרטיס הפרטים מופיעים רק כפי שפורסמו.`,
+            en: `This page lists ${count} ${substance.en} rehab programs ${area.en}, as published on each program's card. By setting type: ${kindsEn}. Of these, ${publicCount} are marked as publicly funded and ${privateCount} are not; confirm eligibility, any copay and waiting times with the program. Cities covered: ${citiesEn}. The table lets you compare the programs, and each card shows details only as published.`,
           },
         ],
         faqs: [
           {
             question: { he: `כמה מסגרות גמילה מ${substance.he} יש ${area.he}?`, en: `How many ${substance.en} rehab programs are there ${area.en}?` },
             answer: {
-              he: `במדריך ${count} מסגרות שהכרטיס שלהן מציין ${substance.he} ${area.he}, ב${allCities.length} ערים. זה מה שפורסם במדריך ולא ספירה של כל המסגרות.`,
-              en: `The directory lists ${count} programs whose card mentions ${substance.en} ${area.en}, in ${allCities.length} cities. This is what the directory published, not a count of every program.`,
+              he: `במדריך ${count} מסגרות שהכרטיס שלהן מציין ${substance.he} ${area.he}, ב${allCities.length} ערים.`,
+              en: `The directory lists ${count} programs whose card mentions ${substance.en} ${area.en}, in ${allCities.length} cities.`,
             },
           },
           {

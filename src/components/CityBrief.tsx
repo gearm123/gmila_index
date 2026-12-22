@@ -21,21 +21,17 @@ export default function CityBrief({ place, centers }: { place: string; centers: 
   const guide = topicBySlug('how-to-choose', 'question')
   const publicLine =
     facts.publicCount === 0
-      ? lang === 'he'
-        ? 'אף כרטיס לא מסומן כמימון ציבורי.'
-        : 'No card is marked as publicly funded.'
+      ? ''
       : lang === 'he'
         ? `${cards(facts.publicCount, lang)} ${facts.publicCount === 1 ? 'מסומן' : 'מסומנים'} כמימון ציבורי.`
         : `${cards(facts.publicCount, lang)} ${facts.publicCount === 1 ? 'is' : 'are'} marked as publicly funded.`
   const pricedCount = facts.count - facts.unpriced
   const priceLine =
     facts.priced.length === 0
-      ? lang === 'he'
-        ? 'אף כרטיס לא מפרסם מחיר. השדה נשאר ריק.'
-        : 'No card publishes a price. The field stays empty.'
+      ? ''
       : lang === 'he'
-        ? `מחיר פורסם ${inCards(pricedCount, lang)}.${facts.unpriced === 0 ? '' : ` השדה ריק ${inCards(facts.unpriced, lang)}.`}`
-        : `A price is published ${inCards(pricedCount, lang)}.${facts.unpriced === 0 ? '' : ` The field is empty ${inCards(facts.unpriced, lang)}.`}`
+        ? `מחיר פורסם ${inCards(pricedCount, lang)}.`
+        : `A price is published ${inCards(pricedCount, lang)}.`
 
   return (
     <div className="city-brief">
@@ -69,9 +65,9 @@ export default function CityBrief({ place, centers }: { place: string; centers: 
           .
         </p>
       ) : null}
-      <h2>{lang === 'he' ? 'מחיר ומימון ציבורי' : 'Price and public funding'}</h2>
-      <p>{publicLine}</p>
-      <p>{priceLine}</p>
+      {publicLine || priceLine ? <h2>{lang === 'he' ? 'מחיר ומימון ציבורי' : 'Price and public funding'}</h2> : null}
+      {publicLine ? <p>{publicLine}</p> : null}
+      {priceLine ? <p>{priceLine}</p> : null}
       {facts.priced.length > 0 ? (
         <ul>
           {facts.priced.map((row) => (

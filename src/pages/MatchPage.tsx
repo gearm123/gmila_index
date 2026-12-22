@@ -15,9 +15,9 @@ const COPY = {
     title: 'שאלון התאמה למסגרת גמילה – 6 שאלות, תוצאה מיידית | GMILA',
     h1: 'איזו מסגרת גמילה מתאימה? שאלון התאמה ב-2 דקות',
     nav: 'שאלון התאמה',
-    description: 'שש שאלות קצרות על הצורך, האזור והמימון, ותוצאה מיידית של עד שישה מרכזי גמילה בישראל מתוך המאגר. מדריך כללי, לא ייעוץ רפואי.',
+    description: 'שש שאלות קצרות על הצורך, האזור והמימון, ותוצאה מיידית של עד שישה מרכזי גמילה בישראל מתוך המאגר.',
     intro:
-      'השאלון הוא מדריך כללי בלבד, ואינו ייעוץ רפואי או אבחון. הוא מסנן את המרכזים במאגר לפי התשובות שלכם ומציג עד שישה מרכזים כנקודת פתיחה. הערכה מקצועית נעשית על ידי רופא או גורם טיפולי, והשאלון אינו מחליף אותה. פרטי הקבלה, הזכאות והמימון יש לאשר מול המסגרת. אם יש פחות משלוש התאמות נרחיב את החיפוש ונציין איזה סינון הוקל. במצב חירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201.',
+      'השאלון מסנן את המרכזים במאגר לפי התשובות שלכם ומציג עד שישה מרכזים כנקודת פתיחה. פרטי הקבלה, הזכאות והמימון יש לאשר מול המסגרת. אם יש פחות משלוש התאמות נרחיב את החיפוש ונציין איזה סינון הוקל.',
     step: (n: number, total: number) => `שאלה ${n} מתוך ${total}`,
     back: 'חזרה',
     restart: 'להתחיל מחדש',
@@ -32,9 +32,9 @@ const COPY = {
     title: 'Rehab matching quiz – 6 questions, instant result | GMILA',
     h1: 'Which rehab setting fits? A 2-minute matching quiz',
     nav: 'Matching quiz',
-    description: 'Six short questions about need, area and funding, and an instant result of up to six rehab centers in Israel from the directory. A general guide, not medical advice.',
+    description: 'Six short questions about need, area and funding, and an instant result of up to six rehab centers in Israel from the directory.',
     intro:
-      'This quiz is a general guide only, not medical advice or a diagnosis. It filters the centers in the directory by your answers and shows up to six as a starting point. A professional assessment is done by a doctor or a clinician, and the quiz does not replace it. Confirm admission terms, eligibility and funding with the center. If fewer than three match, we widen the search and say which filter was relaxed. In an emergency call Magen David Adom 101, and for emotional support ERAN 1201.',
+      'The quiz filters the centers in the directory by your answers and shows up to six as a starting point. Confirm admission terms, eligibility and funding with the center. If fewer than three match, we widen the search and say which filter was relaxed.',
     step: (n: number, total: number) => `Question ${n} of ${total}`,
     back: 'Back',
     restart: 'Start over',

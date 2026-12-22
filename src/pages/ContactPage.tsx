@@ -12,7 +12,7 @@ import { serviceCards } from '../seo/services.ts'
 const text = {
   he: {
     title: 'ייעוץ ללא עלות',
-    description: 'קבלו ייעוץ ללא עלות בגמילה מהתמכרויות: השאירו שם וטלפון ונחזור אליכם. ייעוץ טלפוני ופנים אל פנים ללא עלות וסיור מודרך במרכזי גמילה בישראל. זה אינו קו חירום.',
+    description: 'קבלו ייעוץ ללא עלות בגמילה מהתמכרויות: השאירו שם וטלפון ונחזור אליכם. ייעוץ טלפוני ופנים אל פנים ללא עלות וסיור מודרך במרכזי גמילה בישראל.',
     choose: 'לבחירה',
     form: 'השאירו פרטים',
     other: 'דרכים נוספות ליצור קשר',
@@ -21,7 +21,7 @@ const text = {
   },
   en: {
     title: 'Get a free consultation',
-    description: 'Get a free addiction rehab consultation: leave your name and phone and we will call you back. Phone or face-to-face. Not an emergency line.',
+    description: 'Get a free addiction rehab consultation: leave your name and phone and we will call you back. Phone or face-to-face.',
     choose: 'Choose',
     form: 'Leave your details',
     other: 'Other ways to reach us',
@@ -81,7 +81,6 @@ export default function ContactPage() {
         <p>
           <WhatsAppText />
         </p>
-        <p className="site-footer__emergency">{t.footer.emergency}</p>
       </section>
     </>
   )

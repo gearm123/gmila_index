@@ -22,27 +22,24 @@ export default function PublishedPrices() {
   const facts = cityFacts(centers)
   const pricedCount = facts.count - facts.unpriced
   const pricedPeople = therapists.filter((person) => person.pricing != null)
-  const unpricedPeople = therapists.length - pricedPeople.length
   const publicLine =
     facts.publicCount === 0
-      ? lang === 'he'
-        ? 'אף כרטיס לא מסומן כמימון ציבורי.'
-        : 'No card is marked as publicly funded.'
+      ? ''
       : lang === 'he'
         ? `${cards(facts.publicCount, lang)} ${facts.publicCount === 1 ? 'מסומן' : 'מסומנים'} כמימון ציבורי.`
         : `${cards(facts.publicCount, lang)} ${facts.publicCount === 1 ? 'is' : 'are'} marked as publicly funded.`
   const priceLine =
     lang === 'he'
-      ? `מחיר פורסם ${inCards(pricedCount, lang)}. השדה ריק ${inCards(facts.unpriced, lang)}.`
-      : `A price is published ${inCards(pricedCount, lang)}. The field is empty ${inCards(facts.unpriced, lang)}.`
+      ? `מחיר פורסם ${inCards(pricedCount, lang)}.`
+      : `A price is published ${inCards(pricedCount, lang)}.`
 
   return (
     <div className="city-brief">
       <h2>{lang === 'he' ? 'מה שפורסם בכרטיסים' : 'What the cards published'}</h2>
       <p>
         {lang === 'he'
-          ? `במדריך ${cards(facts.count, lang)}. ${publicLine} ${priceLine} המשפטים להלן מועתקים כפי שנכתבו. אין כאן מחיר ממוצע.`
-          : `The directory has ${cards(facts.count, lang)}. ${publicLine} ${priceLine} The sentences below are copied as written. There is no average price here.`}
+          ? `במדריך ${cards(facts.count, lang)}. ${publicLine} ${priceLine} המשפטים להלן מועתקים כפי שנכתבו.`
+          : `The directory has ${cards(facts.count, lang)}. ${publicLine} ${priceLine} The sentences below are copied as written.`}
       </p>
       {facts.priced.length > 0 ? (
         <ul>
@@ -53,22 +50,19 @@ export default function PublishedPrices() {
           ))}
         </ul>
       ) : null}
-      <h3>{lang === 'he' ? 'מחיר מפגש אצל מטפל' : 'A therapist’s session price'}</h3>
-      <p>
-        {lang === 'he'
-          ? `מחיר מפגש פורסם ${inCards(pricedPeople.length, lang)}. השדה ריק ${inCards(unpricedPeople, lang)}. זה אינו מחיר של מסגרת גמילה.`
-          : `A session price is published ${inCards(pricedPeople.length, lang)}. The field is empty ${inCards(unpricedPeople, lang)}. This is not the price of a rehab program.`}
-      </p>
       {pricedPeople.length > 0 ? (
-        <ul>
-          {pricedPeople.map((person) => (
-            <li key={person.id}>
-              <Link to={therapistPath(person.slug)}>{person.name[lang]}</Link>
-              {': '}
-              {person.pricing?.[lang]}
-            </li>
-          ))}
-        </ul>
+        <>
+          <h3>{lang === 'he' ? 'מחיר מפגש אצל מטפל' : 'A therapist’s session price'}</h3>
+          <ul>
+            {pricedPeople.map((person) => (
+              <li key={person.id}>
+                <Link to={therapistPath(person.slug)}>{person.name[lang]}</Link>
+                {': '}
+                {person.pricing?.[lang]}
+              </li>
+            ))}
+          </ul>
+        </>
       ) : null}
     </div>
   )

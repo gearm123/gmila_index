@@ -36,7 +36,7 @@ export const articleCopy: Record<
     kicker: 'לקריאה נוספת',
     title: 'מאמרים',
     lede: 'מאמרים של מרכזים ומטפלים על התמכרות וטיפול.',
-    empty: 'לכרטיס הזה אין מאמר פומבי ברשימה.',
+    empty: '',
     onSite: 'למאמר באתר שלהם',
     published: 'פורסם',
     updated: 'עודכן',

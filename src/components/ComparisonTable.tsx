@@ -6,17 +6,16 @@ import { useLanguage } from '../context/LanguageContext.tsx'
 
 const POPULATIONS = ['youth', 'women', 'men', 'religious', 'family'] as const
 
-/** Compact comparison from existing card data. An unknown value says so. */
+/** Compact comparison from existing card data. A missing value is left empty. */
 export default function ComparisonTable({ centers }: { centers: Center[] }) {
   const { lang, t } = useLanguage()
   const rows = centers.slice(0, 15)
   if (rows.length === 0) return null
-  const unknown = lang === 'he' ? 'לא ידוע' : 'Unknown'
   const funding = (center: Center) =>
-    center.publicFunding ? (lang === 'he' ? 'ציבורי' : 'Public') : center.pricing ? (lang === 'he' ? 'פרטי' : 'Private') : unknown
+    center.publicFunding ? (lang === 'he' ? 'ציבורי' : 'Public') : center.pricing ? (lang === 'he' ? 'פרטי' : 'Private') : ''
   const populations = (center: Center) => {
     const list = POPULATIONS.filter((tag) => center.focus.includes(tag)).map((tag) => t.focus[tag])
-    return list.length > 0 ? list.join(', ') : unknown
+    return list.join(', ')
   }
   const head =
     lang === 'he'
@@ -38,7 +37,7 @@ export default function ComparisonTable({ centers }: { centers: Center[] }) {
             {rows.map((center) => (
               <tr key={center.id}>
                 <th scope="row"><Link to={centerPath(center)}>{center.name[lang]}</Link></th>
-                <td>{center.city[lang] || unknown}</td>
+                <td>{center.city[lang]}</td>
                 <td>{t.program[programGroup(center)].title}</td>
                 <td>{funding(center)}</td>
                 <td>{populations(center)}</td>

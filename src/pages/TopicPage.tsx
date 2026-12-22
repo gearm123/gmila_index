@@ -244,7 +244,6 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
         <p>
           <Link to="/about/#method">{lang === 'he' ? 'איך אנחנו בונים את המדריך' : 'How we build the directory'}</Link>
         </p>
-        <p className="site-footer__emergency">{t.footer.emergency}</p>
       </article>
       {hubs.length > 0 ? (
         <section className="band">

@@ -39,7 +39,6 @@ export default function AboutPage() {
         <p>
           <Link to="/data/">{lang === 'he' ? 'מרכזי הגמילה בישראל במספרים' : 'Rehab centers in Israel in numbers'}</Link>
         </p>
-        <p className="site-footer__emergency">{t.footer.emergency}</p>
       </article>
     </>
   )

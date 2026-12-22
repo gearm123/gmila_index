@@ -70,8 +70,8 @@ export const providerArticles: ProviderArticle[] = [
     url: 'https://www.ofireldar.co.il/post/%D7%94%D7%AA%D7%9E%D7%9B%D7%A8%D7%95%D7%AA-%D7%9C%D7%A1%D7%9E%D7%99%D7%9D-%D7%95%D7%90%D7%9C%D7%9B%D7%95%D7%94%D7%95%D7%9C',
     byline: 'אורית אופיר אלדר',
     note: {
-      he: 'מאמר באתר אלדר, בחתימת אורית אופיר אלדר. העמוד מציין 12 בנובמבר בלי שנה.',
-      en: 'An article on Eldar’s site, signed אורית אופיר אלדר. The page says 12 November and does not print a year.',
+      he: 'מאמר באתר אלדר, בחתימת אורית אופיר אלדר.',
+      en: 'An article on Eldar’s site, signed אורית אופיר אלדר.',
     },
   },
   {
@@ -80,8 +80,8 @@ export const providerArticles: ProviderArticle[] = [
     title: { he: 'מהי התמכרות נפשית / פסיכולוגית / מנטלית?', en: 'What is psychological addiction?' },
     url: 'https://www.tipulpsychology.co.il/addiction/physical-vs-mental.html',
     note: {
-      he: 'עמוד באתר מכון טמיר על ההבדל בין התמכרות גופנית לנפשית. העמוד אינו מציין תאריך.',
-      en: 'A page on the Tamir Institute site about physical and psychological addiction. The page does not print a date.',
+      he: 'עמוד באתר מכון טמיר על ההבדל בין התמכרות גופנית לנפשית.',
+      en: 'A page on the Tamir Institute site about physical and psychological addiction.',
     },
   },
   {
@@ -90,8 +90,8 @@ export const providerArticles: ProviderArticle[] = [
     title: { he: 'התמכרויות התנהגותיות', en: 'Behavioral addictions' },
     url: 'https://www.tipulpsychology.co.il/addiction/behavioral-addictions.html',
     note: {
-      he: 'עמוד באתר מכון טמיר על התמכרויות התנהגותיות. העמוד אינו מציין תאריך.',
-      en: 'A page on the Tamir Institute site about behavioral addictions. The page does not print a date.',
+      he: 'עמוד באתר מכון טמיר על התמכרויות התנהגותיות.',
+      en: 'A page on the Tamir Institute site about behavioral addictions.',
     },
   },
   {
@@ -100,8 +100,8 @@ export const providerArticles: ProviderArticle[] = [
     title: { he: '6 שיטות טיפול מומלצות בהתמכרויות', en: 'Six treatment approaches for addiction' },
     url: 'https://www.tipulpsychology.co.il/addiction/3-theories.html',
     note: {
-      he: 'עמוד באתר מכון טמיר על שיטות טיפול. העמוד אינו מציין תאריך.',
-      en: 'A page on the Tamir Institute site about treatment approaches. The page does not print a date.',
+      he: 'עמוד באתר מכון טמיר על שיטות טיפול.',
+      en: 'A page on the Tamir Institute site about treatment approaches.',
     },
   },
   {
@@ -110,8 +110,8 @@ export const providerArticles: ProviderArticle[] = [
     title: { he: 'התמכרות לקניות', en: 'Shopping addiction' },
     url: 'https://www.tipulpsychology.co.il/addiction/shopping.html',
     note: {
-      he: 'עמוד באתר מכון טמיר על התמכרות לקניות. העמוד אינו מציין תאריך.',
-      en: 'A page on the Tamir Institute site about shopping addiction. The page does not print a date.',
+      he: 'עמוד באתר מכון טמיר על התמכרות לקניות.',
+      en: 'A page on the Tamir Institute site about shopping addiction.',
     },
   },
 ]

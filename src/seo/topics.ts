@@ -194,8 +194,8 @@ const programSeeds: { kind: ProgramGroup; slug: string; he: string; en: string; 
     slug: 'day',
     he: 'מרכז יום לגמילה',
     en: 'Day programs',
-    textHe: 'מגיעים ביום וחוזרים הביתה, בלי לינה. מרכזי יום עירוניים בלי כתובת במאגר אינם מופיעים כאן.',
-    textEn: 'People come during the day and go home, without staying overnight. Municipal day centers with no address in the register are not listed here.',
+    textHe: 'מגיעים ביום וחוזרים הביתה, בלי לינה.',
+    textEn: 'People come during the day and go home, without staying overnight.',
   },
   {
     kind: 'clinic',
@@ -221,8 +221,8 @@ const therapySeeds: { method: TherapyMethod; slug: string; he: string; en: strin
     slug: 'dynamic',
     he: 'טיפול דינמי בהתמכרויות',
     en: 'Dynamic therapy for addiction',
-    textHe: 'מטפלים שאתר שלהם מפרסם טיפול דינמי בהתמכרויות. שיטה שלא פורסמה באתר לא נכנסת לעמוד.',
-    textEn: 'Therapists whose own site publishes dynamic therapy for addiction. A method that was not published on the site is not on this page.',
+    textHe: 'מטפלים שאתר שלהם מפרסם טיפול דינמי בהתמכרויות.',
+    textEn: 'Therapists whose own site publishes dynamic therapy for addiction.',
   },
 ]
 
@@ -264,7 +264,7 @@ const questions: Topic[] = [
     description: {
       he: metaDescription(
         'איך לבחור מסגרת גמילה בישראל: קודם משך השהייה, אחר כך סוג ההתמכרות, ורק מה שפורסם בכרטיס.',
-        'האתר לא קובע תור ולא מדרג איכות רפואית. זה אינו קו חירום.',
+        'האתר לא קובע תור ולא מדרג איכות רפואית.',
       ),
       en: metaDescription(
         'How to choose a rehab program in Israel: start with the length of stay, then the addiction, and only what the card published.',
@@ -300,8 +300,8 @@ const questions: Topic[] = [
         heading: { he: 'מה כתוב בכרטיס', en: 'What the card says' },
         paragraphs: [
           {
-            he: 'בכרטיס כתוב מאיפה הגיע המידע. אם כתוב שהמקור לא פרסם נתון, אין לנו עובדה להשלים. דירוג גוגל מופיע רק כשנמצא כרטיס תואם.',
-            en: 'The card says where the facts came from. When it says the source did not publish a fact, there is nothing for us to fill in. A Google rating appears only when a matching listing was found.',
+            he: 'בכרטיס כתוב מאיפה הגיע המידע. דירוג גוגל מופיע רק כשנמצא כרטיס תואם.',
+            en: 'The card says where the facts came from. A Google rating appears only when a matching listing was found.',
           },
         ],
       },
@@ -309,8 +309,8 @@ const questions: Topic[] = [
         heading: { he: 'מה האתר לא עושה', en: 'What this site does not do' },
         paragraphs: [
           {
-            he: 'האתר לא קובע תור ולא מדרג איכות רפואית. מתקשרים למסגרת עצמה. זה אינו קו חירום ואינו ייעוץ רפואי.',
-            en: 'This site does not book a place and does not rank medical quality. Call the program itself. This is not an emergency line and not medical advice.',
+            he: 'האתר לא קובע תור ולא מדרג איכות רפואית. מתקשרים למסגרת עצמה.',
+            en: 'This site does not book a place and does not rank medical quality. Call the program itself.',
           },
         ],
       },
@@ -385,7 +385,7 @@ const questions: Topic[] = [
       ),
       en: metaDescription(
         'What physical detox involves in Israel, from the Ministry of Health detox-ward page: an overnight stay, medical supervision, and a length by age.',
-        'The short medical-detox list sits on its own page. This is not a medical recommendation.',
+        'The short medical-detox list sits on its own page.',
       ),
     },
     intro: [
@@ -447,17 +447,16 @@ const questions: Topic[] = [
     },
     description: {
       he: metaDescription(
-        'כמה עולה גמילה בישראל: אין כאן טווח שחושב. מופיע משפט של משרד הבריאות, או משפט שפורסם בכרטיס.',
-        'שדה ריק נשאר ריק. זו אינה המלצה רפואית.',
+        'כמה עולה גמילה בישראל: משפט של משרד הבריאות, או משפט שפורסם בכרטיס.',
       ),
       en: metaDescription(
-        'What rehab costs in Israel: there is no range calculated here. A published sentence is kept as written, and an empty field stays empty.',
+        'What rehab costs in Israel: a Health Ministry statement, or what is published on a program’s card.',
       ),
     },
     intro: [
       {
-        he: 'אין למדריך מחיר אחד, ואין טווח שחושב מתוך הכרטיסים. מופיע רק משפט שמשרד הבריאות פרסם, או משפט שפורסם בכרטיס של מסגרת.',
-        en: 'This directory has no single price, and no range calculated from the cards. Only a sentence the Ministry of Health published appears, or a sentence published on a program’s card.',
+        he: 'מופיע רק משפט שמשרד הבריאות פרסם, או משפט שפורסם בכרטיס של מסגרת.',
+        en: 'Only a sentence the Ministry of Health published appears, or a sentence published on a program’s card.',
       },
     ],
     faqs: [
@@ -520,16 +519,16 @@ const questions: Topic[] = [
     },
     description: {
       he: metaDescription(
-        'איך לעזור לבן משפחה בהתמכרות בישראל: פנייה לרווחה או לרופא, לפי משרד הבריאות. רשימת המשפחה בעמוד נפרד. זה אינו ייעוץ.',
+        'איך לעזור לבן משפחה בהתמכרות בישראל: פנייה לרווחה או לרופא, לפי משרד הבריאות. רשימת המשפחה בעמוד נפרד.',
       ),
       en: metaDescription(
-        'How to help a family member with addiction in Israel: contact welfare or a doctor, as the ministry page says. This is not advice.',
+        'How to help a family member with addiction in Israel: contact welfare or a doctor, as the ministry page says.',
       ),
     },
     intro: [
       {
-        he: 'העמוד מתאר פנייה ראשונה, לפי מה שמשרד הבריאות מפרסם. הוא אינו תוכנית טיפול ביתית, אינו טיפול זוגי, ואינו קו חירום.',
-        en: 'This page describes a first contact, from what the Ministry of Health publishes. It is not a home-treatment plan, not couples therapy, and not an emergency line.',
+        he: 'העמוד מתאר פנייה ראשונה, לפי מה שמשרד הבריאות מפרסם.',
+        en: 'This page describes a first contact, from what the Ministry of Health publishes.',
       },
     ],
     sections: [
@@ -606,15 +605,6 @@ const questions: Topic[] = [
           },
         ],
       },
-      {
-        heading: { he: 'שיטה שפורסמה פעם אחת', en: 'A method published once' },
-        paragraphs: [
-          {
-            he: 'EMDR וראיון מוטיבציוני מופיעים בעמוד של מכון טמיר, ולכן אין להם עמוד נפרד. שיטה שלא פורסמה באתר של מטפל לא נכנסת למדריך.',
-            en: 'EMDR and motivational interviewing appear on the Tamir Institute page, so they have no separate page. A method that was not published on a therapist’s site is not in the directory.',
-          },
-        ],
-      },
     ],
   },
   {
@@ -645,8 +635,8 @@ const questions: Topic[] = [
         en: 'The pages cover addiction to drugs, alcohol, and gambling, dual diagnosis, youth, women, men, a religious setting, and family involvement, when the card says so. Beside that, programs are split into short medical detox, a stay of several months, a day program, and a clinic.',
       },
       {
-        he: 'עמוד CBT ועמוד טיפול דינמי כוללים רק מטפלים שאתר שלהם מפרסם את השיטה, וכל שם מוביל לכרטיס. אין עמוד לטיפול זוגי, כי אין רשימה של מטפלים שזה התחום שפורסם אצלם.',
-        en: 'The CBT page and the dynamic-therapy page list only therapists whose own site publishes that method, and each name links to that card. There is no couples-therapy page, because there is no list of therapists who published that as their field.',
+        he: 'עמוד CBT ועמוד טיפול דינמי כוללים רק מטפלים שאתר שלהם מפרסם את השיטה, וכל שם מוביל לכרטיס.',
+        en: 'The CBT page and the dynamic-therapy page list only therapists whose own site publishes that method, and each name links to that card.',
       },
       {
         he: 'עמוד עיר נפתח רק כשפורסמו לפחות שלוש מסגרות באותה עיר. עיר עם פחות מזה נשארת בכרטיסים, בלי עמוד משלה.',
@@ -675,8 +665,8 @@ function focusTopics(): Topic[] {
       en: metaTitle(`${seed.en} in Israel`, '', 'programs listed here now'),
     },
     description: {
-      he: metaDescription(seed.introHe, 'הכתובת מופיעה רק אם המקור פרסם אותה. זו אינה המלצה רפואית.'),
-      en: metaDescription(seed.introEn, 'The address appears only when the source published it. This is not a medical recommendation.'),
+      he: metaDescription(seed.introHe, 'הכתובת מופיעה רק אם המקור פרסם אותה.'),
+      en: metaDescription(seed.introEn, 'The address appears only when the source published it.'),
     },
     intro: [{ he: seed.introHe, en: seed.introEn }],
     official: seed.official,
@@ -715,8 +705,8 @@ function therapyTopics(): Topic[] {
         en: metaTitle(`${seed.en} in Israel`, '', 'from their own site'),
       },
       description: {
-        he: metaDescription(seed.textHe, 'הרשימה כוללת רק מי שפרסם את השיטה. זו אינה המלצה רפואית, ושדה ריק נשאר ריק.'),
-        en: metaDescription(seed.textEn, 'The list includes only people who published the method. This is not a medical recommendation, and an empty field stays empty.'),
+        he: metaDescription(seed.textHe, 'הרשימה כוללת רק מי שפרסם את השיטה.'),
+        en: metaDescription(seed.textEn, 'The list includes only people who published the method.'),
       },
       intro: [{ he: seed.textHe, en: seed.textEn }],
     }
@@ -740,7 +730,7 @@ function specialtyTopics(): Topic[] {
         },
       ],
       faqs: [
-        { question: { he: "איך נבנתה הרשימה?", en: "How was the list built?" }, answer: { he: "לפי מה שכל מטפל פרסם בעמוד שלו. מטפל שלא ציין את התחום אינו מופיע, וזה לא אומר שאינו עוסק בו.", en: "From what each therapist published on their own page. Someone who did not name the area is not listed, which does not mean they do not work in it." } },
+        { question: { he: "איך נבנתה הרשימה?", en: "How was the list built?" }, answer: { he: "לפי מה שכל מטפל פרסם בעמוד שלו.", en: "From what each therapist published on their own page." } },
         { question: { he: "האם כל המטפלים ברשימה הם בעלי רישיון?", en: "Is everyone on the list licensed?" }, answer: { he: "לא בהכרח. בכל כרטיס כתוב איך המטפל מוצג בעמוד שלו, ואם פורסם מספר רישיון. כדאי לבדוק זאת ישירות.", en: "Not necessarily. Each card says how the therapist is presented on their page and whether a license number was published. Check directly." } },
       ],
     }
@@ -781,8 +771,8 @@ function programTopics(): Topic[] {
       en: metaTitle(`${seed.en} in Israel`, '', 'programs of this type, as published'),
     },
     description: {
-      he: metaDescription(seed.textHe, 'הכתובת מופיעה רק אם המקור פרסם אותה. שדה ריק נשאר ריק. זו אינה המלצה רפואית.'),
-      en: metaDescription(seed.textEn, 'The address appears only when the source published it. An empty field stays empty. This is not a medical recommendation.'),
+      he: metaDescription(seed.textHe, 'הכתובת מופיעה רק אם המקור פרסם אותה.'),
+      en: metaDescription(seed.textEn, 'The address appears only when the source published it.'),
     },
     intro: [{ he: seed.textHe, en: seed.textEn }],
   }))
@@ -826,11 +816,11 @@ function cityTopics(): Topic[] {
       description: {
         he: metaDescription(
           `מרכזי גמילה ב${row.he}: ${centers.filter((center) => row.ids.includes(center.cityId)).length} מסגרות שפורסמו, עם הסוג והמחיר שבכרטיס.`,
-          'מימון ציבורי מופיע רק כשהכרטיס מסומן כך. שדה ריק נשאר ריק.',
+          'מימון ציבורי מופיע רק כשהכרטיס מסומן כך.',
         ),
         en: metaDescription(
           `Rehab centers in ${row.en}: ${centers.filter((center) => row.ids.includes(center.cityId)).length} published programs, with the type and price on the card.`,
-          'Public funding appears only when the card is marked that way. An empty field stays empty.',
+          'Public funding appears only when the card is marked that way.',
         ),
       },
       intro: [
@@ -968,8 +958,8 @@ export const articleCopy: Record<
   { lead: string; readCard: string; official: string; listHeading: string; peopleHeading: string; nearbyHeading: string; nearbyNote: string; hubsHeading: string }
 > = {
   he: {
-    lead: 'העמוד מסביר מה פורסם במדריך על הנושא, ואחריו מופיעים הכרטיסים. הוא אינו ייעוץ רפואי.',
-    readCard: 'בכל כרטיס כתוב סוג המסגרת, והכתובת רק אם המקור פרסם אותה. שדה ריק נשאר ריק.',
+    lead: 'העמוד מסביר מה פורסם במדריך על הנושא, ואחריו מופיעים הכרטיסים.',
+    readCard: 'בכל כרטיס כתוב סוג המסגרת, והכתובת רק אם המקור פרסם אותה.',
     official: 'ההסבר הרשמי בנושא יושב באתר משרד הבריאות:',
     listHeading: 'המסגרות שפורסמו',
     peopleHeading: 'מטפלים שפרסמו את הנושא',
@@ -978,8 +968,8 @@ export const articleCopy: Record<
     hubsHeading: 'הרשימות של הנושא',
   },
   en: {
-    lead: 'This page explains what the directory published on the subject, and the cards follow. It is not medical advice.',
-    readCard: 'Each card shows the setting, and the address only when the source published it. An empty field stays empty.',
+    lead: 'This page explains what the directory published on the subject, and the cards follow.',
+    readCard: 'Each card shows the setting, and the address only when the source published it.',
     official: 'The official explanation is on the Ministry of Health site:',
     listHeading: 'Programs that were published',
     peopleHeading: 'Therapists who published this',

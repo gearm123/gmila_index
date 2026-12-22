@@ -25,8 +25,8 @@ function faqs(where: Localized): RegionSeed['faqs'] {
     {
       question: { he: `אילו סוגי מסגרות גמילה יש ${where.he}?`, en: `What types of rehab frameworks are there ${where.en}?` },
       answer: {
-        he: 'בעמוד מופיעים כרטיסים של אשפוזיות, קהילות טיפוליות, מרכזי יום ומרפאות, לפי מה שפורסם. הרשימה אינה מפקד של כל המסגרות באזור.',
-        en: 'The page shows cards for detox wards, therapeutic communities, day centers, and clinics, according to what was published. The list is not a census of every program in the region.',
+        he: 'בעמוד מופיעים כרטיסים של אשפוזיות, קהילות טיפוליות, מרכזי יום ומרפאות, לפי מה שפורסם.',
+        en: 'The page shows cards for detox wards, therapeutic communities, day centers, and clinics, according to what was published.',
       },
     },
     {

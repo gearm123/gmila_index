@@ -24,12 +24,12 @@ export const landingSeeds: (LandingSeed & { match: (center: Center) => boolean }
     },
     intro: [
       {
-        he: 'העמוד מציג מסגרות גמילה בישראל שיש בהן שהות במקום ושהכרטיס שלהן אינו מסומן במימון ציבורי. במדריך אין דירוג של יוקרה, ולכן הכינוי "יוקרתי" אינו הערכה שלנו של רמת האירוח או של איכות הטיפול. הופעה ברשימה פירושה רק שמדובר במסגרת עם לינה שלא סומנה כממומנת על ידי המדינה.',
-        en: 'This page shows rehab programs in Israel that offer a residential stay and whose card is not marked as publicly funded. The directory has no luxury rating, so the word “luxury” is not our assessment of the accommodation or of the quality of care. Appearing on the list only means the program has overnight stays and was not marked as state funded.',
+        he: 'העמוד מציג מסגרות גמילה בישראל שיש בהן שהות במקום ושהכרטיס שלהן אינו מסומן במימון ציבורי. הופעה ברשימה פירושה רק שמדובר במסגרת עם לינה שלא סומנה כממומנת על ידי המדינה.',
+        en: 'This page shows rehab programs in Israel that offer a residential stay and whose card is not marked as publicly funded. Appearing on the list only means the program has overnight stays and was not marked as state funded.',
       },
       {
-        he: 'בין מסגרות פרטיות יש הבדלים בגודל הבית, בחדרים, בצוות, בליווי הרפואי, במשך השהות ובטיפול ההמשך. כל פרט מופיע בכרטיס רק כפי שפורסם באתר המסגרת או במאגר, ושדה ריק נשאר ריק. כדאי להשוות כמה מסגרות, לבקר במקום אם אפשר, ולשאול מי אחראי על הטיפול ביום ובלילה.',
-        en: 'Private programs differ in house size, rooms, staff, medical follow-up, length of stay, and aftercare. Each detail appears on a card only as published on the program’s site or in a register, and an empty field stays empty. It helps to compare several programs, visit if possible, and ask who is responsible for care by day and by night.',
+        he: 'בין מסגרות פרטיות יש הבדלים בגודל הבית, בחדרים, בצוות, בליווי הרפואי, במשך השהות ובטיפול ההמשך. כדאי להשוות כמה מסגרות, לבקר במקום אם אפשר, ולשאול מי אחראי על הטיפול ביום ובלילה.',
+        en: 'Private programs differ in house size, rooms, staff, medical follow-up, length of stay, and aftercare. It helps to compare several programs, visit if possible, and ask who is responsible for care by day and by night.',
       },
       {
         he: 'לגבי תשלום: במסגרת פרטית המשלם הוא בדרך כלל המטופל או המשפחה. לפי עמוד האשפוזיות של משרד הבריאות, העלות במסגרות פרטיות עשויה להגיע לעשרות אלפי שקלים בחודש. זו אמירה כללית, לא מחיר של מסגרת מסוימת. לפני התקשרות כדאי לבקש הצעת מחיר בכתב, לברר מה כלול בה, מהם תנאי הביטול וההחזר, איזה רישוי יש למסגרת, והאם ביטוח פרטי מכסה חלק מהעלות.',
@@ -70,8 +70,8 @@ export const landingSeeds: (LandingSeed & { match: (center: Center) => boolean }
         en: 'Public funding does not mean everyone is eligible or that nothing is ever paid. Admission terms vary between programs: age, place of residence, referral, preliminary tests, and available places. Some settings, including therapeutic communities and follow-up services, may charge a copay. Confirm eligibility and cost directly with the program before relying on this list.',
       },
       {
-        he: 'נקודות פתיחה מקובלות הן רופא המשפחה בקופת החולים, או היחידה להתמכרויות במחלקה לשירותים חברתיים ברשות המקומית. הם יכולים להסביר אילו מסמכים נדרשים ואיך מקבלים הפניה. הרשימה כוללת רק את מה שפורסם, ואינה מפקד של כל המסגרות הציבוריות. בכל כרטיס מופיעים סוג המסגרת, העיר ופרטי הקשר שפורסמו. כדאי להתקשר ולשאול אם המסגרת מקבלת כעת פונים, מאיזה אזור ובאיזה גיל, כמה זמן ממתינים, האם יש לינה, ומה קורה בסיום התוכנית. מסגרת שאינה מופיעה כאן עשויה בכל זאת לקבל מימון, אם הדבר לא פורסם בכרטיס.',
-        en: 'Common starting points are a family doctor at the health fund, or the addiction unit in the local authority’s social services department. They can explain which documents are needed and how to get a referral. The list includes only what was published and is not a census of every public program. Each card shows the setting type, city, and published contact details. Call and ask whether the program is currently accepting people, from which area and age, how long the wait is, whether there are overnight stays, and what happens when the program ends.',
+        he: 'נקודות פתיחה מקובלות הן רופא המשפחה בקופת החולים, או היחידה להתמכרויות במחלקה לשירותים חברתיים ברשות המקומית. הם יכולים להסביר אילו מסמכים נדרשים ואיך מקבלים הפניה. בכל כרטיס מופיעים סוג המסגרת, העיר ופרטי הקשר שפורסמו. כדאי להתקשר ולשאול אם המסגרת מקבלת כעת פונים, מאיזה אזור ובאיזה גיל, כמה זמן ממתינים, האם יש לינה, ומה קורה בסיום התוכנית.',
+        en: 'Common starting points are a family doctor at the health fund, or the addiction unit in the local authority’s social services department. They can explain which documents are needed and how to get a referral. Each card shows the setting type, city, and published contact details. Call and ask whether the program is currently accepting people, from which area and age, how long the wait is, whether there are overnight stays, and what happens when the program ends.',
       },
     ],
     faqs: [

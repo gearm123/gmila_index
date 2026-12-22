@@ -5,16 +5,8 @@ import type { Center } from '../types/center.ts'
 import type { Therapist } from '../types/therapist.ts'
 import { absoluteUrl } from './site.ts'
 
-const UNPUBLISHED_HOURS =
-  /לא פורסם|לא פורסמו|אינו מפרסם|אינה מפרסמת|בלי שעות|does not publish|are not published|are not on the|without exact times/i
-
-/** The published hours sentence, or nothing when the card says hours were not published. */
 export function publishedHours(text: string): string | undefined {
-  const value = text.trim()
-  if (!value) return undefined
-  if (!UNPUBLISHED_HOURS.test(value)) return value
-  if (/\d|24\/7|24 שעות|24 hours/.test(value)) return value
-  return undefined
+  return text.trim() || undefined
 }
 
 function postalAddress(street: string, city: string): Record<string, unknown> {

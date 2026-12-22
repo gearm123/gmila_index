@@ -21,10 +21,6 @@ const THERAPY_GUIDE = {
   path: '/guides/therapy-types/',
   label: { he: 'שיטות טיפול בהתמכרויות', en: 'Therapy methods for addiction' },
 }
-function inCards(count: number, lang: Lang): string {
-  if (lang === 'en') return count === 1 ? 'on 1 card' : `on ${count} cards`
-  return count === 1 ? 'בכרטיס אחד' : `ב-${count} כרטיסים`
-}
 
 type FaqLink = { path: string; label: Record<Lang, string> }
 
@@ -40,8 +36,8 @@ function countFaq(where: Record<Lang, string>, list: readonly Center[]): FaqEntr
   return {
     question: { he: `כמה מסגרות מופיעות בעמוד ${where.he}?`, en: `How many programs are listed ${where.en}?` },
     answer: {
-      he: `במדריך מופיעות בעמוד הזה ${listed(list.length, 'he')}. זה מה שפורסם, לא מפקד של כל המסגרות.`,
-      en: `The directory lists ${listed(list.length, 'en')} on this page. This is what was published, not a census of every program.`,
+      he: `במדריך מופיעות בעמוד הזה ${listed(list.length, 'he')}.`,
+      en: `The directory lists ${listed(list.length, 'en')} on this page.`,
     },
   }
 }
@@ -175,28 +171,19 @@ function therapyFaqs(topic: Topic, people: readonly Therapist[]): FaqEntry[] {
     ? { he: 'כמה עולה מפגש בטיפול דינמי?', en: 'What does a dynamic-therapy session cost?' }
     : { he: 'כמה עולה מפגש CBT?', en: 'What does a CBT session cost?' }
   const priced = people.filter((person) => person.pricing != null)
-  const priceAnswer =
-    priced.length === 0
-      ? {
-          he: 'אף כרטיס ברשימה לא מפרסם מחיר מפגש. השדה נשאר ריק.',
-          en: 'No card on this list publishes a session price. The field stays empty.',
-        }
-      : {
-          he: `מחיר מפגש פורסם ${inCards(priced.length, 'he')}. השדה ריק ${inCards(people.length - priced.length, 'he')}. ${priced.map((person) => person.pricing?.he).join(' ')}`,
-          en: `A session price is published ${inCards(priced.length, 'en')}. The field is empty ${inCards(people.length - priced.length, 'en')}. ${priced.map((person) => person.pricing?.en).join(' ')}`,
-        }
+  const priceAnswer = {
+    he: priced.map((person) => person.pricing?.he).join(' '),
+    en: priced.map((person) => person.pricing?.en).join(' '),
+  }
   return [
     {
       question: where,
       answer: {
-        he: `${people.length === 1 ? 'מטפל אחד פרסם' : `${people.length} מטפלים פרסמו`} את השיטה באתר שלהם. נכנס רק מי שפרסם אותה. זו אינה רשימה של כל המטפלים בישראל.`,
-        en: `${people.length === 1 ? '1 therapist published' : `${people.length} therapists published`} the method on their own site. Only someone who published it is included. This is not a list of every therapist in Israel.`,
+        he: `${people.length === 1 ? 'מטפל אחד פרסם' : `${people.length} מטפלים פרסמו`} את השיטה באתר שלהם. נכנס רק מי שפרסם אותה.`,
+        en: `${people.length === 1 ? '1 therapist published' : `${people.length} therapists published`} the method on their own site. Only someone who published it is included.`,
       },
     },
-    {
-      question: priceQuestion,
-      answer: priceAnswer,
-    },
+    ...(priced.length > 0 ? [{ question: priceQuestion, answer: priceAnswer }] : []),
     {
       question: { he: 'CBT או טיפול דינמי?', en: 'CBT or dynamic therapy?' },
       answer: {

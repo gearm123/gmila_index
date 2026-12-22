@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext.tsx'
 export default function ReviewList({ center }: { center: Center }) {
   const { lang, t } = useLanguage()
   const items = center.quotes
+  if (items.length === 0) return null
 
   return (
     <>

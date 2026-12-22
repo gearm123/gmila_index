@@ -32,13 +32,12 @@ export default function DataPage() {
 
   const count = (id: StatTable['id'], row: number) => tables.find((table) => table.id === id)!.rows[row].count
   const percent = (value: number) => Math.round((value / total) * 100)
-  const unstated = (id: StatTable['id']) => tables.find((table) => table.id === id)!.rows.at(-1)!.count
   const findings: { id: StatTable['id']; text: string }[] = [
     {
       id: 'funding',
       text: he
-        ? `${count('funding', 0)} מסגרות מציינות מימון ציבורי, ${count('funding', 1)} מציינות שהן פרטיות, ולגבי ${unstated('funding')} המימון אינו מצוין.`
-        : `${count('funding', 0)} frameworks state public funding, ${count('funding', 1)} state they are private, and for ${unstated('funding')} funding is not stated.`,
+        ? `${count('funding', 0)} מסגרות מציינות מימון ציבורי, ${count('funding', 1)} מציינות שהן פרטיות.`
+        : `${count('funding', 0)} frameworks state public funding, ${count('funding', 1)} state they are private.`,
     },
     {
       id: 'type',
@@ -51,12 +50,6 @@ export default function DataPage() {
       text: he
         ? `באזור המרכז רשומות ${count('region', 1)} מסגרות, בצפון ${count('region', 0)}, בדרום ${count('region', 3)} ובאזור ירושלים ${count('region', 2)}.`
         : `The center has ${count('region', 1)} listed frameworks, the north ${count('region', 0)}, the south ${count('region', 3)} and the Jerusalem area ${count('region', 2)}.`,
-    },
-    {
-      id: 'language',
-      text: he
-        ? `ב-${percent(unstated('language'))}% מהמסגרות לא צוינה שפת טיפול.`
-        : `${percent(unstated('language'))}% of frameworks state no treatment language.`,
     },
   ]
   const dataset = {
@@ -98,7 +91,7 @@ export default function DataPage() {
                 </tr>
               </thead>
               <tbody>
-                {table.rows.map((row) => (
+                {table.rows.slice(0, -1).map((row) => (
                   <tr key={row.label.en}>
                     <th scope="row">{row.label[lang]}</th>
                     <td>{row.count}</td>
@@ -118,13 +111,12 @@ export default function DataPage() {
         <h2>{he ? 'מתודולוגיה' : 'Methodology'}</h2>
         <p>
           {he
-            ? `הנתונים נאספו מאתרים רשמיים של המרכזים, ממאגר משרד הבריאות ומכרטיסי גוגל ציבוריים, נכון לחודש ${month}. הספירה מתייחסת למסגרות הרשומות ב-GMILA ואינה מפקד רשמי. כרטיסי הנהלה וכרטיסים שאינם באינדקס אינם נספרים. פרט שלא פורסם מופיע כלא ידוע, בלי הערכה.`
-            : `Data was compiled from centers’ official websites, the Ministry of Health registry and public Google listings, as of ${month}. Counts cover centers listed on GMILA and are not an official census. Management office cards and non-indexed cards are not counted. A detail that was not published is shown as unknown, never estimated.`}
+            ? `הנתונים נאספו מאתרים רשמיים של המרכזים, ממאגר משרד הבריאות ומכרטיסי גוגל ציבוריים, נכון לחודש ${month}. כרטיסי הנהלה וכרטיסים שאינם באינדקס אינם נספרים.`
+            : `Data was compiled from centers’ official websites, the Ministry of Health registry and public Google listings, as of ${month}. Management office cards and non-indexed cards are not counted.`}
         </p>
         <p><Link to="/about/#method">{he ? 'איך אנחנו בונים את המדריך' : 'How we build the directory'}</Link></p>
         <h2>{he ? 'איך לצטט' : 'How to cite'}</h2>
         <p>{`GMILA, “${h1}”, ${month}, ${url} (CC BY 4.0)`}</p>
-        <p className="site-footer__emergency">{t.footer.emergency}</p>
       </article>
     </>
   )

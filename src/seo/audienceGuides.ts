@@ -17,8 +17,8 @@ export type AfterList = {
 }
 
 const SAFETY = L(
-  'המידע כאן כללי ואינו ייעוץ רפואי. במצב חירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201.',
-  'This is general information, not medical advice. In an emergency call Magen David Adom 101, and for emotional support ERAN 1201.',
+  'במצב חירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201.',
+  'In an emergency call Magen David Adom 101, and for emotional support ERAN 1201.',
 )
 const FREE = { to: '/guides/free-rehab/', he: 'איך מקבלים טיפול גמילה בחינם?', en: 'How do you get free rehab treatment?' }
 const MATCH = { to: '/match/', he: 'שאלון התאמה למסגרת גמילה', en: 'Rehab matching quiz' }
@@ -167,7 +167,7 @@ export function audienceTopics(): Topic[] {
       { heading: L('הערה', 'Note'), paragraphs: [SAFETY] },
     ],
     faqs: [
-      qa('איך יודעים שהטיפול באנגלית?', 'How do I know care is in English?', 'שואלים את המסגרת ישירות. כרטיס מציין שפה רק אם פורסמה, ושדה ריק אינו אומר שאין.', 'Ask the program directly. A card states a language only when published, and an empty field does not mean it is not offered.'),
+      qa('איך יודעים שהטיפול באנגלית?', 'How do I know care is in English?', 'שואלים את המסגרת ישירות.', 'Ask the program directly.'),
       qa('האם אפשר לקבל טיפול ציבורי כתייר?', 'Can a visitor get public treatment?', 'הזכאות משתנה. יש לברר מול המסגרת או היחידה להתמכרויות ברשות המקומית.', 'Eligibility varies. Check with the program or the local authority addiction unit.'),
       qa('מה עושים אם אין מסגרת ברשימה?', 'What if no program is listed?', 'אפשר ליצור איתנו קשר, ונעזור לברר אפשרויות.', 'You can contact us and we will help check options.'),
     ],
@@ -208,7 +208,7 @@ export function audienceTopics(): Topic[] {
     ],
     faqs: [
       qa('איך יודעים שהטיפול בערבית?', 'How do I know care is in Arabic?', 'שואלים את המסגרת ישירות. הכרטיס מציין שפה רק אם פורסמה.', 'Ask the program directly. A card states a language only when published.'),
-      qa('על מה מבוססת הרשימה?', 'What is the list based on?', 'רק על שפה שצוינה בכרטיס, ולא על מיקום המסגרת. מסגרת שלא פרסמה שפה אינה מופיעה.', 'Only on a language stated on the card, not on where a program is. A program that did not publish a language is not listed.'),
+      qa('על מה מבוססת הרשימה?', 'What is the list based on?', 'רק על שפה שצוינה בכרטיס, ולא על מיקום המסגרת.', 'Only on a language stated on the card, not on where a program is.'),
       qa('מה עושים אם אין מסגרת ברשימה?', 'What if no program is listed?', 'אפשר ליצור איתנו קשר, או לפנות ליחידה להתמכרויות ברשות המקומית.', 'You can contact us, or approach the addiction unit in your local authority.'),
     ],
   })

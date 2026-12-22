@@ -1,6 +1,6 @@
 import { isPromoted } from '../lib/promotion.ts'
 import PromotedLabel from '../components/PromotedLabel.tsx'
-import { lazy } from 'react'
+import { Fragment, lazy } from 'react'
 import { useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import { ProviderArticleSection } from '../components/ProviderArticles.tsx'
@@ -44,8 +44,8 @@ export default function TherapistDetailPage() {
         description={metaDescription(
           `${person.name[lang]} ${lang === 'he' ? 'ב' : 'in '}${person.city[lang]}. ${person.summary[lang]}`,
           lang === 'he'
-            ? 'המחיר מופיע רק אם האתר של המטפל פרסם אותו. לפנייה: השאירו פרטים ל-GMILA. זו אינה המלצה.'
-            : 'The price appears only when the therapist’s site published it. To get in touch, leave your details with GMILA. Not a recommendation.',
+            ? 'לפנייה: השאירו פרטים ל-GMILA.'
+            : 'To get in touch, leave your details with GMILA.',
         )}
         path={therapistPath(person.slug)}
         index={therapistIsFilled(person)}
@@ -63,16 +63,23 @@ export default function TherapistDetailPage() {
         <h1 data-wa-subject>{person.name[lang]}</h1>
         <p>{person.credential[lang]}</p>
         <p className="lede">{person.summary[lang]}</p>
-        <p>{person.description[lang]}</p>
+        {person.description[lang] ? <p>{person.description[lang]}</p> : null}
         {person.video ? <OfficialVideo url={person.video} caption={t.detail.video} /> : null}
-        <h2>{t.therapists.focus}</h2>
-        <p>{person.focus[lang]}</p>
-        <h2>{t.detail.pricing}</h2>
-        <p>{person.pricing ? person.pricing[lang] : t.therapists.noPrice}</p>
-        <h2>{t.detail.hours}</h2>
-        <p>{person.hours[lang]}</p>
-        <h2>{t.detail.address}</h2>
-        <p>{person.address[lang]}</p>
+        {(
+          [
+            [t.therapists.focus, person.focus[lang]],
+            [t.detail.pricing, person.pricing?.[lang]],
+            [t.detail.hours, person.hours[lang]],
+            [t.detail.address, person.address[lang]],
+          ] as const
+        ).map(([heading, value]) =>
+          value ? (
+            <Fragment key={heading}>
+              <h2>{heading}</h2>
+              <p>{value}</p>
+            </Fragment>
+          ) : null,
+        )}
         <ProviderArticleSection kind="therapist" id={person.id} />
         <div className="center-card__actions">
           <ListingActions entry={therapistCompareEntry(person)} contactTo="#inquiry" />

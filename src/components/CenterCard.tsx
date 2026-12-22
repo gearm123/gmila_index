@@ -63,9 +63,7 @@ export default function CenterCard({ center, selected, onHover, onShowOnMap, hea
             label={t.detail.rating}
             reviewsLabel={t.detail.reviews}
           />
-        ) : (
-          <p className="center-card__rating-note">{t.detail.noRating}</p>
-        )}
+        ) : null}
         {center.quotes[0] ? (
           <p className="center-card__quote">
             “{center.quotes[0].quote[lang]}”

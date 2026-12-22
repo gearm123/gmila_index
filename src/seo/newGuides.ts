@@ -3,8 +3,8 @@ import type { Topic } from './topics.ts'
 const qa = (qHe: string, qEn: string, aHe: string, aEn: string) => ({ question: { he: qHe, en: qEn }, answer: { he: aHe, en: aEn } })
 
 const SAFETY = {
-  he: 'המידע כאן כללי ואינו ייעוץ רפואי. לפני כל החלטה יש להתייעץ עם רופא. במצב חירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201.',
-  en: 'This is general information, not medical advice. Consult a doctor before any decision. In an emergency call Magen David Adom 101, and for emotional support ERAN 1201.',
+  he: 'לפני כל החלטה יש להתייעץ עם רופא. במצב חירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201.',
+  en: 'Consult a doctor before any decision. In an emergency call Magen David Adom 101, and for emotional support ERAN 1201.',
 }
 
 export const newGuides: Topic[] = [
@@ -133,7 +133,7 @@ export const newGuides: Topic[] = [
       {
         heading: { he: 'טיפול מקצועי', en: 'Professional treatment' },
         paragraphs: [
-          { he: 'המידע כאן כללי ואינו ייעוץ רפואי. במצב חירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201.', en: 'This is general information, not medical advice. In an emergency call Magen David Adom 101, and for emotional support ERAN 1201.' },
+          { he: 'במצב חירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201.', en: 'In an emergency call Magen David Adom 101, and for emotional support ERAN 1201.' },
         ],
         links: [
           { to: '/rehab/alcohol/', he: 'גמילה מאלכוהול', en: 'Alcohol rehab' },
@@ -226,8 +226,8 @@ export const newGuides: Topic[] = [
         en: 'The first address for publicly funded treatment is usually the addiction unit in the local authority. It treats people with addictions and their family members, and refers them to suitable treatment.',
       },
       {
-        he: 'בחירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201. המידע כאן כללי ואינו ייעוץ רפואי.',
-        en: 'In an emergency call Magen David Adom 101, and for emotional support ERAN 1201. This is general information, not medical advice.',
+        he: 'בחירום מתקשרים למד״א 101, ולתמיכה נפשית לער״ן 1201.',
+        en: 'In an emergency call Magen David Adom 101, and for emotional support ERAN 1201.',
       },
     ],
     sections: [

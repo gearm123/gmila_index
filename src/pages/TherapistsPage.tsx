@@ -66,10 +66,7 @@ export default function TherapistsPage() {
           t.pager.page,
         )}
         description={pagedText(
-          metaDescription(
-            t.therapists.lede,
-            lang === 'he' ? 'זו אינה רשימת המרכזים, ואינה המלצה רפואית.' : 'This is not the list of centers, and it is not a medical recommendation.',
-          ),
+          metaDescription(t.therapists.lede),
           narrowed ? 1 : page,
           t.pager.page,
         )}
@@ -127,10 +124,8 @@ export default function TherapistsPage() {
               </h2>
               <p className="center-card__summary">{person.credential[lang]}</p>
               <p>{person.summary[lang]}</p>
-              <p className="center-card__quote">
-                {person.pricing ? person.pricing[lang] : t.therapists.noPrice}
-              </p>
-              <p className="center-card__rating-note">{person.focus[lang]}</p>
+              {person.pricing?.[lang] ? <p className="center-card__quote">{person.pricing[lang]}</p> : null}
+              {person.focus[lang] ? <p className="center-card__rating-note">{person.focus[lang]}</p> : null}
               <div className="center-card__actions">
                 <ListingActions
                   entry={therapistCompareEntry(person)}

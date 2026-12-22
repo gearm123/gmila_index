@@ -40,12 +40,14 @@ export default function CompareBar() {
                       {t.card.contactGmila}
                     </Link>
                   </p>
-                <p>
-                  {t.compare.price}: {entry.price[lang] || t.compare.unpublished}
-                </p>
-                {entry.funded == null ? null : (
+                {entry.price[lang] ? (
                   <p>
-                    {t.compare.funding}: {entry.funded ? t.card.funded : t.compare.notMarked}
+                    {t.compare.price}: {entry.price[lang]}
+                  </p>
+                ) : null}
+                {!entry.funded ? null : (
+                  <p>
+                    {t.compare.funding}: {t.card.funded}
                   </p>
                 )}
                 <button type="button" className="text-button" onClick={() => compare.remove(entry.kind, entry.id)}>

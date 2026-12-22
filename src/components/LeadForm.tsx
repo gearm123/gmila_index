@@ -47,7 +47,6 @@ const text = {
     sendError: 'השליחה נכשלה. נסו שוב.',
     thanks: 'תודה, הפנייה נשלחה. ניצור איתך קשר.',
     quizNote: 'התשובות נשלחות אלינו רק יחד עם הפנייה ומשמשות להתאמת ההמלצה.',
-    emergency: 'זה אינו קו חירום. בחירום: מד״א 101, ער״ן 1201',
   },
   en: {
     name: 'Name',
@@ -76,7 +75,6 @@ const text = {
     sendError: 'Sending failed. Please try again.',
     thanks: 'Thank you, your request was sent. We will contact you.',
     quizNote: 'Your answers are sent to us only together with your inquiry and are used to tailor the recommendation.',
-    emergency: 'Not an emergency line. Emergency: MDA 101, ERAN 1201',
   },
 }
 
@@ -209,7 +207,6 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
           {attachQuiz && readQuiz() ? <p className="lead-emergency">{s.quizNote}</p> : null}
         </form>
       )}
-      <p className="lead-emergency">{s.emergency}</p>
     </>
   )
 }

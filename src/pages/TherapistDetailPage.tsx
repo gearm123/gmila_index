@@ -1,10 +1,10 @@
-import { referral } from '../lib/referral.ts'
 import { isPromoted } from '../lib/promotion.ts'
 import PromotedLabel from '../components/PromotedLabel.tsx'
 import { lazy } from 'react'
 import { useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import { ProviderArticleSection } from '../components/ProviderArticles.tsx'
+import LeadForm from '../components/LeadForm.tsx'
 import ListingActions from '../components/ListingActions.tsx'
 import OfficialVideo from '../components/OfficialVideo.tsx'
 import SafeImage from '../components/SafeImage.tsx'
@@ -14,7 +14,6 @@ import { trackConversion } from '../lib/conversions.ts'
 import { breadcrumbJsonLd } from '../seo/breadcrumbs.ts'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { therapists } from '../data/therapists.ts'
-import { telHref } from '../lib/centers.ts'
 import { therapistPath } from '../lib/paths.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
 import { therapistIsFilled } from '../seo/filled.ts'
@@ -40,13 +39,13 @@ export default function TherapistDetailPage() {
         title={metaTitle(
           person.name[lang],
           lang === 'he' ? `ב${person.city[lang]}` : `in ${person.city[lang]}`,
-          lang === 'he' ? 'מטפל בהתמכרויות, טלפון ומידע' : 'addiction therapist, info',
+          lang === 'he' ? 'מטפל בהתמכרויות, מידע ופנייה' : 'addiction therapist, info',
         )}
         description={metaDescription(
           `${person.name[lang]} ${lang === 'he' ? 'ב' : 'in '}${person.city[lang]}. ${person.summary[lang]}`,
           lang === 'he'
-            ? 'הטלפון והמחיר מופיעים רק אם האתר של המטפל פרסם אותם. שדה ריק נשאר ריק. זו אינה המלצה.'
-            : 'The phone and price appear only when the therapist’s site published them. An empty field stays empty. This is not a recommendation.',
+            ? 'המחיר מופיע רק אם האתר של המטפל פרסם אותו. לפנייה: השאירו פרטים ל-GMILA. זו אינה המלצה.'
+            : 'The price appears only when the therapist’s site published it. To get in touch, leave your details with GMILA. Not a recommendation.',
         )}
         path={therapistPath(person.slug)}
         index={therapistIsFilled(person)}
@@ -75,39 +74,21 @@ export default function TherapistDetailPage() {
         <h2>{t.detail.address}</h2>
         <p>{person.address[lang]}</p>
         <ProviderArticleSection kind="therapist" id={person.id} />
-        <div className="center-card__actions" id="contact">
-          <ListingActions
-            entry={therapistCompareEntry(person)}
-            contactTo={person.email ? `mailto:${person.email}` : '#contact'}
-          />
+        <div className="center-card__actions">
+          <ListingActions entry={therapistCompareEntry(person)} contactTo="#inquiry" />
         </div>
-        <p>
-          {person.phone ? (
-            <a
-              {...referral('phone', telHref(person.phone), { id: person.id, type: 'therapist', name: person.name[lang] }, () => trackConversion('call', { id: person.id, type: 'therapist', name: person.name[lang] }))}
-            >
-              {person.phone}
-            </a>
-          ) : null}
-          {person.email ? (
-            <>
-              {' '}
-              <a {...referral('email', `mailto:${person.email}`, { id: person.id, type: 'therapist', name: person.name[lang] })}>{person.email}</a>
-            </>
-          ) : null}
-        </p>
-        {person.website ? (
-          <p>
-            <a {...referral('website', person.website, { id: person.id, type: 'therapist', name: person.name[lang] })} target="_blank" rel={isPromoted(person) ? 'sponsored noopener' : 'noreferrer'}>
-              {t.card.website}
-            </a>
-          </p>
-        ) : null}
+        <section className="inquiry" id="inquiry">
+          <h2>{t.form.centerTitle}</h2>
+          <LeadForm
+            key={person.id}
+            subject={{ id: person.id, name: person.name[lang] }}
+            defaultMessage={`${t.whatsappText} ${person.name[lang]}`}
+            onSent={() => trackConversion('contact', { id: person.id, type: 'therapist', name: person.name[lang] }, 'submit')}
+          />
+        </section>
         <p>
           <span>{t.detail.source}: </span>
-          <a href={person.sourceUrl} target="_blank" rel="noreferrer">
-            {person.source[lang]}
-          </a>
+          {person.source[lang]}
         </p>
       </article>
     </>

@@ -2,12 +2,12 @@ import type { Plugin } from 'vite'
 import { stripContactText } from '../src/lib/contactText.ts'
 
 /**
- * Center phone and WhatsApp numbers stay in the source data for internal use.
+ * Center and therapist phones, WhatsApp numbers and emails stay in the source data for internal use.
  * This removes them from every build, so they never reach the HTML or the bundles.
  */
 function stripCenterContacts(code: string): string {
   return code
-    .replace(/(\b(?:phone|whatsapp)"?\s*:\s*)('[^'\n]*'|"[^"\n]*")/g, "$1''")
+    .replace(/(\b(?:phone|whatsapp|email)"?\s*:\s*)('[^'\n]*'|"[^"\n]*")/g, "$1''")
     .replace(
       /(\b(?:he|en|q|a)"?\s*:\s*)('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*")/g,
       (match, key: string, literal: string) => {
@@ -23,7 +23,7 @@ export function centerContactsPlugin(): Plugin {
     name: 'gmila-strip-center-contacts',
     enforce: 'pre',
     transform(code, id) {
-      if (!/\/src\/data\/(centers|ministryCenters)\.ts$/.test(id.split('?')[0])) return
+      if (!/\/src\/data\/(centers|ministryCenters|therapists)\.ts$/.test(id.split('?')[0])) return
       return { code: stripCenterContacts(code), map: null }
     },
   }

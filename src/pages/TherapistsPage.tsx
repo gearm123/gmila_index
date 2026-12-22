@@ -1,4 +1,3 @@
-import { referral } from '../lib/referral.ts'
 import { lazy, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
@@ -135,16 +134,11 @@ export default function TherapistsPage() {
               <div className="center-card__actions">
                 <ListingActions
                   entry={therapistCompareEntry(person)}
-                  contactTo={person.email ? `mailto:${person.email}` : `${therapistPath(person.slug)}#contact`}
+                  contactTo={`${therapistPath(person.slug)}#inquiry`}
                 />
                 <Link className="site-cta" to={therapistPath(person.slug)}>
                   {t.card.details}
                 </Link>
-                {person.website ? (
-                  <a className="site-cta" {...referral('website', person.website, { id: person.id, type: 'therapist', name: person.name[lang] })} target="_blank" rel={isPromoted(person) ? 'sponsored noopener' : 'noreferrer'}>
-                    {t.card.website}
-                  </a>
-                ) : null}
               </div>
             </div>
           </article>

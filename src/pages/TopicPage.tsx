@@ -313,7 +313,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
                   <div className="center-card__actions">
                     <ListingActions
                       entry={therapistCompareEntry(person)}
-                      contactTo={person.email ? `mailto:${person.email}` : `${therapistPath(person.slug)}#contact`}
+                      contactTo={`${therapistPath(person.slug)}#inquiry`}
                     />
                     <Link className="site-cta" to={therapistPath(person.slug)}>
                       {t.card.details}

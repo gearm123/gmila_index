@@ -13,9 +13,14 @@ const message = {
   en: 'Hi, I found you on the GMILA website and would like advice',
 }
 
-export function whatsappUrl(lang: 'he' | 'en'): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message[lang])}`
+const about = { he: 'בנוגע ל', en: 'about ' }
+
+/** `subject` is the center or therapist named on the current page. */
+export function whatsappUrl(lang: 'he' | 'en', subject?: string): string {
+  const text = subject ? `${message[lang]} ${about[lang]}${subject}` : message[lang]
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 }
 
-export const CONTACT_PHONE = '03-000-0000'
+export const CONTACT_PHONE = '050-596-1826'
+export const CONTACT_PHONE_HREF = `tel:+${WHATSAPP_NUMBER}`
 export const CONTACT_EMAIL = 'gmilarehab@gmail.com'

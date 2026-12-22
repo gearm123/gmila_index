@@ -2,7 +2,8 @@ import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import LeadForm, { type LeadService } from '../components/LeadForm.tsx'
 import Seo from '../components/Seo.tsx'
 import WhatsAppText from '../components/WhatsAppText.tsx'
-import { CONTACT_EMAIL, CONTACT_PHONE } from '../config/whatsapp.ts'
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from '../config/whatsapp.ts'
+import { pushLeadEvent } from '../lib/leadEvents.ts'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { breadcrumbJsonLd } from '../seo/breadcrumbs.ts'
 import { metaDescription, metaTitle } from '../seo/meta.ts'
@@ -10,7 +11,8 @@ import { serviceCards } from '../seo/services.ts'
 
 const text = {
   he: {
-    description: 'ייעוץ טלפוני ופנים אל פנים ללא עלות וסיור מודרך במרכזי גמילה בישראל. זה אינו קו חירום.',
+    title: 'ייעוץ ללא עלות',
+    description: 'קבלו ייעוץ ללא עלות בגמילה מהתמכרויות: השאירו שם וטלפון ונחזור אליכם. ייעוץ טלפוני ופנים אל פנים ללא עלות וסיור מודרך במרכזי גמילה בישראל. זה אינו קו חירום.',
     choose: 'לבחירה',
     form: 'השאירו פרטים',
     other: 'דרכים נוספות ליצור קשר',
@@ -18,7 +20,8 @@ const text = {
     email: 'אימייל',
   },
   en: {
-    description: 'Free phone and face-to-face consultations and guided tours of rehab centers in Israel. Not an emergency line.',
+    title: 'Get a free consultation',
+    description: 'Get a free addiction rehab consultation: leave your name and phone and we will call you back. Phone or face-to-face. Not an emergency line.',
     choose: 'Choose',
     form: 'Leave your details',
     other: 'Other ways to reach us',
@@ -44,7 +47,7 @@ export default function ContactPage() {
   return (
     <>
       <Seo
-        title={metaTitle(t.contact.title, lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'שאלה על המדריך עצמו, לא על מסגרת' : 'a question about this guide')}
+        title={metaTitle(s.title, lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'גמילה מהתמכרויות' : 'addiction rehab')}
         description={metaDescription(s.description)}
         path="/contact/"
         jsonLd={breadcrumbJsonLd(crumbs, lang)}
@@ -53,6 +56,10 @@ export default function ContactPage() {
         <Breadcrumbs items={crumbs} />
         <p className="kicker">{t.contact.kicker}</p>
         <h1>{t.contact.title}</h1>
+        <div id="lead">
+          <h2>{s.form}</h2>
+          <LeadForm />
+        </div>
         <div className="services">
           {serviceCards[lang].map((card) => (
             <article className="service" id={`service-${card.key}`} key={card.key}>
@@ -64,13 +71,9 @@ export default function ContactPage() {
             </article>
           ))}
         </div>
-        <div id="lead">
-          <h2>{s.form}</h2>
-          <LeadForm />
-        </div>
         <h2>{s.other}</h2>
         <p>
-          {s.phone}: <a href={`tel:${CONTACT_PHONE.replace(/[^\d+]/g, '')}`} dir="ltr">{CONTACT_PHONE}</a>
+          {s.phone}: <a href={CONTACT_PHONE_HREF} onClick={() => pushLeadEvent('phone_click')} dir="ltr">{CONTACT_PHONE}</a>
         </p>
         <p>
           {s.email}: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

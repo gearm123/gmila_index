@@ -22,7 +22,7 @@ function providerOf(article: ProviderArticle, lang: 'he' | 'en'): ProviderRef | 
   return { kind: 'therapist', id: person.id, name: person.name[lang], path }
 }
 
-export function ProviderArticleList({ articles, heading }: { articles: ProviderArticle[]; heading: 'h2' | 'h3' }) {
+export function ProviderArticleList({ articles, heading, linked = true }: { articles: ProviderArticle[]; heading: 'h2' | 'h3'; linked?: boolean }) {
   const { lang } = useLanguage()
   const copy = articleCopy[lang]
   const Title = heading
@@ -38,9 +38,13 @@ export function ProviderArticleList({ articles, heading }: { articles: ProviderA
                 <Link to={provider.path}>{provider.name}</Link>
               </p>
               <Title>
-                <a {...referral('website', article.url, { id: provider.id, type: provider.kind, name: provider.name })} target="_blank" rel="noreferrer">
-                  {article.title[lang]}
-                </a>
+                {linked ? (
+                  <a {...referral('website', article.url, { id: provider.id, type: provider.kind, name: provider.name })} target="_blank" rel="noreferrer">
+                    {article.title[lang]}
+                  </a>
+                ) : (
+                  article.title[lang]
+                )}
               </Title>
               <p>{article.note[lang]}</p>
               {article.byline ? (
@@ -54,11 +58,13 @@ export function ProviderArticleList({ articles, heading }: { articles: ProviderA
                   {article.modified ? `. ${copy.updated} ${publishedDateLabel(article.modified, lang)}` : ''}
                 </p>
               ) : null}
-              <p>
-                <a {...referral('website', article.url, { id: provider.id, type: provider.kind, name: provider.name })} target="_blank" rel="noreferrer">
-                  {copy.onSite}
-                </a>
-              </p>
+              {linked ? (
+                <p>
+                  <a {...referral('website', article.url, { id: provider.id, type: provider.kind, name: provider.name })} target="_blank" rel="noreferrer">
+                    {copy.onSite}
+                  </a>
+                </p>
+              ) : null}
             </div>
           </article>
         )
@@ -75,7 +81,7 @@ export function ProviderArticleSection({ kind, id }: { kind: 'center' | 'therapi
     <section className="band" aria-label={articleCopy[lang].title}>
       <h2>{articleCopy[lang].title}</h2>
       <div className="feature-list">
-        <ProviderArticleList articles={articles} heading="h3" />
+        <ProviderArticleList articles={articles} heading="h3" linked={false} />
       </div>
     </section>
   )

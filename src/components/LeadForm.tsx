@@ -2,6 +2,8 @@ import { useId, useState, type FormEvent } from 'react'
 import { useLanguage } from '../context/LanguageContext.tsx'
 import { clearQuiz, readQuiz } from '../lib/matchQuiz.ts'
 import { sendLead } from '../lib/leads.ts'
+import { pushLeadEvent } from '../lib/leadEvents.ts'
+import { usePageSubject } from '../lib/pageSubject.ts'
 import { localePath } from '../lib/locale.ts'
 
 export type LeadService = 'phone' | 'meeting' | 'tour' | 'other'
@@ -35,7 +37,8 @@ const text = {
     message: 'הודעה קצרה (לא חובה)',
     consent: 'אני מסכים/ה שתיצרו איתי קשר; ראו את',
     privacy: 'מדיניות הפרטיות',
-    submit: 'שליחה',
+    submit: 'חזרו אליי',
+    more: 'פרטים נוספים',
     sending: 'שולח...',
     nameError: 'נא למלא שם.',
     phoneError: 'נא למלא מספר טלפון תקין.',
@@ -63,7 +66,8 @@ const text = {
     message: 'Short message (optional)',
     consent: 'I agree to be contacted; see the',
     privacy: 'privacy policy',
-    submit: 'Send',
+    submit: 'Call me back',
+    more: 'More details',
     sending: 'Sending...',
     nameError: 'Please enter your name.',
     phoneError: 'Please enter a valid phone number.',
@@ -80,6 +84,7 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
   const { lang } = useLanguage()
   const s = text[lang]
   const errorId = useId()
+  const pageSubject = usePageSubject()
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
   const [error, setError] = useState('')
 
@@ -90,7 +95,10 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
     const value = (key: string) => String(data.get(key) ?? '').trim()
     const fail = (key: string, message: string) => {
       setError(message)
-      form.querySelector<HTMLElement>(`[name="${key}"]`)?.focus()
+      const field = form.querySelector<HTMLElement>(`[name="${key}"]`)
+      const details = field?.closest('details')
+      if (details) details.open = true
+      field?.focus()
     }
     if (value('name').length < 2) return fail('name', s.nameError)
     if (value('phone').replace(/\D/g, '').length < 9) return fail('phone', s.phoneError)
@@ -118,6 +126,7 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
       setError(s.sendError)
       return
     }
+    pushLeadEvent('lead_submit', subject?.name ?? pageSubject)
     if (quiz) clearQuiz()
     setStatus('done')
     onSent?.()
@@ -142,37 +151,42 @@ export default function LeadForm({ service = 'phone', subject, onSent, defaultMe
             <span>{s.phone}</span>
             <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required />
           </label>
-          <label className="field">
-            <span>{s.email}</span>
-            <input name="email" type="email" autoComplete="email" />
-          </label>
-          <label className="field">
-            <span>{s.service}</span>
-            <select name="service" defaultValue={service}>
-              {Object.entries(s.services).map(([key, label]) => (
-                <option key={key} value={key}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <fieldset className="field">
-            <legend>{s.who}</legend>
-            <div className="method-row">
-              <label>
-                <input type="radio" name="who" value="myself" defaultChecked />
-                {s.myself}
+          <details>
+            <summary>{s.more}</summary>
+            <div className="inquiry">
+              <label className="field">
+                <span>{s.email}</span>
+                <input name="email" type="email" autoComplete="email" />
               </label>
-              <label>
-                <input type="radio" name="who" value="family" />
-                {s.family}
+              <label className="field">
+                <span>{s.service}</span>
+                <select name="service" defaultValue={service}>
+                  {Object.entries(s.services).map(([key, label]) => (
+                    <option key={key} value={key}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <fieldset className="field">
+                <legend>{s.who}</legend>
+                <div className="method-row">
+                  <label>
+                    <input type="radio" name="who" value="myself" defaultChecked />
+                    {s.myself}
+                  </label>
+                  <label>
+                    <input type="radio" name="who" value="family" />
+                    {s.family}
+                  </label>
+                </div>
+              </fieldset>
+              <label className="field">
+                <span>{s.message}</span>
+                <textarea name="message" rows={defaultMessage ? 4 : 2} defaultValue={defaultMessage} />
               </label>
             </div>
-          </fieldset>
-          <label className="field">
-            <span>{s.message}</span>
-            <textarea name="message" rows={defaultMessage ? 4 : 2} defaultValue={defaultMessage} />
-          </label>
+          </details>
           <div className="method-row">
             <label>
               <input type="checkbox" name="consent" required />

@@ -1,21 +1,23 @@
 import { whatsappUrl } from '../config/whatsapp.ts'
 import { useLanguage } from '../context/LanguageContext.tsx'
-import { trackWhatsAppClick } from '../lib/whatsappClick.ts'
+import { pushLeadEvent } from '../lib/leadEvents.ts'
+import { usePageSubject } from '../lib/pageSubject.ts'
 
 const labels = { he: 'שליחת הודעה בוואטסאפ', en: 'Message us on WhatsApp' }
 
 export default function WhatsAppButton() {
   const { lang } = useLanguage()
+  const subject = usePageSubject()
 
   return (
     <a
       className="whatsapp-float"
-      href={whatsappUrl(lang)}
+      href={whatsappUrl(lang, subject)}
       target="_blank"
       rel="noopener"
       aria-label={labels[lang]}
       title={labels[lang]}
-      onClick={trackWhatsAppClick}
+      onClick={() => pushLeadEvent('whatsapp_click', subject)}
     >
       <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
         <path

@@ -196,13 +196,7 @@ function CenterProfile({ center }: { center: Center }) {
           </dl>
           <p className="source-note">
             {t.detail.source}:{' '}
-            {center.sourceUrl ? (
-              <a href={center.sourceUrl} target="_blank" rel="noreferrer">
-                {center.source[lang]}
-              </a>
-            ) : (
-              center.source[lang]
-            )}
+            {center.source[lang]}
           </p>
           <CenterProfileSections center={center} />
           {tagPages.length > 0 ? (
@@ -223,11 +217,6 @@ function CenterProfile({ center }: { center: Center }) {
             <a className="site-cta" href="#tour">
               {t.card.bookTour}
             </a>
-            {center.website ? (
-              <a className="site-cta" {...referral('website', center.website, listing)} target="_blank" rel={isPromoted(center) ? 'sponsored noopener' : 'noreferrer'}>
-                {t.card.website}
-              </a>
-            ) : null}
             <a className="site-cta" {...referral('maps', googlePlaceUrl(center), listing)} target="_blank" rel="noreferrer">
               {t.detail.google}
             </a>
@@ -235,15 +224,6 @@ function CenterProfile({ center }: { center: Center }) {
               {t.detail.directions}
             </a>
           </div>
-          {center.social.length > 0 ? (
-            <div className="social-row">
-              {center.social.map((link) => (
-                <a key={link.url} className="site-cta" href={link.url} target="_blank" rel="noreferrer">
-                  {t.social[link.network]}
-                </a>
-              ))}
-            </div>
-          ) : null}
           <section className="inquiry" id="inquiry">
             <h2>{t.form.centerTitle}</h2>
             <LeadForm subject={{ id: center.id, name }} defaultMessage={message} onSent={() => trackConversion('contact', listing, 'submit')} />

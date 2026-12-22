@@ -1,21 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import SafeImage from './SafeImage.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
-import { referral } from '../lib/referral.ts'
-import { isPromoted } from '../lib/promotion.ts'
 import type { Center, CenterVideo } from '../types/center.ts'
 
 const text = {
   he: {
     about: 'על המרכז', programs: 'תוכניות', treats: 'תחומי טיפול', funding: 'מימון ותשלום', staff: 'צוות',
     languages: 'שפות', gallery: 'גלריה', videos: 'סרטונים', press: 'בתקשורת', faq: 'שאלות נפוצות',
-    official: 'לאתר הרשמי של המרכז', source: 'מידע מהאתר הרשמי של המרכז', updated: 'עודכן', play: 'נגינה',
+    source: 'מידע מהאתר הרשמי של המרכז', updated: 'עודכן', play: 'נגינה',
     close: 'סגירה', previous: 'הקודם', next: 'הבא',
   },
   en: {
     about: 'About the center', programs: 'Programs', treats: 'What is treated', funding: 'Funding and payment', staff: 'Staff',
     languages: 'Languages', gallery: 'Gallery', videos: 'Videos', press: 'In the press', faq: 'Frequently asked questions',
-    official: "Visit the center's official site", source: "Information from the center's official site", updated: 'updated', play: 'Play',
+    source: "Information from the center's official site", updated: 'updated', play: 'Play',
     close: 'Close', previous: 'Previous', next: 'Next',
   },
 }
@@ -192,18 +190,6 @@ export default function CenterProfileSections({ center }: { center: Center }) {
           </div>
         </>
       ) : null}
-      {center.officialSite ? (
-        <p>
-          <a
-            className="site-cta"
-            target="_blank"
-            rel={isPromoted(center) ? 'sponsored noopener' : 'noopener'}
-            {...referral('website', center.officialSite, { id: center.id, type: 'center', name })}
-          >
-            {s.official}
-          </a>
-        </p>
-      ) : null}
       {center.lastVerified ? (
         <p className="source-note">
           {lang === 'he' ? 'מידע עודכן' : 'Information updated'}:{' '}
@@ -212,10 +198,7 @@ export default function CenterProfileSections({ center }: { center: Center }) {
       ) : null}
       {center.sourceNote ? (
         <p className="source-note">
-          <a href={center.sourceNote.url} target="_blank" rel="noopener">
-            {s.source}
-          </a>
-          , {s.updated} {center.sourceNote.updated}
+          {s.source}, {s.updated} {center.sourceNote.updated}
         </p>
       ) : null}
     </>

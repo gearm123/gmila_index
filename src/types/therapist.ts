@@ -19,6 +19,12 @@ export type Therapist = {
   website: string
   /** A portrait published on the therapist's own site. Empty when none was published. */
   image?: string
+  /** Show initials where a portrait would be. */
+  initialsAvatar?: boolean
+  /** A clinic or center rather than one person. */
+  institute?: boolean
+  spokenLanguages?: Localized
+  online?: boolean
   /** A film published on the therapist's own site. Empty when none was published. */
   video?: string
   hours: Localized

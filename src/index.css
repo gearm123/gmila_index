@@ -2086,3 +2086,19 @@ html[dir='ltr'] .card-compact h3 {
     line-height: 1.35;
   }
 }
+
+.initials-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--paper-warm);
+  color: var(--ink);
+  font-size: 1.35rem;
+  white-space: nowrap;
+}

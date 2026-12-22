@@ -588,7 +588,7 @@ export const copy: Record<Lang, Copy> = {
     therapists: {
       kicker: 'טיפול פרטי',
       title: 'מטפלים בהתמכרויות',
-      lede: 'אנשי טיפול שאתר שלהם מפרסם טיפול בהתמכרויות, עם מחיר כשהוא פורסם.',
+      lede: 'אנשי טיפול ומכונים בתחום ההתמכרויות, עם מחיר כשהוא פורסם.',
       search: 'חיפוש לפי שם או עיר',
       focus: 'תחומי טיפול',
       back: 'חזרה למטפלים',
@@ -979,7 +979,7 @@ export const copy: Record<Lang, Copy> = {
     therapists: {
       kicker: 'Private care',
       title: 'Addiction therapists',
-      lede: 'Clinicians whose own site publishes addiction treatment, with a price when one is published.',
+      lede: 'Therapists and institutes in the addiction field, with a price when one is published.',
       search: 'Search by name or city',
       focus: 'What they treat',
       back: 'Back to therapists',

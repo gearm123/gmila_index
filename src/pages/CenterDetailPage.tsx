@@ -93,6 +93,7 @@ function CenterProfile({ center }: { center: Center }) {
   const type = t.program[programGroup(center)].title
   const hasPhoto = !isPlaceholder(center.images[0])
   const alt = lang === 'he' ? `${name} – מרכז גמילה ב${center.city.he}` : `${name} – rehab center in ${center.city.en}`
+  const photoAlt = (index: number) => center.imageAlts?.[index]?.[lang] ?? alt
   const keyFacts = [
     [t.detail.address, center.address[lang]],
     [t.detail.care, center.care.map((item) => t.care[item]).join(', ')],
@@ -133,7 +134,7 @@ function CenterProfile({ center }: { center: Center }) {
       <div className="detail__top">
       <div className="detail__gallery">
         <button type="button" className="frame detail__photo" onClick={() => setLightbox(true)} disabled={!hasPhoto}>
-          <SafeImage src={center.images[photo]} alt={alt} label={type} priority />
+          <SafeImage src={center.images[photo]} alt={photoAlt(photo)} label={type} priority />
         </button>
         {center.images.length > 1 ? (
         <div className="detail__thumbs" aria-label={t.detail.gallery}>
@@ -144,7 +145,7 @@ function CenterProfile({ center }: { center: Center }) {
               className={index === photo ? 'is-selected' : undefined}
               onClick={() => setPhoto(index)}
             >
-              <SafeImage src={image} alt={alt} label={type} />
+              <SafeImage src={image} alt={photoAlt(index)} label={type} />
             </button>
           ))}
           {center.images.length > 12 && !showAll ? (
@@ -157,7 +158,7 @@ function CenterProfile({ center }: { center: Center }) {
       </div>
       <header className="detail__summary">
         <p className="kicker">
-          {center.city[lang]} · {countryName(centerCountryId(center), lang)} · {center.region[lang]}
+          {[center.city[lang], countryName(centerCountryId(center), lang), center.region[lang]].filter(Boolean).join(' · ')}
         </p>
         {isPromoted(center) ? <PromotedLabel /> : null}
         <h1 data-wa-subject>{name}</h1>
@@ -202,7 +203,8 @@ function CenterProfile({ center }: { center: Center }) {
         <div>
           <h2>{t.detail.about}</h2>
           <p className="lede">{center.summary[lang]}</p>
-          {center.description[lang] ? <p>{center.description[lang]}</p> : null}
+          {center.description[lang] && center.description[lang] !== center.summary[lang] ? <p>{center.description[lang]}</p> : null}
+          {center.extraFacts?.length ? factList(center.extraFacts.map((fact) => [fact.label[lang], fact.value[lang]]), 'facts') : null}
           {center.pricing ? (
             <>
               <h2>{t.detail.pricing}</h2>
@@ -225,10 +227,12 @@ function CenterProfile({ center }: { center: Center }) {
           <ReviewList center={center} />
           <ProviderArticleSection kind="center" id={center.id} />
           {factList(facts, 'facts')}
-          <p className="source-note">
-            {t.detail.source}:{' '}
-            {center.source[lang]}
-          </p>
+          {center.source[lang] ? (
+            <p className="source-note">
+              {t.detail.source}:{' '}
+              {center.source[lang]}
+            </p>
+          ) : null}
           <CenterProfileSections center={center} />
           {tagPages.length > 0 ? (
             <nav aria-label={lang === 'he' ? 'עמודים קשורים' : 'Related pages'}>
@@ -296,7 +300,7 @@ function CenterProfile({ center }: { center: Center }) {
           <button type="button" className="lightbox__nav lightbox__nav--prev" onClick={() => step(-1)} aria-label="previous">
             ‹
           </button>
-          <SafeImage src={center.images[photo]} alt={alt} />
+          <SafeImage src={center.images[photo]} alt={photoAlt(photo)} />
           <button type="button" className="lightbox__nav lightbox__nav--next" onClick={() => step(1)} aria-label="next">
             ›
           </button>

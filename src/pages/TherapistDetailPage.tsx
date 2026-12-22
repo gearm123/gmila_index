@@ -8,6 +8,7 @@ import LeadForm from '../components/LeadForm.tsx'
 import ListingActions from '../components/ListingActions.tsx'
 import OfficialVideo from '../components/OfficialVideo.tsx'
 import SafeImage from '../components/SafeImage.tsx'
+import InitialsAvatar from '../components/InitialsAvatar.tsx'
 import Seo from '../components/Seo.tsx'
 import { therapistCompareEntry } from '../lib/compareEntry.ts'
 import { trackConversion } from '../lib/conversions.ts'
@@ -58,11 +59,13 @@ export default function TherapistDetailPage() {
           <p className="therapist-portrait">
             <SafeImage src={person.image} alt={person.name[lang]} priority />
           </p>
+        ) : person.initialsAvatar ? (
+          <InitialsAvatar name={person.name[lang]} />
         ) : null}
         {isPromoted(person) ? <PromotedLabel /> : null}
         <h1 data-wa-subject>{person.name[lang]}</h1>
         <p>{person.credential[lang]}</p>
-        <p className="lede">{person.summary[lang]}</p>
+        {person.summary[lang] ? <p className="lede">{person.summary[lang]}</p> : null}
         {person.description[lang] ? <p>{person.description[lang]}</p> : null}
         {person.video ? <OfficialVideo url={person.video} caption={t.detail.video} /> : null}
         {(
@@ -71,6 +74,8 @@ export default function TherapistDetailPage() {
             [t.detail.pricing, person.pricing?.[lang]],
             [t.detail.hours, person.hours[lang]],
             [t.detail.address, person.address[lang]],
+            [t.detail.languages, person.spokenLanguages?.[lang]],
+            [lang === 'he' ? 'טיפול מקוון' : 'Online sessions', person.online ? (lang === 'he' ? 'כן' : 'Yes') : ''],
           ] as const
         ).map(([heading, value]) =>
           value ? (
@@ -85,7 +90,7 @@ export default function TherapistDetailPage() {
           <ListingActions entry={therapistCompareEntry(person)} contactTo="#inquiry" />
         </div>
         <section className="inquiry" id="inquiry">
-          <h2>{t.form.centerTitle}</h2>
+          <h2>{person.initialsAvatar && lang === 'en' ? 'Request a call back' : t.form.centerTitle}</h2>
           <LeadForm
             key={person.id}
             subject={{ id: person.id, name: person.name[lang] }}
@@ -93,10 +98,12 @@ export default function TherapistDetailPage() {
             onSent={() => trackConversion('contact', { id: person.id, type: 'therapist', name: person.name[lang] }, 'submit')}
           />
         </section>
-        <p>
-          <span>{t.detail.source}: </span>
-          {person.source[lang]}
-        </p>
+        {person.source[lang] ? (
+          <p>
+            <span>{t.detail.source}: </span>
+            {person.source[lang]}
+          </p>
+        ) : null}
       </article>
     </>
   )

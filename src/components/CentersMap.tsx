@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { CentersMapProps } from './CentersMapCanvas.tsx'
 
 const CentersMapCanvas = lazy(() => import('./CentersMapCanvas.tsx'))
@@ -17,6 +17,8 @@ function MapFrame() {
 export default function CentersMap(props: CentersMapProps) {
   const [ready, setReady] = useState(false)
   const holder = useRef<HTMLDivElement>(null)
+  // A card with no coordinates has no pin.
+  const located = useMemo(() => props.centers.filter((center) => Number.isFinite(center.lat)), [props.centers])
 
   useEffect(() => {
     const node = holder.current
@@ -47,7 +49,7 @@ export default function CentersMap(props: CentersMapProps) {
 
   return (
     <Suspense fallback={<MapFrame />}>
-      <CentersMapCanvas {...props} />
+      <CentersMapCanvas {...props} centers={located} />
     </Suspense>
   )
 }

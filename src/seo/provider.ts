@@ -23,7 +23,7 @@ export function centerSchemaType(center: Center): 'MedicalClinic' | 'MedicalBusi
 }
 
 export function therapistSchemaType(person: Therapist): 'Person' | 'MedicalClinic' {
-  return person.id === 'tamir-institute' ? 'MedicalClinic' : 'Person'
+  return person.id === 'tamir-institute' || person.institute ? 'MedicalClinic' : 'Person'
 }
 
 export function providerPageUrl(path: string, lang: Lang): string {
@@ -78,6 +78,7 @@ export function centerProviderJsonLd(center: Center, lang: Lang, path: string): 
   const hours = publishedHours(center.hours[lang])
   const sameAs = links(center.social.map((link) => link.url))
   const url = providerPageUrl(path, lang)
+  const photo = center.images.find((src) => src.startsWith('https://') || src.startsWith('/images/opt/'))
   return {
     '@type': ['LocalBusiness', centerSchemaType(center)],
     '@id': providerId(url),
@@ -86,16 +87,12 @@ export function centerProviderJsonLd(center: Center, lang: Lang, path: string): 
     description: center.summary[lang],
     url: center.website.trim() || url,
     mainEntityOfPage: url,
-    ...(center.images.find((src) => src.startsWith('https://'))
-      ? { image: center.images.find((src) => src.startsWith('https://')) }
-      : {}),
+    ...(photo ? { image: photo.startsWith('/') ? absoluteUrl(photo) : photo } : {}),
     ...(sameAs ? { sameAs } : {}),
     address: postalAddress(center.address[lang], center.city[lang]),
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: center.lat,
-      longitude: center.lng,
-    },
+    ...(Number.isFinite(center.lat)
+      ? { geo: { '@type': 'GeoCoordinates', latitude: center.lat, longitude: center.lng } }
+      : {}),
     ...(hours ? { openingHours: hours } : {}),
   }
 }
@@ -116,7 +113,7 @@ export function therapistProviderJsonLd(person: Therapist, lang: Lang, path: str
     ...(sameAs ? { sameAs } : {}),
     address: postalAddress(person.address[lang], person.city[lang]),
   }
-  if (person.id === 'tamir-institute') {
+  if (therapistSchemaType(person) === 'MedicalClinic') {
     return {
       '@type': 'MedicalClinic',
       ...shared,

@@ -218,7 +218,10 @@ export function googlePlaceUrl(center: Center): string {
 }
 
 export function googleDirectionsUrl(center: Center): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${center.lat},${center.lng}`
+  const destination = Number.isFinite(center.lat)
+    ? `${center.lat},${center.lng}`
+    : encodeURIComponent(`${center.address.he}, ${center.city.he}`)
+  return `https://www.google.com/maps/dir/?api=1&destination=${destination}`
 }
 
 export function googleAreaUrl(list: Center[]): string {

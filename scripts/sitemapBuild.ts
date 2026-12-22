@@ -4,8 +4,8 @@ import { resolve } from 'node:path'
 import { LANGS, localePath } from '../src/lib/locale.ts'
 import { sitemapPaths, type SitemapKind } from '../src/seo/topics.ts'
 
-const CATALOG = ['src/data/centers.ts', 'src/data/ministryCenters.ts']
-const THERAPISTS = ['src/data/therapists.ts']
+const CATALOG = ['src/data/centers.ts', 'src/data/ministryCenters.ts', 'src/data/research.ts']
+const THERAPISTS = ['src/data/therapists.ts', 'src/data/research.ts']
 const TOPIC_COPY = ['src/seo/topics.ts', 'src/seo/guideCopy.ts']
 const SITE_COPY = ['src/i18n/copy.ts']
 

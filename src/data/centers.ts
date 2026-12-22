@@ -1,5 +1,6 @@
 import type { Center } from '../types/center.ts'
 import { ministryCenters } from './ministryCenters.ts'
+import { addedCenters, centerUpdates } from './research.ts'
 import { allSample, anySample } from './sampleState.ts'
 
 const none = { quotes: [], branches: [], pricing: null as Center['pricing'] }
@@ -8,7 +9,7 @@ const none = { quotes: [], branches: [], pricing: null as Center['pricing'] }
  * Public facts taken from each center's site or from a government directory.
  * Fields the source did not publish are left empty. Google scores are not invented.
  */
-export const centers: Center[] = [
+const listed: Center[] = [
   {
     id: 'retorno',
     featured: true,
@@ -2067,6 +2068,8 @@ export const centers: Center[] = [
   },
   ...ministryCenters,
 ]
+
+export const centers: Center[] = [...listed.map((center) => ({ ...center, ...centerUpdates[center.id] })), ...addedCenters]
 
 if (centers.some((center) => center.sample) !== anySample || centers.every((center) => center.sample) !== allSample) {
   throw new Error('src/data/sampleState.ts does not match the catalog')

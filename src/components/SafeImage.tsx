@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { optimizedImages } from '../lib/optimizedImages.ts'
+import { researchImages } from '../lib/researchImages.ts'
 
 import { isPlaceholder } from '../lib/media.ts'
 
@@ -29,7 +30,7 @@ export default function SafeImage({ src, alt, priority = false, label }: SafeIma
     )
   }
 
-  const optimized = optimizedImages[src]
+  const optimized = optimizedImages[src] ?? researchImages[src]
   const loading = priority ? 'eager' : 'lazy'
   const fetchPriority = priority ? 'high' : 'low'
 

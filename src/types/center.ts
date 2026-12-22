@@ -49,7 +49,7 @@ export type CenterBranch = {
 }
 
 export type CenterProgram = { name: Localized; description: Localized; duration?: Localized }
-export type CenterStaff = { name: string; role: Localized }
+export type CenterStaff = { name: string; nameEn?: string; role: Localized }
 export type CenterVideo = { provider: 'youtube' | 'vimeo'; id: string; title: Localized }
 export type CenterPress = { title: string; url: string; outlet: string; date?: string; summary: Localized }
 export type CenterFaq = { q: Localized; a: Localized }
@@ -77,6 +77,10 @@ export type Center = {
   treats?: FocusArea[]
   funding?: Localized
   staff?: CenterStaff[]
+  /** Published facts with no field of their own. */
+  extraFacts?: { label: Localized; value: Localized }[]
+  /** One description per photo, in the order of images. */
+  imageAlts?: Localized[]
   spokenLanguages?: Localized[]
   videos?: CenterVideo[]
   press?: CenterPress[]

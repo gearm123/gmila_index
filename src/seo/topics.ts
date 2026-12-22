@@ -643,8 +643,8 @@ const questions: Topic[] = [
         en: 'A city page opens only when at least three programs were published in that city. A city with fewer stays on the cards, without a page of its own.',
       },
       {
-        he: 'לשונית המטפלים כוללת רק מי שאתר שלו מפרסם טיפול בהתמכרויות וטלפון. דומיין ציבורי מתאים לסיומת co.il, כי הקהל והמקורות הם בישראל. כתובת ההשקה היא הכתובת הקנונית של העמודים.',
-        en: 'The therapists tab includes only people whose own site publishes addiction treatment and a phone. A public domain fits a .co.il ending, because the audience and the sources are in Israel. The launch address is the canonical address of these pages.',
+        he: 'לשונית המטפלים כוללת אנשי טיפול ומכונים שפרסמו טיפול בהתמכרויות או רשומים במדריכי מטפלים. דומיין ציבורי מתאים לסיומת co.il, כי הקהל והמקורות הם בישראל. כתובת ההשקה היא הכתובת הקנונית של העמודים.',
+        en: 'The therapists tab includes therapists and institutes that published addiction treatment or are listed in therapist directories. A public domain fits a .co.il ending, because the audience and the sources are in Israel. The launch address is the canonical address of these pages.',
       },
       {
         he: 'לשאלות יש עמודים נפרדים: איך לבחור מסגרת, אשפוזית או קהילה, מה כוללת גמילה גופנית, כמה עולה גמילה, איך לעזור לבן משפחה, ואילו שיטות טיפול פורסמו.',

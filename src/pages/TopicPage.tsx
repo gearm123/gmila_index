@@ -307,7 +307,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
                       <Link to={therapistPath(person.slug)}>{person.name[lang]}</Link>
                     </h3>
                   )}
-                  <p>{person.summary[lang]}</p>
+                  <p>{person.summary[lang] || person.credential[lang]}</p>
                   <div className="center-card__actions">
                     <ListingActions
                       entry={therapistCompareEntry(person)}

@@ -1,10 +1,11 @@
 import type { Therapist } from '../types/therapist.ts'
+import { addedTherapists } from './research.ts'
 
 /**
  * Practitioners whose own sites publish addiction treatment plus a way to contact them.
  * This is not a register of every clinician in Israel.
  */
-export const therapists: Therapist[] = [
+const listed: Therapist[] = [
   {
     id: 'tamir-institute',
     slug: 'tamir-institute',
@@ -345,3 +346,5 @@ export const therapists: Therapist[] = [
     sourceUrl: 'https://www.ransapir.com',
   },
 ]
+
+export const therapists: Therapist[] = [...listed, ...addedTherapists]

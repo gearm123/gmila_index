@@ -10,6 +10,7 @@ import { metaDescription, metaTitle } from '../seo/meta.ts'
 import { localePath } from '../lib/locale.ts'
 import ListingActions from '../components/ListingActions.tsx'
 import SafeImage from '../components/SafeImage.tsx'
+import InitialsAvatar from '../components/InitialsAvatar.tsx'
 import ListingPages from '../components/ListingPages.tsx'
 import Seo from '../components/Seo.tsx'
 import { useLanguage } from '../context/LanguageContext.tsx'
@@ -61,7 +62,7 @@ export default function TherapistsPage() {
     <>
       <Seo
         title={pagedTitle(
-          metaTitle(t.therapists.title, lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'לפי האתר של המטפל עצמו' : 'from their own site'),
+          metaTitle(t.therapists.title, lang === 'he' ? 'בישראל' : 'in Israel', lang === 'he' ? 'לפי עיר ותחום' : 'by city and area'),
           narrowed ? 1 : page,
           t.pager.page,
         )}
@@ -117,13 +118,14 @@ export default function TherapistsPage() {
               </Link>
             ) : null}
             <div className="center-card__body">
+              {!person.image && person.initialsAvatar ? <InitialsAvatar name={person.name[lang]} /> : null}
               {isPromoted(person) ? <PromotedLabel /> : null}
               <p className="kicker">{person.city[lang]}</p>
               <h2>
                 <Link to={therapistPath(person.slug)}>{person.name[lang]}</Link>
               </h2>
               <p className="center-card__summary">{person.credential[lang]}</p>
-              <p>{person.summary[lang]}</p>
+              {person.summary[lang] ? <p>{person.summary[lang]}</p> : null}
               {person.pricing?.[lang] ? <p className="center-card__quote">{person.pricing[lang]}</p> : null}
               {person.focus[lang] ? <p className="center-card__rating-note">{person.focus[lang]}</p> : null}
               <div className="center-card__actions">

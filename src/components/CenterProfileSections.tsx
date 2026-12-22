@@ -131,7 +131,7 @@ export default function CenterProfileSections({ center }: { center: Center }) {
           <ul className="branch-list">
             {center.staff.map((person) => (
               <li key={person.name}>
-                <h3>{person.name}</h3>
+                <h3>{lang === 'en' && person.nameEn ? person.nameEn : person.name}</h3>
                 <p>{person.role[lang]}</p>
               </li>
             ))}

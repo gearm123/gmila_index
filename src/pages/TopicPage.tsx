@@ -183,6 +183,17 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
           </p>
         ) : null}
         {page === 1 ? topic.intro.map((paragraph) => <p key={paragraph[lang]}>{paragraph[lang]}</p>) : null}
+        {lang === 'he' && topic.slug === 'support-groups' ? (
+          <aside className="research-cards">
+            <div className="home-card">
+              <h2>רוצים לעזור למחקר של אוניברסיטת אריאל?</h2>
+              <p>אם החלמתם מהתמכרות לסמים או לאלכוהול ואתם בני 21 ומעלה, הניסיון שלכם יכול לעזור לאחרים. השאלון אנונימי.</p>
+              <Link className="site-cta" to="/research/">
+                לפרטים ולשאלון
+              </Link>
+            </div>
+          </aside>
+        ) : null}
         {page === 1 && topic.links ? (
           <ul>
             {topic.links.map((link) => (
@@ -352,6 +363,13 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
             ))}
           </div>
         </section>
+      ) : null}
+      {lang === 'he' && topic.slug === 'therapy-types' && page === 1 ? (
+        <article className="prose">
+          <p>
+            החלמתם מהתמכרות? <Link to="/research/">רוצים לעזור למחקר של אוניברסיטת אריאל?</Link>
+          </p>
+        </article>
       ) : null}
     </>
   )

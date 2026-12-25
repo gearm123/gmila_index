@@ -52,7 +52,7 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
           <Link to="/about/">{t.nav.about}</Link>
           <Link to="/data/">{lang === 'he' ? 'נתונים' : 'Data'}</Link>
           <Link to="/contact/">{t.nav.contact}</Link>
-          {lang === 'he' ? <Link to="/research/">מחקר</Link> : null}
+          {lang === 'he' ? <Link to="/research/">מחקר אוניברסיטת אריאל</Link> : null}
         </nav>
         <p className="site-footer__emergency">{t.footer.emergency}</p>
         <nav className="site-footer__legal" aria-label={t.footer.legalLabel}>

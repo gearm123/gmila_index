@@ -36,6 +36,15 @@ export default function AboutPage() {
             ))}
           </section>
         ))}
+        {lang === 'he' ? (
+          <section>
+            <h2>עוזרים למחקר של אוניברסיטת אריאל</h2>
+            <p>GMILA מסייעת לחוקרים מאוניברסיטת אריאל להגיע למחלימים מהתמכרות.</p>
+            <p>
+              <Link to="/research/">לעמוד המחקר</Link>
+            </p>
+          </section>
+        ) : null}
         <p>
           <Link to="/data/">{lang === 'he' ? 'מרכזי הגמילה בישראל במספרים' : 'Rehab centers in Israel in numbers'}</Link>
         </p>

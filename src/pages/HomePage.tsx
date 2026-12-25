@@ -167,6 +167,17 @@ export default function HomePage() {
         </div>
       </section>
 
+      {lang === 'he' ? (
+        <aside className="band">
+          <p>
+            <strong>רוצים לעזור למחקר של אוניברסיטת אריאל?</strong> מחפשים מחלימים מהתמכרות לשאלון אנונימי.{' '}
+            <Link className="text-button" to="/research/">
+              לפרטים ולשאלון
+            </Link>
+          </p>
+        </aside>
+      ) : null}
+
       <section className="band home-callback" id="callback" aria-labelledby="home-callback-title">
         <h2 id="home-callback-title">{s.callbackTitle}</h2>
         <LeadForm />

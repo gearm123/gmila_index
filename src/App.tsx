@@ -18,6 +18,7 @@ const GonePage = lazy(() => import('./pages/GonePage.tsx'))
 const MissingPage = lazy(() => import('./pages/MissingPage.tsx'))
 const MatchPage = lazy(() => import('./pages/MatchPage.tsx'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.tsx'))
+const ResearchPage = lazy(() => import('./pages/ResearchPage.tsx'))
 const StatementPage = lazy(() => import('./pages/StatementPage.tsx'))
 const TherapistSlugPage = lazy(() => import('./pages/TherapistSlugPage.tsx'))
 const TherapistsPage = lazy(() => import('./pages/TherapistsPage.tsx'))
@@ -63,6 +64,7 @@ export function AppRoutes() {
         <Route path="rehab/:slug" element={<TopicPage group="rehab" />} />
         <Route path="topics" element={<TopicsIndexPage />} />
         <Route path="match" element={<MatchPage />} />
+        <Route path="research" element={<ResearchPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="privacy" element={<StatementPage kind="privacy" />} />
         <Route path="accessibility" element={<StatementPage kind="accessibility" />} />

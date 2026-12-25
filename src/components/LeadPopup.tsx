@@ -29,7 +29,7 @@ function markSent() {
 export default function LeadPopup() {
   const { lang } = useLanguage()
   const { pathname } = useLocation()
-  const blocked = /^\/(contact|privacy)(\/|$)/.test(contentPath(pathname))
+  const blocked = /^\/(contact|privacy|research)(\/|$)/.test(contentPath(pathname))
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState<'form' | 'quiz'>('form')
   const [quiz, setQuiz] = useState<StoredQuiz | null>(() => readQuiz())

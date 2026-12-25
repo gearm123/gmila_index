@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext.tsx'
-import { LANGS, contentPath, localePath } from '../lib/locale.ts'
+import { HEBREW_ONLY_PATHS, LANGS, contentPath, localePath } from '../lib/locale.ts'
 import { isPrivateFacetSearch } from '../seo/facets.ts'
 import { siteGraph } from '../seo/organization.ts'
 import { absoluteUrl, assetUrl, clipText } from '../seo/site.ts'
@@ -25,6 +25,7 @@ export default function Seo({ title, description, path, index = true, jsonLd, im
   useEffect(() => {
     setMounted(true)
   }, [])
+  const hebrewOnly = HEBREW_ONLY_PATHS.includes(contentPath(path))
   const summary = description ? clipText(description) : ''
   const localized = localePath(contentPath(path), lang)
   const url = absoluteUrl(localized)
@@ -53,10 +54,10 @@ export default function Seo({ title, description, path, index = true, jsonLd, im
       {summary ? <meta name="description" content={summary} /> : null}
       <meta name="robots" content={allowIndex ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
       <link rel="canonical" href={url} />
-      {LANGS.map((code) => (
+      {hebrewOnly ? null : LANGS.map((code) => (
         <link key={code} rel="alternate" href={absoluteUrl(localePath(contentPath(path), code))} {...{ hreflang: code }} />
       ))}
-      <link rel="alternate" href={absoluteUrl(localePath(contentPath(path), 'he'))} {...{ hreflang: 'x-default' }} />
+      {hebrewOnly ? null : <link rel="alternate" href={absoluteUrl(localePath(contentPath(path), 'he'))} {...{ hreflang: 'x-default' }} />}
       <meta property="og:site_name" content="GMILA" />
       <meta property="og:type" content="website" />
       <meta property="og:title" content={title} />
@@ -64,7 +65,7 @@ export default function Seo({ title, description, path, index = true, jsonLd, im
       <meta name="twitter:card" content="summary_large_image" />
       <meta property="og:url" content={url} />
       <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_US'} />
-      <meta property="og:locale:alternate" content={lang === 'he' ? 'en_US' : 'he_IL'} />
+      {hebrewOnly ? null : <meta property="og:locale:alternate" content={lang === 'he' ? 'en_US' : 'he_IL'} />}
       {summary ? <meta property="og:description" content={summary} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structured }} />
     </>

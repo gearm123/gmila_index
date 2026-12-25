@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { statSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { LANGS, localePath } from '../src/lib/locale.ts'
+import { HEBREW_ONLY_PATHS, LANGS, localePath } from '../src/lib/locale.ts'
 import { sitemapPaths, type SitemapKind } from '../src/seo/topics.ts'
 
 const CATALOG = ['src/data/centers.ts', 'src/data/ministryCenters.ts', 'src/data/research.ts']
@@ -56,6 +56,7 @@ function sourcesFor(path: string): string[] {
   if (path === '/about/') return [...SITE_COPY, 'src/pages/AboutPage.tsx']
   if (path === '/data/') return [...CATALOG, 'src/lib/stats.ts', 'src/pages/DataPage.tsx']
   if (path === '/contact/') return [...SITE_COPY, 'src/pages/ContactPage.tsx']
+  if (path === '/research/') return ['src/pages/ResearchPage.tsx']
   if (path === '/match/') return [...CATALOG, 'src/pages/MatchPage.tsx']
   if (path === '/topics/') return [...TOPIC_COPY, ...CATALOG, 'src/pages/TopicsIndexPage.tsx']
   if (path === '/guides/') return [...TOPIC_COPY, ...CATALOG]
@@ -77,11 +78,12 @@ export function sitemapUrls(root: string): SitemapUrl[] {
       lastmod = contentLastmod(root, files)
       cache.set(key, lastmod)
     }
-    const alternates = [
+    const hebrewOnly = HEBREW_ONLY_PATHS.includes(row.path)
+    const alternates = hebrewOnly ? [] : [
       ...LANGS.map((code) => ({ hreflang: code, path: localePath(row.path, code) })),
       { hreflang: 'x-default', path: localePath(row.path, 'he') },
     ]
-    return LANGS.map((code) => ({
+    return (hebrewOnly ? (['he'] as const) : LANGS).map((code) => ({
       path: localePath(row.path, code),
       kind: row.kind,
       lastmod,

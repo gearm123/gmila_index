@@ -3,6 +3,9 @@ import { canonicalPath } from '../seo/facets.ts'
 
 export const LANGS = ['he', 'en'] as const
 
+/** Pages with no English version: no /en/ file, hreflang or language switch target. */
+export const HEBREW_ONLY_PATHS: readonly string[] = ['/research/']
+
 export function isLang(value: string | undefined): value is Lang {
   return value === 'he' || value === 'en'
 }

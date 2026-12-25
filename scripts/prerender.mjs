@@ -45,7 +45,9 @@ function writePage(path, html) {
   if (stray.length > 0) {
     throw new Error(`${path} has an unprefixed link: ${stray.slice(0, 5).join(', ')}`)
   }
-  for (const code of ['he', 'en', 'x-default']) {
+  const hebrewOnly = server.HEBREW_ONLY_PATHS.includes(server.contentPath(path))
+  if (hebrewOnly && html.includes('hreflang="x-default"')) throw new Error(`${path} must not declare alternates`)
+  for (const code of hebrewOnly ? [] : ['he', 'en', 'x-default']) {
     const href = code === 'x-default' ? sibling(path, 'he') : sibling(path, code)
     if (!html.includes(`hreflang="${code}"`) || !html.includes(`href="${href}"`)) {
       throw new Error(`${path} is missing hreflang ${code} -> ${href}`)

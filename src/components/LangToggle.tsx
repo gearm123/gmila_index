@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext.tsx'
-import { contentPath, localePath } from '../lib/locale.ts'
+import { HEBREW_ONLY_PATHS, contentPath, localePath } from '../lib/locale.ts'
 
 export default function LangToggle() {
   const { lang, t } = useLanguage()
@@ -12,7 +12,8 @@ export default function LangToggle() {
       {(['he', 'en'] as const).map((option) => (
         <Link
           key={option}
-          to={`${localePath(content, option)}${search}${hash}`}
+          // A Hebrew-only page switches to the English home page.
+          to={option === 'en' && HEBREW_ONLY_PATHS.includes(content) ? '/en/' : `${localePath(content, option)}${search}${hash}`}
           aria-current={lang === option ? 'page' : undefined}
           {...{ hreflang: option }}
         >

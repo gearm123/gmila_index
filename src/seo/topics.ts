@@ -12,7 +12,7 @@ import { newGuides } from './newGuides.ts'
 import { afterListBySlug, audienceTopics, type AfterList } from './audienceGuides.ts'
 import { TOPIC_FIRST_PAGE_SIZE, pagedPaths } from '../lib/pagination.ts'
 import { regionSubstanceTopics } from './regionSubstance.ts'
-import { localePath } from '../lib/locale.ts'
+import { HEBREW_ONLY_PATHS, localePath } from '../lib/locale.ts'
 import { centerCountryId } from '../lib/places.ts'
 import { centerPath, therapistPath } from '../lib/paths.ts'
 import type { Center, FocusArea, Localized, ProgramGroup } from '../types/center.ts'
@@ -1002,6 +1002,7 @@ export function sitemapPaths(): { path: string; kind: SitemapKind }[] {
     { path: '/about/', kind: 'articles' },
     { path: '/data/', kind: 'articles' },
     { path: '/contact/', kind: 'articles' },
+    { path: '/research/', kind: 'articles' },
   ]
   for (const topic of allTopics()) rows.push({ path: topicPath(topic), kind: sitemapKind(topic) })
   for (const center of centers) {
@@ -1052,5 +1053,7 @@ export function aliasPaths(): string[] {
 /** The map is a view of the catalog, so it is prerendered and kept out of the sitemap. */
 export function prerenderPaths(): string[] {
   const content = [...indexablePaths(), ...pagedListingPaths(), ...unfilledPaths(), '/map/', '/404/', '/410/']
-  return content.flatMap((path) => [localePath(path, 'he'), localePath(path, 'en')])
+  return content.flatMap((path) =>
+    HEBREW_ONLY_PATHS.includes(path) ? [localePath(path, 'he')] : [localePath(path, 'he'), localePath(path, 'en')],
+  )
 }

@@ -28,12 +28,12 @@ export async function sendLead(lead: Lead, botField: string): Promise<boolean> {
     'bot-field': botField,
   })
   try {
-    const response = await fetch('/', {
+    const response = await fetch('/he/contact/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: params.toString(),
     })
-    return response.ok
+    return response.ok && !response.redirected
   } catch {
     return false
   }

@@ -5,6 +5,7 @@ import { sendLead } from '../lib/leads.ts'
 import { pushLeadEvent } from '../lib/leadEvents.ts'
 import { usePageSubject } from '../lib/pageSubject.ts'
 import { localePath } from '../lib/locale.ts'
+import { WHATSAPP_DISPLAY } from '../config/whatsapp.ts'
 
 export type LeadService = 'phone' | 'meeting' | 'tour' | 'other'
 
@@ -47,7 +48,7 @@ const text = {
     phoneError: 'נא למלא מספר טלפון תקין.',
     emailError: 'כתובת האימייל אינה תקינה.',
     consentError: 'נא לאשר שניתן ליצור איתך קשר.',
-    sendError: 'השליחה נכשלה. נסו שוב.',
+    sendError: `השליחה נכשלה. התקשרו או שלחו וואטסאפ: \u2066${WHATSAPP_DISPLAY.he}\u2069`,
     thanks: 'תודה, הפנייה נשלחה. ניצור איתך קשר.',
     quizNote: 'התשובות נשלחות אלינו רק יחד עם הפנייה ומשמשות להתאמת ההמלצה.',
   },
@@ -76,7 +77,7 @@ const text = {
     phoneError: 'Please enter a valid phone number.',
     emailError: 'The email address is not valid.',
     consentError: 'Please agree to be contacted.',
-    sendError: 'Sending failed. Please try again.',
+    sendError: `Sending failed. Call or WhatsApp us: ${WHATSAPP_DISPLAY.en}`,
     thanks: 'Thank you, your request was sent. We will contact you.',
     quizNote: 'Your answers are sent to us only together with your inquiry and are used to tailor the recommendation.',
   },

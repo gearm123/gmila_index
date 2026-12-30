@@ -268,8 +268,8 @@ export const copy: Record<Lang, Copy> = {
       privacy: {
         kicker: 'מידע אישי',
         title: 'מדיניות פרטיות',
-        script: 'עודכן ב־23 בנובמבר 2026. הפנייה נשמרת בדפדפן, ואינה נשלחת אל GMILA.',
-        summary: 'פנייה בטופס נשמרת בדפדפן הזה בלבד. היא אינה נשלחת אל GMILA או אל המסגרת.',
+        script: 'עודכן ב־30 בדצמבר 2026. פרטי הפנייה נשלחים אל GMILA דרך Netlify Forms, כדי שנוכל לחזור אליכם.',
+        summary: 'פרטי הפנייה בטופס נשלחים אל GMILA דרך Netlify Forms, כדי שנוכל לחזור אליכם.',
         sections: [
           {
             heading: 'מי מבקש את הפרטים',
@@ -279,29 +279,29 @@ export const copy: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: 'מה הטופס שומר',
+            heading: 'מה הטופס שולח',
             paragraphs: [
-              'טופס פנייה שומר שם, טלפון, דוא״ל, דרך מועדפת לחזרה, והודעה חופשית. אם הטופס יושב על כרטיס של מסגרת, שם המסגרת נשמר איתו. טופס סיור שומר גם תאריך וחלק של היום.',
+              'טופס פנייה שולח שם, טלפון, דוא״ל, סוג הפנייה, עבור מי היא, והודעה חופשית, יחד עם כתובת העמוד ומועד השליחה. אם הטופס נוגע למסגרת או למטפל, גם שמם נשלח. אם עניתם על שאלון ההתאמה, התשובות עשויות להישלח עם הפנייה.',
               'ההשוואה שומרת עד שלוש רשומות שכבר פורסמו, עד סגירת הלשונית. החיפוש נשאר בעמוד ואינו נשלח.',
             ],
           },
           {
             heading: 'מידע על בריאות',
             paragraphs: [
-              'הודעה על מסגרת גמילה יכולה לתאר מצב בריאות, ובכלל זה התמכרות. לפי חוק הגנת הפרטיות, התשמ״א-1981, מידע על בריאותו של אדם הוא מידע בעל רגישות מיוחדת. הטופס אינו מבקש אבחנה, מספר זהות או תיק רפואי. כותבים רק מה שרוצים שיישמר במכשיר הזה.',
+              'הודעה על מסגרת גמילה יכולה לתאר מצב בריאות, ובכלל זה התמכרות. לפי חוק הגנת הפרטיות, התשמ״א-1981, מידע על בריאותו של אדם הוא מידע בעל רגישות מיוחדת. הטופס אינו מבקש אבחנה, מספר זהות או תיק רפואי. כתבו רק מה שאתם רוצים שיגיע אל GMILA.',
             ],
           },
           {
-            heading: 'איפה זה נשמר, ולמי זה לא נמסר',
+            heading: 'לאן הפרטים נשלחים',
             paragraphs: [
-              'השליחה שומרת את הרשומה באחסון של הדפדפן הזה. היא אינה נשלחת אל GMILA, אינה נשלחת אל המסגרת, ואינה נשלחת אל גוגל. חיבור של משלוח אל המסגרת אינו פעיל. כל עוד העמוד הזה אינו אומר אחרת, שליחת הטופס אינה יוצאת מהמכשיר.',
-              'אין חובה למלא את הטופס. אם לא ממלאים, לא נשמרת פנייה.',
+              'פרטי הפנייה נשלחים אל GMILA דרך Netlify Forms, שירות הטפסים של Netlify, כדי שנוכל לחזור אליכם.',
+              'אין חובה למלא את הטופס. אם לא ממלאים, לא נשלחת פנייה.',
             ],
           },
           {
             heading: 'עיון ומחיקה',
             paragraphs: [
-              'GMILA אינה יכולה להציג את ההודעה או למחוק אותה, כי ההודעה אינה מגיעה אליה. מחיקת נתוני האתר בדפדפן מוחקת את הפניות שנשמרו ואת ההשוואה.',
+              'כדי לעיין בפרטים ששלחתם או לבקש את מחיקתם, פנו אל GMILA בטלפון או בוואטסאפ. מחיקת נתוני האתר בדפדפן אינה מוחקת פנייה שכבר נשלחה.',
             ],
           },
           {
@@ -658,8 +658,8 @@ export const copy: Record<Lang, Copy> = {
       privacy: {
         kicker: 'Personal information',
         title: 'Privacy policy',
-        script: 'Updated 23 November 2026. A form stays in the browser and is not sent to GMILA.',
-        summary: 'A form is saved in this browser only. It is not sent to GMILA or to the program.',
+        script: 'Updated 30 December 2026. Form details are sent to GMILA through Netlify Forms so we can call you back.',
+        summary: 'Form details are sent to GMILA through Netlify Forms so we can call you back.',
         sections: [
           {
             heading: 'Who asks for the details',
@@ -669,29 +669,29 @@ export const copy: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: 'What a form keeps',
+            heading: 'What a form sends',
             paragraphs: [
-              'An inquiry form keeps a name, a phone number, an email, a preferred way to reply, and a free message. On a center card, the center name is kept with it. A tour form also keeps a date and a part of the day.',
+              'An inquiry form sends a name, a phone number, an email, the type of request, who it is for, and a free message, with the page address and the time of sending. If the form is about a center or a therapist, their name is sent too. If you answered the matching quiz, the answers may be sent with the inquiry.',
               'Compare keeps up to three listings that were already published, until the tab is closed. Search stays on the page and is not sent.',
             ],
           },
           {
             heading: 'Health information',
             paragraphs: [
-              'A message about a rehab program can describe health, including addiction. Under the Privacy Protection Law, 1981, information about a person’s health is information of special sensitivity. The form does not ask for a diagnosis, an identity number, or a medical file. Write only what you want stored on this device.',
+              'A message about a rehab program can describe health, including addiction. Under the Privacy Protection Law, 1981, information about a person’s health is information of special sensitivity. The form does not ask for a diagnosis, an identity number, or a medical file. Write only what you want GMILA to receive.',
             ],
           },
           {
-            heading: 'Where it is kept, and who does not receive it',
+            heading: 'Where the details are sent',
             paragraphs: [
-              'Sending the form stores the record in this browser. It is not sent to GMILA, not sent to the program, and not sent to Google. Delivery to a program is not connected. Until this page says otherwise, submitting the form does not leave the device.',
-              'You do not have to fill in the form. If you leave the form empty, no inquiry is stored.',
+              'Form details are sent to GMILA through Netlify Forms, the form service of Netlify, so we can call you back.',
+              'You do not have to fill in the form. If you leave the form empty, no inquiry is sent.',
             ],
           },
           {
             heading: 'Access and deletion',
             paragraphs: [
-              'GMILA cannot show the message or delete it, because the message never arrives. Clearing this site’s data in the browser deletes the saved forms and the comparison.',
+              'To see the details you sent or to ask for their deletion, contact GMILA by phone or WhatsApp. Clearing this site’s data in the browser does not delete an inquiry that was already sent.',
             ],
           },
           {

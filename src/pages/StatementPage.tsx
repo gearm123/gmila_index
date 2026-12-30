@@ -17,7 +17,7 @@ export default function StatementPage({ kind }: StatementPageProps) {
     { name: kind === 'privacy' ? t.footer.privacy : t.footer.accessibility, path },
   ]
   const titleDetail = kind === 'privacy'
-    ? lang === 'he' ? 'פנייה נשמרת בדפדפן' : 'stored on this device'
+    ? lang === 'he' ? 'פנייה נשלחת אל GMILA' : 'forms are sent to GMILA'
     : lang === 'he' ? 'לפי ת״י 5568 ברמה AA' : 'Standard 5568'
   const support = kind === 'privacy'
     ? lang === 'he' ? 'מילוי הטופס רצוני. ההודעה יכולה לכלול מידע על בריאות.' : 'Filling it in is voluntary. A message can include health details.'

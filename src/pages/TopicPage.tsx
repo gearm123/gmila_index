@@ -6,7 +6,10 @@ import { breadcrumbJsonLd, pagedCrumbs, type Crumb } from '../seo/breadcrumbs.ts
 import { localePath } from '../lib/locale.ts'
 import CenterCard from '../components/CenterCard.tsx'
 import CityBrief from '../components/CityBrief.tsx'
+import CitySection from '../components/CitySection.tsx'
+import { citySections } from '../seo/citySections.ts'
 import FaqList from '../components/FaqList.tsx'
+import FreeAlcoholInfo from '../components/FreeAlcoholInfo.tsx'
 import PublishedPrices from '../components/PublishedPrices.tsx'
 import CentersMap from '../components/CentersMap.tsx'
 import ListingActions from '../components/ListingActions.tsx'
@@ -183,6 +186,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
           </p>
         ) : null}
         {page === 1 ? topic.intro.map((paragraph) => <p key={paragraph[lang]}>{paragraph[lang]}</p>) : null}
+        {lang === 'he' && page === 1 && topic.group === 'city' && citySections[topic.slug] ? <CitySection {...citySections[topic.slug]} /> : null}
         {lang === 'he' && topic.slug === 'support-groups' ? (
           <aside className="research-cards">
             <div className="home-card">
@@ -269,6 +273,7 @@ function TopicProfile({ topic }: { topic: NonNullable<ReturnType<typeof topicByS
           </div>
         </section>
       ) : null}
+      {lang === 'he' && topic.slug === 'free-alcohol' && page === 1 ? <FreeAlcoholInfo /> : null}
       {list}
       {page === 1 && topic.afterList ? (
         <article className="prose">

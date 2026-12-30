@@ -93,6 +93,16 @@ export const landingSeeds: (LandingSeed & { match: (center: Center) => boolean }
 
 const freeAlcohol = landingSeeds.find((seed) => seed.slug === 'free-alcohol')!
 
+/** Hebrew FAQ of /rehab/free-alcohol/ only. free-drugs keeps the shared answers. */
+export const freeAlcoholFaqsHe: LandingSeed['faqs'] = freeAlcohol.faqs.map((faq, index) => {
+  const he = [
+    'חלק מהמסגרות ממומנות על ידי משרד הבריאות או קופות החולים. באשפוזית ציבורית אין השתתפות עצמית לתושבי ישראל שעומדים בתנאי הקבלה, לפי משרד הבריאות. בקהילות טיפוליות ובמסגרות המשך ייתכנו דמי השתתפות.',
+    undefined,
+    'לאשפוזית ציבורית אפשר לפנות גם ישירות, ללא הפניה. לקהילות טיפוליות ולמסגרות המשך נדרשת בדרך כלל הפניה מעובד סוציאלי. הדרישות משתנות, ולכן יש לברר מראש.',
+  ][index]
+  return he ? { question: faq.question, answer: { ...faq.answer, he } } : faq
+})
+
 landingSeeds.push({
   slug: 'free-drugs',
   match: (center) => inIsrael(center) && center.publicFunding && center.focus.includes('drugs'),

@@ -5,7 +5,7 @@ import { therapists } from '../data/therapists.ts'
 import { programGroup } from '../lib/centers.ts'
 import { cityRegion, type RegionId } from '../lib/regions.ts'
 import { regionSeeds } from './regions.ts'
-import { gamblingLanding, landingSeeds } from './landings.ts'
+import { freeAlcoholFaqsHe, gamblingLanding, landingSeeds } from './landings.ts'
 import { detoxHe } from './detoxHe.ts'
 import { categoryCopy, type CategoryCopy } from './categoryCopy.ts'
 import { newGuides } from './newGuides.ts'
@@ -685,6 +685,7 @@ function landingTopics(): Topic[] {
     title: seed.title,
     description: seed.description,
     intro: seed.intro,
+    faqsHe: seed.slug === 'free-alcohol' ? freeAlcoholFaqsHe : undefined,
     links: seed.slug.startsWith('free-')
       ? [{ to: '/guides/free-rehab/', he: 'איך מקבלים טיפול גמילה בחינם?', en: 'How do you get free rehab treatment?' }]
       : undefined,
